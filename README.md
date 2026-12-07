@@ -1,12 +1,22 @@
-# THE BUG HUNT
+# mitdev — Personal OS
 
-**Build. Break. Understand.**
+A local-first personal daily-life workspace. The Bug Hunt remains the learning curriculum inside mitdev.
 
-A personal, project-based engineering workspace matching The Bug Hunt field manual.
+## Features
 
-## Start
+- Floating Techfest-inspired icon rail on desktop, scrollable mobile bottom dock, violet/mint dark theme, motion with reduced-motion support.
+- Home dashboard with habits, sleep, focus, screen time, weekly focus chart, goals, and learning statistics.
+- Planner: dated tasks with create, edit, complete and delete.
+- Routine: recurring custom habits, date-based checklists, wellbeing log (sleep, water, exercise, mood, reflection).
+- Focus studio: persistent countdown, explicit completion logging, manual sessions and recent history.
+- Learn: 96 concept checks, 40 practice projects and 3 capstones from The Bug Hunt.
+- Goals: target dates, progress and CRUD.
+- Journal: dated private entries and CRUD.
+- Screen: manual app usage with monthly ranking and totals.
+- Money: INR expense ledger, categories, monthly totals and CRUD.
+- Settings: JSON export, validated restore, reset and older Bug Hunt backup compatibility.
 
-No dependencies, build step, paid hosting, or backend account required.
+## Local development
 
 ```sh
 git clone https://github.com/miteshpipaliya/TheBugHunt.git
@@ -14,41 +24,27 @@ cd TheBugHunt
 python -m http.server 8000
 ```
 
-Open http://localhost:8000 in a modern browser. On Windows, use `py -m http.server 8000` if necessary.
+Open http://localhost:8000. No dependency install or build needed.
 
-## Publish on GitHub Pages
+## Vercel
 
-In repository Settings → Pages, select **Deploy from a branch**, choose **main** and **/(root)**, and save. Open the published URL displayed in Settings after deployment completes. No personal records are committed or published.
+Static site, framework Other, repository root, no build/install command, output directory root. `vercel.json` supplies static settings and security headers. When connected to the GitHub project, Vercel's Git integration deploys main pushes to production and non-production branches as previews.
 
-## Features
+## Privacy and storage
 
-- Eight subject sections, 96 concept checks, 40 practice missions and three capstones.
-- Project requirements and acceptance tests, section and overall progress.
-- 365-day activity heatmap, current and longest learning streak.
-- Daily dated tasks with create, edit, delete and completion.
-- Dated private journal entries with create, read, edit and delete.
-- Manual screen-time logs per app and date, monthly total, app ranking and daily average.
-- JSON export and validated restore, reset with confirmation.
-- Responsive dark interface, no third-party scripts or runtime dependencies.
+Records are localStorage data scoped to the browser and website origin. Existing data on the same origin is retained using the original key. Export/import to transfer from another origin or device. No cloud login, cross-device sync, automatic phone screen-time collection or background timer notifications. Focus timers use a persisted end time and must be explicitly logged after completion. The streak tracks learning actions, not actual GitHub commits. Multiple simultaneous editing tabs can overwrite changes; use one editing tab. Back up regularly. Backups contain personal information; keep them private.
 
-## Storage and privacy
+## Tests
 
-This is a single-user, local-first static website. All records live in browser localStorage, scoped to the browser profile and website origin. There is no login, cloud database, automatic phone screen-time collection, or cross-device sync. Back up regularly, especially before switching browsers or hosts. Do not share backup files publicly. Concurrent edits from different tabs may overwrite one another; use one editing tab.
+`node tests/smoke.cjs` (Node.js 20+). Mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
 
-The activity heatmap records learning actions, not GitHub commits. A streak can include yesterday if today is not yet active. Screen-time totals are manually entered and average only over days with logs.
+## Source
 
-## Files
+- `index.html`: app shell and icon navigation
+- `style.css`: responsive visual system and motion
+- `curriculum.js`: unchanged learning curriculum
+- `app.js`: existing tracker plus daily life modules and storage migration
+- `icon.svg`: mitdev favicon
+- `vercel.json`: static deployment configuration
 
-- `index.html` — app shell
-- `style.css` — responsive design system
-- `curriculum.js` — shared curriculum data
-- `app.js` — rendering, validation, persistence and interactions
-- `tests/smoke.cjs` — logic smoke tests using a mocked DOM
-
-Run smoke tests: `node tests/smoke.cjs` (Node.js 20+). These are logic-level tests, not full browser end-to-end or accessibility certification.
-
-## Learning method
-
-Check concepts only after an independent explanation and example. Complete missions after passing their tests. The handbook is an extended curriculum; finishing 43 projects in 30 days is not required. Prioritize understanding over completion speed.
-
-The three final capstones are TaskFlow, FinTrack and MessPass.
+Design your day. Build your future.
