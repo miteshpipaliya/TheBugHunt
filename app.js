@@ -10,7 +10,7 @@ for(let i=0;i<8;i++){const base=i*6;sections.push({key:String.fromCharCode(65+i)
 const capstones=rows.slice(49,52).map(r=>({name:r[0],features:r[1].split(';'),tests:r[2].split(';')}));
 const topicIds=sections.flatMap(s=>s.topics.map((_,i)=>s.key+'-t'+i));
 const projectIds=sections.flatMap(s=>s.projects.map((_,i)=>s.key+'-p'+i)).concat(capstones.map((_,i)=>'Z-p'+i));
-const empty=()=>({version:1,topics:{},projects:{},todos:[],journal:[],screen:[],activity:{}});
+const empty=()=>({version:1,topics:{},projects:{},todos:[],journal:[],screen:[],activity:{},life:{habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null}});
 const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const short=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function validate(raw){
@@ -24,7 +24,7 @@ function validate(raw){
  const appDays=new Set();
  out.screen=take(raw.screen,x=>{const app=short(x.app,80),minutes=x.minutes,k=x.date+'|'+app.toLowerCase();if(!app||!Number.isInteger(minutes)||minutes<0||minutes>1440||appDays.has(k))throw Error('Invalid screen-time record.');appDays.add(k);return{id:x.id,date:x.date,app,minutes}});
  for(const [k,v] of Object.entries(raw.activity)){if(validDate(k)&&Number.isSafeInteger(v)&&v>0)out.activity[k]=Math.min(v,10000)}
- return out;
+ out.life=validateLife(raw.life);return out;
 }
 let state=empty(), initialError='';
 try{const saved=localStorage.getItem(KEY);if(saved)state=validate(JSON.parse(saved))}catch(e){initialError='Stored data could not be read. Export a backup if possible before making changes. '+e.message}
@@ -35,7 +35,7 @@ let page='overview',taskDate=today(),journalDate=today(),screenDate=today(),mont
 const count=(obj,keys)=>keys.filter(k=>obj[k]).length, percent=(n,d)=>d?Math.round(n/d*100):0;
 const bar=(n,d)=>'<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent(n,d)+'" aria-label="Completion"><i style="width:'+percent(n,d)+'%"></i></div>';
 const metric=(label,value,detail)=>'<div class="card"><small>'+esc(label)+'</small><div class="metric">'+esc(value)+'</div><small>'+esc(detail)+'</small></div>';
-const head=(title,sub)=>'<div class="hero"><div class="eyebrow">THE BUG HUNT / '+esc(page.toUpperCase())+'</div><h1>'+esc(title)+'</h1><p class="intro">'+esc(sub)+'</p></div>';
+const head=(title,sub)=>'<div class="hero"><div class="eyebrow">MITDEV / '+esc(page.toUpperCase())+'</div><h1>'+esc(title)+'</h1><p class="intro">'+esc(sub)+'</p></div>';
 const btn=(action,key,label,cls='small')=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-id="'+esc(key)+'">'+esc(label)+'</button>';
 const dateInput=(field,value,label,type='date')=>'<label>'+esc(label)+'<input type="'+type+'" data-field="'+field+'" value="'+esc(value)+'" required></label>';
 const check=(kind,key,label,done)=>'<label class="check"><input type="checkbox" data-kind="'+kind+'" data-id="'+esc(key)+'" '+(done?'checked':'')+'><span>'+esc(label)+'</span></label>';
@@ -92,7 +92,7 @@ function screen(){
  return head('Screen time','Manually log daily app usage from your phone’s screen-time report. Track attention without surveillance.')+'<section class="card"><h2>'+(edit?'Edit app usage':'Log app usage')+'</h2><form id="screen-form" class="form-grid"><label>Date<input name="date" type="date" value="'+esc(edit?.date||screenDate)+'" max="'+today()+'" required></label><label>App name<input name="app" list="apps" maxlength="80" placeholder="Instagram" value="'+esc(edit?.app||'')+'" required><datalist id="apps"><option>Instagram</option><option>YouTube</option><option>WhatsApp</option><option>X</option><option>Chrome</option><option>Gaming</option></datalist></label><label>Hours<input name="hours" type="number" min="0" max="24" step="1" value="'+(edit?Math.floor(edit.minutes/60):0)+'" required></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" value="'+(edit?edit.minutes%60:0)+'" required></label><div class="row"><button class="primary">'+(edit?'Save changes':'Save daily total')+'</button>'+(edit?btn('cancel','screen','Cancel'):'')+'</div></form><p class="muted">Saving the same app and date replaces its previous total. Log each app separately; overlapping devices can inflate totals.</p></section><section class="card"><div class="toolbar">'+dateInput('month',month,'Overview month','month')+'</div><div class="grid">'+metric('Total screen time',duration(total),month)+metric('Most used app',ranked[0]?.name||'—',ranked[0]?duration(ranked[0].minutes):'No data')+metric('Daily average',duration(days.size?Math.round(total/days.size):0),'Across logged days')+metric('Days logged',days.size,'Manual records')+'</div><h2>App ranking</h2>'+(ranked.length?ranked.map(x=>'<div class="line"><span>'+esc(x.name)+'</span><strong>'+duration(x.minutes)+'</strong></div><div class="appbar"><i style="width:'+percent(x.minutes,ranked[0].minutes)+'%"></i></div>').join(''):'<p class="empty">No screen time logged this month.</p>')+'</section><section class="card"><div class="toolbar">'+dateInput('screenDate',screenDate,'Daily records')+'</div>'+(selected.length?selected.map(x=>'<div class="entry line"><div><strong>'+esc(x.app)+'</strong><div class="date">'+duration(x.minutes)+'</div></div><div class="row">'+btn('editScreen',x.id,'Edit')+btn('deleteScreen',x.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">No app usage on this date.</p>')+'</section>';
 }
 function settings(){return head('Data & backup','Your journal, tasks and habits are stored in this browser, not in the public repository.')+'<div class="card"><h2>Export your workspace</h2><p>Download a JSON backup of curriculum progress, tasks, journal, screen time and activity. Keep it somewhere private.</p>'+btn('export','','Export JSON','primary')+'</div><div class="card"><h2>Restore from backup</h2><p>Importing replaces all data in this browser after validation and confirmation.</p><label>Bug Hunt backup<input type="file" id="import-file" accept=".json,application/json"></label></div><div class="card"><h2>Reset workspace</h2><p>Clear all local data. This cannot be undone without an exported backup.</p>'+btn('reset','','Reset all data','danger')+'</div><div class="card"><h2>Privacy & limits</h2><p>No login, remote database, device tracking or cloud sync is included. Browser storage is device- and origin-specific and can be cleared by browser settings. Back up regularly. A shared device or another script running on the same origin could access this data.</p></div>'}
-const pages={overview,curriculum,today:daily,journal,screen,settings};
+const pages={overview:lifeOverview,curriculum,today:daily,journal,screen,settings,routine,focus,goals,budget};
 function render(){const open=[...root.querySelectorAll('details[open]')].map(x=>x.dataset.project);root.innerHTML=pages[page]();for(const el of root.querySelectorAll('details'))if(open.includes(el.dataset.project))el.open=true;document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});for(const a of document.querySelectorAll('#nav a')){const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 function route(){const name=location.hash.slice(1);page=Object.hasOwn(pages,name)?name:'overview';message('');render()}
 function commit(msg){const ok=persist();render();if(ok&&msg)message(msg)}
@@ -123,4 +123,93 @@ root.addEventListener('click',e=>{
  if(a==='reset'&&confirm('Permanently reset all local Bug Hunt data? Export a backup first.')){state=empty();editing={todo:null,journal:null,screen:null};commit('Workspace reset.')}
 });
 window.addEventListener('hashchange',route);window.addEventListener('storage',e=>{if(e.key===KEY){try{state=e.newValue?validate(JSON.parse(e.newValue)):empty();editing={todo:null,journal:null,screen:null};render();message('Updated from another tab.')}catch(err){message('Could not read changes from another tab.',true)}}});
-route();if(initialError)message(initialError,true);
+
+
+function validateLife(raw){
+ const clean={habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null};
+ if(raw===undefined)return clean;if(!plain(raw))throw Error('Invalid life workspace.');
+ const arr=(key,fn)=>{if(!Array.isArray(raw[key])||raw[key].length>20000)throw Error('Invalid '+key);const ids=new Set();return raw[key].map(x=>{if(!plain(x)||!short(x.id,120)||ids.has(x.id))throw Error('Invalid record ID');ids.add(x.id);return fn(x)})};
+ const str=(x,n)=>{if(!short(x,n))throw Error('Missing record text');return short(x,n)};
+ const dt=x=>{if(!validDate(x))throw Error('Invalid date');return x};
+ const num=(x,min,max)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<min||x>max)throw Error('Invalid numeric value');return x};
+ clean.habits=arr('habits',x=>({id:x.id,name:str(x.name,100)}));
+ const checkKeys=new Set();clean.checks=arr('checks',x=>{const date=dt(x.date),habitId=str(x.habitId,120),k=date+'|'+habitId;if(checkKeys.has(k))throw Error('Duplicate habit check');checkKeys.add(k);return{id:x.id,date,habitId}}).filter(x=>clean.habits.some(h=>h.id===x.habitId));
+ const wellnessDays=new Set();clean.wellness=arr('wellness',x=>{const date=dt(x.date);if(wellnessDays.has(date))throw Error('Duplicate daily check-in');wellnessDays.add(date);return{id:x.id,date,sleep:num(x.sleep,0,24),water:num(x.water,0,20),exercise:num(x.exercise,0,1440),mood:num(x.mood,1,5),note:short(x.note,500)}});
+ clean.sessions=arr('sessions',x=>({id:x.id,date:dt(x.date),label:str(x.label,100),minutes:num(x.minutes,1,180)}));
+ clean.goals=arr('goals',x=>({id:x.id,title:str(x.title,160),deadline:dt(x.deadline),progress:num(x.progress,0,100)}));
+ clean.expenses=arr('expenses',x=>({id:x.id,date:dt(x.date),label:str(x.label,120),category:str(x.category,80),amount:num(x.amount,0.01,1e9)}));
+ if(raw.timer!==null&&raw.timer!==undefined){const x=raw.timer;if(!plain(x))throw Error('Invalid timer');clean.timer={label:str(x.label,100),minutes:num(x.minutes,1,180),end:num(x.end,1,9e15)}}
+ return clean;
+}
+let lifeDate=today(), budgetMonth=today().slice(0,7),lifeEdit=null,lifeEditType='';
+const lifeBtn=(action,key,label,cls='small')=>'<button type="button" class="'+cls+'" data-life="'+action+'" data-key="'+esc(key)+'">'+esc(label)+'</button>';
+const lifeDateField=(value,field='lifeDate')=>'<label>Date<input type="date" data-life-field="'+field+'" value="'+esc(value)+'" max="'+today()+'"></label>';
+const cash=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const life=()=>state.life;
+const habitDone=(h,d)=>life().checks.some(x=>x.habitId===h&&x.date===d);
+const dailyFocus=d=>life().sessions.filter(x=>x.date===d).reduce((n,x)=>n+x.minutes,0);
+function lifeOverview(){
+ const d=today(),h=life().habits.length,hd=life().habits.filter(x=>habitDone(x.id,d)).length,w=life().wellness.find(x=>x.date===d),sc=state.screen.filter(x=>x.date===d).reduce((n,x)=>n+x.minutes,0);
+ const upcoming=life().goals.filter(x=>x.progress<100).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,3);
+ const week=Array.from({length:7},(_,i)=>shift(d,i-6));
+ const max=Math.max(60,...week.map(dailyFocus));
+ return '<section class="welcome"><div><div class="eyebrow">YOUR PERSONAL OPERATING SYSTEM</div><h1>Make today count<span class="accent">.</span></h1><p>One place for your learning, focus, routines and goals.</p><div class="row"><a class="cta" href="#today">Plan my day <span>↗</span></a><a class="secondary-link" href="#focus">Start a focus session →</a></div></div><div class="orbit" aria-hidden="true"><span>m<span class="accent">.</span></span><i></i><b></b></div></section>'+
+ '<div class="grid life-metrics">'+metric('Daily habits',hd+' / '+h,'Today’s routine')+metric('Deep work',duration(dailyFocus(d)),'Today’s logged focus')+metric('Sleep',w?w.sleep+'h':'—','Daily check-in')+metric('Screen time',duration(sc),'Manually logged today')+'</div>'+
+ '<div class="split"><section class="card"><div class="line"><h2>Focus this week</h2><a class="accent" href="#focus">View →</a></div><div class="weekchart">'+week.map(day=>'<div><small>'+duration(dailyFocus(day))+'</small><div class="week-track"><i style="height:'+Math.round(dailyFocus(day)/max*100)+'%"></i></div><small>'+new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})+'</small></div>').join('')+'</div></section><section class="card"><div class="line"><h2>Goals in motion</h2><a class="accent" href="#goals">View →</a></div>'+(upcoming.length?upcoming.map(g=>'<div class="line"><strong>'+esc(g.title)+'</strong><small>'+g.progress+'%</small></div>'+bar(g.progress,100)).join(''):'<p class="empty">Set a goal worth working toward.</p>')+'</section></div>'+
+ overview().replace(/^<div class="hero">[\s\S]*?<\/div><\/div>/,'').replace(/^<div class="hero">[\s\S]*?<\/p><\/div>/,'');
+}
+function routine(){
+ const w=life().wellness.find(x=>x.date===lifeDate),edit=lifeEditType==='habit'?life().habits.find(x=>x.id===lifeEdit):null,done=life().habits.filter(x=>habitDone(x.id,lifeDate)).length;
+ return head('Daily routine','Build habits that support a sustainable day. Your entries are private and optional.')+
+ '<section class="card"><div class="toolbar">'+lifeDateField(lifeDate)+'</div><div class="line"><h2>Habit checklist</h2><span class="tag">'+done+'/'+life().habits.length+'</span></div>'+bar(done,life().habits.length)+
+ '<form id="habit-form" class="form-grid"><label class="wide">Habit<input name="name" maxlength="100" required value="'+esc(edit?.name||'')+'" placeholder="Read, exercise, study…"></label><div class="row"><button class="primary">'+(edit?'Save habit':'Add recurring habit')+'</button>'+(edit?lifeBtn('cancel','','Cancel'):'')+'</div></form>'+
+ (life().habits.length?life().habits.map(h=>'<div class="entry line"><label class="check"><input type="checkbox" data-habit="'+esc(h.id)+'" '+(habitDone(h.id,lifeDate)?'checked':'')+'><span>'+esc(h.name)+'</span></label><div class="row">'+lifeBtn('editHabit',h.id,'Edit')+lifeBtn('removeHabit',h.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">Add your first recurring habit.</p>')+'</section>'+
+ '<section class="card"><h2>Daily wellbeing check-in</h2><form id="wellness-form" class="form-grid"><label>Sleep (hours)<input type="number" name="sleep" min="0" max="24" step="0.25" required value="'+(w?.sleep??'')+'"></label><label>Water (glasses)<input type="number" name="water" min="0" max="20" step="1" required value="'+(w?.water??'')+'"></label><label>Movement (minutes)<input type="number" name="exercise" min="0" max="1440" step="1" required value="'+(w?.exercise??'')+'"></label><label>Mood<select name="mood">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+((w?.mood??3)===n?'selected':'')+'>'+['','Very low','Low','Okay','Good','Great'][n]+'</option>').join('')+'</select></label><label class="wide">Reflection (optional)<textarea name="note" maxlength="500">'+esc(w?.note||'')+'</textarea></label><div class="row"><button class="primary">Save check-in</button>'+(w?lifeBtn('removeWellness',w.id,'Delete check-in','small danger'):'')+'</div></form></section>';
+}
+function focus(){
+ const t=life().timer, sessions=[...life().sessions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50);
+ return head('Focus studio','Give one task your full attention. Start a timer or log completed deep work.')+
+ '<section class="card focus-card"><div class="eyebrow">DISTRACTION-FREE SESSION</div><div class="timer-digits" id="focus-clock">'+(t?'--:--':'25:00')+'</div><p id="focus-caption">'+(t?esc(t.label):'Ready when you are.')+'</p>'+
+ (t?'<div class="row center">'+lifeBtn('finishTimer','','Log completed session','primary')+lifeBtn('cancelTimer','','Cancel timer')+'</div><p class="muted">You can log the session once the timer ends.</p>':'<form id="timer-form" class="form-grid"><label>Focus task<input name="label" maxlength="100" required placeholder="Build a FastAPI endpoint"></label><label>Minutes<input name="minutes" type="number" min="1" max="180" step="1" value="25" required></label><button class="primary wide">Start focus session</button></form>')+'</section>'+
+ '<div class="grid">'+metric('Today',duration(dailyFocus(today())),'Logged focus')+metric('Last 7 days',duration(Array.from({length:7},(_,i)=>dailyFocus(shift(today(),-i))).reduce((a,b)=>a+b,0)),'Deep work')+metric('Sessions',life().sessions.length,'All recorded sessions')+'</div>'+
+ '<section class="card"><h2>Log completed work</h2><form id="session-form" class="form-grid"><label>Task<input name="label" maxlength="100" required></label><label>Minutes<input type="number" name="minutes" min="1" max="180" step="1" required></label><label>Date<input name="date" type="date" value="'+today()+'" max="'+today()+'" required></label><div class="row"><button class="primary">Add session</button></div></form></section><section class="card"><h2>Recent sessions</h2>'+(sessions.length?sessions.map(x=>'<div class="entry line"><div><strong>'+esc(x.label)+'</strong><div class="date">'+x.date+' · '+duration(x.minutes)+'</div></div>'+lifeBtn('removeSession',x.id,'Delete','small danger')+'</div>').join(''):'<p class="empty">No focus sessions yet.</p>')+'</section>';
+}
+function goals(){
+ const e=lifeEditType==='goal'?life().goals.find(x=>x.id===lifeEdit):null;
+ return head('Goals & milestones','Turn your ambitions into measurable outcomes.')+'<section class="card"><h2>'+(e?'Edit goal':'New goal')+'</h2><form id="goal-form" class="form-grid"><label class="wide">Goal<input name="title" maxlength="160" required value="'+esc(e?.title||'')+'" placeholder="Finish the first Python project"></label><label>Target date<input type="date" name="deadline" required value="'+esc(e?.deadline||today())+'"></label><label>Progress (%)<input name="progress" type="number" min="0" max="100" step="1" required value="'+(e?.progress??0)+'"></label><div class="row"><button class="primary">Save goal</button>'+(e?lifeBtn('cancel','','Cancel'):'')+'</div></form></section><section class="card"><h2>All goals</h2>'+(life().goals.length?life().goals.map(g=>'<div class="entry"><div class="line"><strong>'+esc(g.title)+'</strong><span class="tag">'+g.progress+'%</span></div><small>Target: '+g.deadline+(g.progress===100?' · Complete':'')+'</small>'+bar(g.progress,100)+'<div class="row">'+lifeBtn('editGoal',g.id,'Edit')+lifeBtn('completeGoal',g.id,'Mark complete')+lifeBtn('removeGoal',g.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">No goals yet.</p>')+'</section>';
+}
+function budget(){
+ const e=lifeEditType==='expense'?life().expenses.find(x=>x.id===lifeEdit):null,items=life().expenses.filter(x=>x.date.startsWith(budgetMonth+'-')).sort((a,b)=>b.date.localeCompare(a.date)),total=items.reduce((n,x)=>n+Math.round(x.amount*100),0)/100,groups=new Map();for(const x of items)groups.set(x.category,(groups.get(x.category)||0)+Math.round(x.amount*100));
+ return head('Expense ledger','Keep track of everyday spending in rupees.')+'<section class="card"><h2>'+(e?'Edit expense':'Record expense')+'</h2><form id="expense-form" class="form-grid"><label>Description<input name="label" maxlength="120" required value="'+esc(e?.label||'')+'"></label><label>Category<input name="category" maxlength="80" required list="expense-cats" value="'+esc(e?.category||'')+'"><datalist id="expense-cats"><option>Food</option><option>Travel</option><option>Education</option><option>Entertainment</option><option>Other</option></datalist></label><label>Amount (₹)<input name="amount" type="number" min="0.01" max="1000000000" step="0.01" required value="'+(e?.amount??'')+'"></label><label>Date<input name="date" type="date" max="'+today()+'" required value="'+esc(e?.date||today())+'"></label><div class="row"><button class="primary">Save expense</button>'+(e?lifeBtn('cancel','','Cancel'):'')+'</div></form></section><section class="card"><div class="toolbar"><label>Month<input type="month" data-life-field="budgetMonth" value="'+esc(budgetMonth)+'"></label></div><div class="metric accent">'+cash(total)+'</div><p class="muted">Total recorded expenses this month</p>'+[...groups].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="line"><span>'+esc(k)+'</span><strong>'+cash(v/100)+'</strong></div>'+bar(v,Math.round(total*100))).join('')+'</section><section class="card"><h2>Transactions</h2>'+(items.length?items.map(x=>'<div class="entry line"><div><strong>'+esc(x.label)+'</strong><div class="date">'+x.date+' · '+esc(x.category)+'</div></div><div class="row"><strong>'+cash(x.amount)+'</strong>'+lifeBtn('editExpense',x.id,'Edit')+lifeBtn('removeExpense',x.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">No expenses this month.</p>')+'</section>';
+}
+root.addEventListener('change',e=>{
+ const x=e.target;if(x.dataset.lifeField==='lifeDate'&&validDate(x.value)&&x.value<=today()){lifeDate=x.value;render()}
+ if(x.dataset.lifeField==='budgetMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){budgetMonth=x.value;render()}
+ if(x.dataset.habit&&life().habits.some(h=>h.id===x.dataset.habit)){const key=x.dataset.habit;life().checks=life().checks.filter(c=>!(c.habitId===key&&c.date===lifeDate));if(x.checked)life().checks.push({id:id(),habitId:key,date:lifeDate});commit('Routine updated.')}
+});
+root.addEventListener('submit',e=>{
+ const f=e.target;if(!['habit-form','wellness-form','timer-form','session-form','goal-form','expense-form'].includes(f.id))return;e.preventDefault();
+ const data=new FormData(f),v=k=>String(data.get(k)??'').trim(),n=(k,min,max)=>{const x=Number(v(k));if(!v(k)||!Number.isFinite(x)||x<min||x>max)throw Error('Check '+k+' value.');return x},dt=k=>{const d=v(k);if(!validDate(d))throw Error('Choose a valid date.');return d},txt=(k,max)=>{const x=short(v(k),max);if(!x)throw Error('Enter '+k+'.');return x};
+ try{
+ if(f.id==='habit-form'){const name=txt('name',100),old=lifeEditType==='habit'&&life().habits.find(x=>x.id===lifeEdit);if(old)old.name=name;else life().habits.push({id:id(),name})}
+ if(f.id==='wellness-form'){const w={date:lifeDate,sleep:n('sleep',0,24),water:n('water',0,20),exercise:n('exercise',0,1440),mood:n('mood',1,5),note:short(v('note'),500)},old=life().wellness.find(x=>x.date===lifeDate);if(old)Object.assign(old,w);else life().wellness.push({id:id(),...w})}
+ if(f.id==='timer-form'){if(life().timer)throw Error('A session is already running.');const minutes=n('minutes',1,180);if(!Number.isInteger(minutes))throw Error('Use whole minutes.');life().timer={label:txt('label',100),minutes,end:Date.now()+minutes*60000}}
+ if(f.id==='session-form'){const date=dt('date');if(date>today())throw Error('Choose today or an earlier date.');life().sessions.push({id:id(),date,label:txt('label',100),minutes:n('minutes',1,180)})}
+ if(f.id==='goal-form'){const g={title:txt('title',160),deadline:dt('deadline'),progress:n('progress',0,100)},old=lifeEditType==='goal'&&life().goals.find(x=>x.id===lifeEdit);if(old)Object.assign(old,g);else life().goals.push({id:id(),...g})}
+ if(f.id==='expense-form'){const date=dt('date');if(date>today())throw Error('Choose today or an earlier date.');const g={date,label:txt('label',120),category:txt('category',80),amount:Math.round(n('amount',0.01,1e9)*100)/100},old=lifeEditType==='expense'&&life().expenses.find(x=>x.id===lifeEdit);if(old)Object.assign(old,g);else life().expenses.push({id:id(),...g});budgetMonth=date.slice(0,7)}
+ lifeEdit=null;lifeEditType='';commit('Saved to your workspace.');tickFocus();
+ }catch(err){message(err.message,true)}
+});
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-life]');if(!b)return;const a=b.dataset.life,k=b.dataset.key;
+ if(a==='cancel'){lifeEdit=null;lifeEditType='';render();return}
+ const editMap={editHabit:'habit',editGoal:'goal',editExpense:'expense'};if(editMap[a]){lifeEdit=k;lifeEditType=editMap[a];render();root.querySelector('form')?.scrollIntoView({block:'start',behavior:'smooth'});return}
+ const del={removeHabit:'habits',removeWellness:'wellness',removeSession:'sessions',removeGoal:'goals',removeExpense:'expenses'};
+ if(del[a]){if(!confirm('Delete this record?'))return;life()[del[a]]=life()[del[a]].filter(x=>x.id!==k);if(a==='removeHabit')life().checks=life().checks.filter(x=>x.habitId!==k);lifeEdit=null;lifeEditType='';commit('Deleted.');return}
+ if(a==='completeGoal'){const x=life().goals.find(x=>x.id===k);if(x)x.progress=100;commit('Goal complete.');return}
+ if(a==='cancelTimer'){if(confirm('Cancel this focus session without logging it?')){life().timer=null;commit('Session cancelled.')}return}
+ if(a==='finishTimer'){const t=life().timer;if(!t)return;if(Date.now()<t.end)return message('Finish the timer before logging the session.',true);life().sessions.push({id:id(),date:today(),label:t.label,minutes:t.minutes});life().timer=null;commit('Focus session logged.')}
+});
+function tickFocus(){const el=document.getElementById('focus-clock'),t=life().timer;if(!el||!t)return;const sec=Math.max(0,Math.ceil((t.end-Date.now())/1000));el.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');const cap=document.getElementById('focus-caption');if(!sec&&cap)cap.textContent='Session finished. Log your completed work.'}
+if(typeof setInterval==='function'&&typeof document.createElement==='function')setInterval(tickFocus,1000);
+route();if(initialError)message(initialError,true);tickFocus();
