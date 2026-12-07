@@ -2,16 +2,17 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const base=path.join(__dirname,'..'),source=fs.readFileSync(path.join(base,'app.js'),'utf8'),data=fs.readFileSync(path.join(base,'curriculum.js'),'utf8');
 const curriculum=JSON.parse(data.split('window.CURRICULUM = ')[1].trim().slice(0,-1));
-const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=>null,addEventListener:(k,v)=>handlers[k]=v,innerHTML:''},notice={textContent:'',className:''};
+const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=>null,addEventListener:(k,v)=>(handlers[k]??=[]).push(v),innerHTML:''},notice={textContent:'',className:''};
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
-const submit=(id,values)=>handlers.submit({preventDefault(){},target:{id,values}});
-const change=(kind,id,checked)=>handlers.change({target:{dataset:{kind,id},checked}});
-const action=(action,id)=>handlers.click({target:{closest:()=>({dataset:{action,id}})}});
+const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
+const submit=(id,values)=>fire('submit',{preventDefault(){},target:{id,values}});
+const change=(kind,id,checked)=>fire('change',{target:{dataset:{kind,id},checked}});
+const action=(action,id,isLife=false)=>fire('click',{target:{closest:s=>s.includes('data-life')===isLife?{dataset:isLife?{life:action,key:id}:{action,id}}:null}});
 const d=api.today();
 test('Eight sections, 96 concepts, 43 projects',api.sections.length===8&&api.topicIds.length===96&&api.projectIds.length===43);
 test('Empty overview and streak',root.innerHTML.includes('Learning activity')&&api.streaks().current===0);
@@ -35,4 +36,13 @@ test('Invalid date rejected',!api.validDate('2026-02-30'));
 test('Backup round-trip',JSON.stringify(api.validate(JSON.parse(JSON.stringify(api.state)))).includes('instagram'));
 assert.throws(()=>api.validate({version:2}));test('Invalid backup rejected',true);
 test('Capstone and topic rendering',api.curriculum().includes('MessPass')&&api.curriculum().includes('Flask'));
+submit('habit-form',{name:'Read'});const h=api.state.life.habits[0].id;fire('change',{target:{dataset:{habit:h},checked:true}});test('Recurring habit completion',api.habitDone(h,d));
+action('editHabit',h,true);submit('habit-form',{name:'Read 20 min'});test('Habit edit',api.state.life.habits[0].name==='Read 20 min');
+submit('wellness-form',{sleep:'8',water:'6',exercise:'30',mood:'4',note:'Fine'});submit('wellness-form',{sleep:'7',water:'7',exercise:'20',mood:'3',note:'Okay'});test('Wellness upsert',api.state.life.wellness.length===1&&api.state.life.wellness[0].sleep===7);
+submit('session-form',{date:d,label:'Python',minutes:'25'});test('Focus log',api.dailyFocus(d)===25);
+submit('timer-form',{label:'Read',minutes:'1'});action('finishTimer','',true);test('Early timer finish blocked',api.state.life.sessions.length===1&&api.state.life.timer!==null);
+api.state.life.timer.end=Date.now()-1000;action('finishTimer','',true);test('Timer logs once after expiry',api.dailyFocus(d)===26&&api.state.life.timer===null);
+submit('goal-form',{title:'Learn SQL',deadline:d,progress:'40'});const g=api.state.life.goals[0].id;action('completeGoal',g,true);test('Goal completion',api.state.life.goals[0].progress===100);
+submit('expense-form',{date:d,label:'Lunch',category:'Food',amount:'50.25'});submit('expense-form',{date:d,label:'Tea',category:'Food',amount:'10.10'});test('Exact expense totals',api.budget().includes('₹60.35'));
+const snap=JSON.parse(JSON.stringify(api.state));test('Expanded backup validates',api.validate(snap).life.sessions.length===2);delete snap.life;test('Old backup migration',api.validate(snap).life.habits.length===0);
 console.log(passed+' smoke tests passed.');
