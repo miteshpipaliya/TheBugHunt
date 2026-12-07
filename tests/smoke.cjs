@@ -1,0 +1,38 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const base=path.join(__dirname,'..'),source=fs.readFileSync(path.join(base,'app.js'),'utf8'),data=fs.readFileSync(path.join(base,'curriculum.js'),'utf8');
+const curriculum=JSON.parse(data.split('window.CURRICULUM = ')[1].trim().slice(0,-1));
+const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=>null,addEventListener:(k,v)=>handlers[k]=v,innerHTML:''},notice={textContent:'',className:''};
+const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
+const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
+class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate};');
+const api=run(document,window,localStorage,location,FakeFormData,()=>true);
+let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
+const submit=(id,values)=>handlers.submit({preventDefault(){},target:{id,values}});
+const change=(kind,id,checked)=>handlers.change({target:{dataset:{kind,id},checked}});
+const action=(action,id)=>handlers.click({target:{closest:()=>({dataset:{action,id}})}});
+const d=api.today();
+test('Eight sections, 96 concepts, 43 projects',api.sections.length===8&&api.topicIds.length===96&&api.projectIds.length===43);
+test('Empty overview and streak',root.innerHTML.includes('Learning activity')&&api.streaks().current===0);
+change('topic',api.topicIds[0],true);test('Concept persistence',api.state.topics[api.topicIds[0]]&&JSON.parse(Object.values(saved)[0]).topics[api.topicIds[0]]);
+change('project',api.projectIds[0],true);test('Project completion',api.state.projects[api.projectIds[0]]);
+change('topic',api.topicIds[0],false);test('Concept uncheck',!api.state.topics[api.topicIds[0]]);
+submit('todo-form',{title:'Read API docs'});test('Task create',api.state.todos.length===1);
+let t=api.state.todos[0].id;change('todo',t,true);test('Task complete',api.state.todos[0].done===true);
+action('editTodo',t);submit('todo-form',{title:'Read SQL docs'});test('Task edit',api.state.todos[0].title==='Read SQL docs');
+action('deleteTodo',t);test('Task delete',api.state.todos.length===0);
+submit('journal-form',{date:d,title:'First entry',body:'<img src=x onerror=alert(1)>'});test('Journal create and escaping',api.state.journal.length===1&&api.journal().includes('&lt;img')&&!api.journal().includes('<img src=x'));
+let j=api.state.journal[0].id;action('editJournal',j);submit('journal-form',{date:d,title:'Edited',body:'New body'});test('Journal edit',api.state.journal[0].title==='Edited');
+action('deleteJournal',j);test('Journal delete',api.state.journal.length===0);
+submit('screen-form',{date:d,app:'Instagram',hours:'1',minutes:'30'});submit('screen-form',{date:d,app:'instagram',hours:'2',minutes:'10'});test('Daily app upsert',api.state.screen.length===1&&api.state.screen[0].minutes===130);
+submit('screen-form',{date:d,app:'YouTube',hours:'1',minutes:'0'});test('Monthly aggregation',api.screen().includes('3h 10m')&&api.screen().includes('instagram'));
+submit('screen-form',{date:d,app:'Invalid',hours:'24',minutes:'1'});test('Invalid duration rejected',api.state.screen.length===2);
+let s=api.state.screen[1].id;action('editScreen',s);submit('screen-form',{date:d,app:'YouTube',hours:'0',minutes:'30'});test('Screen edit',api.state.screen[1].minutes===30);
+action('deleteScreen',s);test('Screen delete',api.state.screen.length===1);
+api.state.activity[api.shift(d,-1)]=2;api.state.activity[api.shift(d,-2)]=1;test('Three-day streak',api.streaks().current===3&&api.streaks().best>=3);
+test('Invalid date rejected',!api.validDate('2026-02-30'));
+test('Backup round-trip',JSON.stringify(api.validate(JSON.parse(JSON.stringify(api.state)))).includes('instagram'));
+assert.throws(()=>api.validate({version:2}));test('Invalid backup rejected',true);
+test('Capstone and topic rendering',api.curriculum().includes('MessPass')&&api.curriculum().includes('Flask'));
+console.log(passed+' smoke tests passed.');
