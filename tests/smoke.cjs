@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate}};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -114,4 +114,19 @@ before=tones.length;submit('goal-form',{title:'Audio goal',deadline:d,progress:'
 api.toggleUiSound();before=tones.length;change('todo',soundTask,true);test('Mute prevents completion audio',tones.length===before&&api.playUiSound('focus')===false);
 api.toggleUiSound();before=tones.length;submit('timer-form',{minutes:'1',mode:'Custom'});api.state.life.timer.end=Date.now()-2000;action('finishTimer','',true);test('Expired focus logs with completion cue',tones.length-before===4&&api.state.life.timer===null);
 const full=fs.readFileSync(path.join(base,'index.html'),'utf8').split('<dialog id="immersive-timer"')[1].split('</dialog>')[0];test('Fullscreen has only clock and exit',full.includes('id="immersive-clock"')&&full.includes('id="immersive-exit"')&&(full.match(/<button\b/g)||[]).length===1&&!full.includes('immersive-controls'));
+
+const selected='2028-02-29';
+extra('dashDate',selected);test('Dashboard selected date',api.dashboardDate===selected&&api.lifeOverview().includes('Selected day tasks'));
+submit('dashboard-task-form',{title:'Date-specific dashboard task'});test('Dashboard task stored for selected date',api.dashboardDay(selected).tasks.some(x=>x.title==='Date-specific dashboard task')&&!api.dashboardDay(d).tasks.some(x=>x.title==='Date-specific dashboard task'));
+const dashTask=api.dashboardDay(selected).tasks.find(x=>x.title==='Date-specific dashboard task');const priorDone=api.dashboardDay(selected).done;change('todo',dashTask.id,true);test('Dashboard task completion updates selected date',api.dashboardDay(selected).done===priorDone+1);
+test('Week calendar starts Monday and crosses month',api.dashboardWeek(selected)[0]==='2028-02-28'&&api.dashboardWeek(selected)[6]==='2028-03-05');
+extra('dashWeek','7');test('Next week navigation',api.dashboardDate==='2028-03-07');extra('dashWeek','-7');test('Previous week navigation',api.dashboardDate===selected);
+fire('change',{target:{dataset:{extraField:'dashboardDate'},value:'2026-12-01'}});test('Date picker navigation',api.dashboardDate==='2026-12-01');fire('change',{target:{dataset:{extraField:'dashboardDate'},value:'2026-02-30'}});test('Invalid dashboard date ignored',api.dashboardDate==='2026-12-01');
+extra('dashToday','');test('Today resets dashboard date',api.dashboardDate===d);
+test('Learning total includes 96 concepts and 43 projects',api.learningTotals().total===139&&api.learningTotals().skills.length===9&&api.learningTotals().skills.reduce((n,x)=>n+x.total,0)===139);
+const beforeSkill=api.learningTotals().done;const missing=api.topicIds.find(k=>!api.state.topics[k]);change('topic',missing,true);test('Learning ring tracks actual checked concepts',api.learningTotals().done===beforeSkill+1&&api.learningTotals().skills.reduce((n,x)=>n+x.done,0)===api.learningTotals().done);
+test('Ring zero and full arc',api.dashRing(0,139,'Overall').includes('stroke-dasharray="0 100"')&&api.dashRing(139,139,'Overall').includes('stroke-dasharray="100 100"'));
+test('Dashboard uses actual focus and expenses',api.dashboardDay(d).focus===api.dailyFocus(d)&&api.dashboardDay(d).spent===60.35&&api.dashActivityChart(d).includes('Logged focus minutes'));
+extra('dashDate',selected);extra('dashOpenDay','');test('Dashboard opens selected calendar date',location.hash==='#today'&&api.calendarView().includes('Date-specific dashboard task'));
+extra('dashSkill','A');test('Dashboard skill opens filtered curriculum',location.hash==='#curriculum'&&api.curriculum().includes('A / Python')&&!api.curriculum().includes('B / Git'));
 console.log(passed+' smoke tests passed.');
