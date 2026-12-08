@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
  const routes=['overview','today','focus','gym','projects','news','curriculum','goals','journal','budget','settings'];
- for(const width of [320,375,768,1024,1440]){
+ for(const width of [320,375,414,768,1024,1440]){
   const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -13,14 +13,14 @@ const {chromium}=require('playwright');
   await page.route('**/api/**',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({updatedAt:new Date().toISOString(),articles:[]})}));
   await page.goto('http://127.0.0.1:8765/#overview');await page.locator('#splash').waitFor({state:'hidden',timeout:5000});
   for(const route of routes){
-   if(width<=680){const direct=page.locator('#nav a[data-page="'+route+'"]');if(await direct.isVisible())await direct.click();else{await page.locator('#more-nav').click();await page.locator('#mobile-more a[data-page="'+route+'"]').click()}}
+   if(width<=680){await page.locator('#nav a[data-page="'+route+'"]').click()}
    else await page.locator('#nav a[data-page="'+route+'"]').click();
-   await page.waitForFunction(r=>location.hash==='#'+r,route);await page.waitForTimeout(80);
+   await page.waitForFunction(r=>location.hash==='#'+r,route);await page.waitForTimeout(200);if(width<=680){assert.equal(await page.locator('#nav .is-center').getAttribute('data-page'),route);const offset=await page.evaluate(()=>{const n=document.querySelector('#nav'),a=n.querySelector('.is-center');return Math.abs(a.offsetLeft+a.offsetWidth/2-n.scrollLeft-n.clientWidth/2)});assert(offset<=2,'center offset '+offset)}
    assert(await page.locator('#view h1').count()>0,route+' missing heading');
    const size=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,win:innerWidth}));
    assert(size.doc<=size.win+1,width+' '+route+' overflow '+JSON.stringify(size));
   }
-  if(width<=680){assert(await page.locator('#nav a[data-page="gym"]').isVisible());await page.locator('#nav a[data-page="today"]').click();await page.locator('.calendar-fab').click();await page.locator('#todo-form input[name="title"]').fill('Browser test task');await page.locator('#todo-form button.primary').click();await page.locator('#day-dialog').getByText('Browser test task',{exact:true}).waitFor();await page.locator('#day-dialog').getByRole('button',{name:'Close ×'}).click();await page.locator('#nav a[data-page="gym"]').click();await page.locator('#command-search').click();await page.locator('[data-command="weight"]').click();await page.locator('#sheet-fitness-weight-form[open]').waitFor();await page.locator('#sheet-fitness-weight-form input').fill('65');await page.locator('#sheet-fitness-weight-form button.primary').click();await page.locator('.fitness-weight').getByText('65 kg',{exact:true}).first().waitFor()}
+  if(width<=680){assert(await page.locator('#nav a[data-page="gym"]').isVisible());await page.locator('#nav a[data-page="today"]').click();await page.waitForFunction(()=>location.hash==='#today');await page.locator('.calendar-fab').click();await page.locator('#todo-form input[name="title"]').fill('Browser test task');await page.locator('#todo-form button.primary').click();await page.locator('#day-dialog').getByText('Browser test task',{exact:true}).waitFor();await page.locator('#day-dialog').getByRole('button',{name:'Close ×'}).click();await page.locator('#nav a[data-page="gym"]').click();await page.waitForFunction(()=>location.hash==='#gym');await page.locator('#command-search').click();await page.locator('[data-command="weight"]').click();await page.locator('#sheet-fitness-weight-form[open]').waitFor();await page.locator('#sheet-fitness-weight-form input').fill('65');await page.locator('#sheet-fitness-weight-form button.primary').click();await page.locator('.fitness-weight').getByText('65 kg',{exact:true}).first().waitFor()}
   else{await page.keyboard.press('Control+k');await page.locator('#mobile-more[open]').waitFor();await page.locator('#more-search').fill('gym');await page.locator('#more-search').press('Enter');await page.waitForFunction(()=>location.hash==='#gym');if(width>=1000){await page.locator('#sidebar-pin').click();assert(await page.locator('body').evaluate(b=>b.classList.contains('sidebar-pinned')));await page.reload();await page.locator('#splash').waitFor({state:'hidden',timeout:5000});assert(await page.locator('body').evaluate(b=>b.classList.contains('sidebar-pinned')))}}
   assert.deepEqual(errors,[],width+' browser errors');console.log('PASS '+width+'px all routes and interactions');await context.close();
  }
