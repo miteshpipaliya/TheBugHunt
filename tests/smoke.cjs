@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -45,4 +45,26 @@ api.state.life.timer.end=Date.now()-1000;action('finishTimer','',true);test('Tim
 submit('goal-form',{title:'Learn SQL',deadline:d,progress:'40'});const g=api.state.life.goals[0].id;action('completeGoal',g,true);test('Goal completion',api.state.life.goals[0].progress===100);
 submit('expense-form',{date:d,label:'Lunch',category:'Food',amount:'50.25'});submit('expense-form',{date:d,label:'Tea',category:'Food',amount:'10.10'});test('Exact expense totals',api.budget().includes('₹60.35'));
 const snap=JSON.parse(JSON.stringify(api.state));test('Expanded backup validates',api.validate(snap).life.sessions.length===2);delete snap.life;test('Old backup migration',api.validate(snap).life.habits.length===0);
+
+const extra=(action,key)=>fire('click',{target:{closest:s=>s.includes('data-extra')?{dataset:{extra:action,key}}:null}});
+const cells=api.monthCells('2026-12');test('December 1 2026 is Tuesday',cells[2]==='2026-12-01'&&cells.filter(Boolean).length===31&&cells.length%7===0);
+test('Leap February 2028 has 29 days',api.monthCells('2028-02').filter(Boolean).length===29);
+test('Non-leap February 2027 has 28 days',api.monthCells('2027-02').filter(Boolean).length===28);
+test('Month navigation crosses year',api.monthShift('2026-12',1)==='2027-01'&&api.monthShift('2027-01',-1)==='2026-12');
+extra('openDay','2028-02-29');submit('todo-form',{title:'Future task',priority:'High',time:'09:15'});
+test('Calendar task is assigned to selected day',api.state.todos.some(x=>x.date==='2028-02-29'&&x.time==='09:15'&&x.priority==='High'));
+test('Calendar renders weekdays and day dialog',api.calendarView().includes('day-dialog')&&api.calendarView().includes('Sun'));
+test('Reminder time validation',api.validTime('00:00')&&api.validTime('23:59')&&!api.validTime('24:00'));
+fire('change',{target:{dataset:{gym:d},checked:true}});fire('change',{target:{dataset:{gym:api.shift(d,-1)},checked:true}});
+test('Independent gym streak',api.gymStats().current===2&&api.gymStats().longest===2&&api.gym().includes('Hit gym'));
+fire('change',{target:{dataset:{gym:d},checked:false}});test('Gym uncheck keeps yesterday streak',api.gymStats().current===1);
+submit('timer-form',{label:'Pomodoro',minutes:'25',mode:'Pomodoro'});extra('pauseTimer','');test('Focus timer pause persists',api.state.life.timer.remaining!==null);
+extra('pauseTimer','');api.state.life.timer.end=Date.now()-1000;action('finishTimer','',true);
+test('Pomodoro transitions to break',api.state.life.timer.isBreak&&api.state.life.timer.minutes===5);api.state.life.timer.end=Date.now()-1000;action('finishTimer','',true);test('Break does not add work session',api.state.life.timer===null);
+extra('stopwatchToggle','');api.state.life.stopwatch.start=Date.now()-120000;extra('stopwatchToggle','');test('Stopwatch pause retains elapsed time',api.state.life.stopwatch.start===null&&api.state.life.stopwatch.elapsed>=120000);extra('stopwatchLog','');test('Stopwatch logs then resets',api.state.life.stopwatch===null&&api.state.life.sessions.some(x=>x.label==='Stopwatch focus'));
+submit('goal-form',{title:'Priority test',deadline:d,progress:'20',priority:'High',note:'Finish project'});test('Goal priority and deadline',api.state.life.goals.some(x=>x.title==='Priority test'&&x.priority==='High'&&x.note==='Finish project'));
+submit('money-form',{kind:'payable',label:'Friend',amount:'100.25',date:d,note:'Lunch'});submit('money-form',{kind:'receivable',label:'Classmate',amount:'200',date:d});submit('money-form',{kind:'purchase',label:'Book',amount:'300',date:api.monthShift(d.slice(0,7),1)+'-01'});
+test('Money groups and next month purchases',api.moneyPlus().includes('₹100.25')&&api.moneyPlus().includes('₹200.00')&&api.moneyPlus().includes('₹300.00'));
+const debt=api.state.life.money[0];extra('moneyDone',debt.id);test('Debt settlement',debt.done===true);extra('moneyEdit',debt.id);submit('money-form',{kind:'payable',label:'Friend updated',amount:'120',date:d});test('Debt edit',debt.label==='Friend updated'&&debt.amount===120);extra('moneyDelete',debt.id);test('Debt delete',!api.state.life.money.some(x=>x.id===debt.id));
+const extended=api.validate(JSON.parse(JSON.stringify(api.state)));test('New data backup preserves calendar, gym and money',extended.todos.some(x=>x.date==='2028-02-29'&&x.time==='09:15')&&extended.life.gym[api.shift(d,-1)]&&extended.life.money.length===2);
 console.log(passed+' smoke tests passed.');
