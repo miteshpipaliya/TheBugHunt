@@ -67,4 +67,14 @@ submit('money-form',{kind:'payable',label:'Friend',amount:'100.25',date:d,note:'
 test('Money groups and next month purchases',api.moneyPlus().includes('₹100.25')&&api.moneyPlus().includes('₹200.00')&&api.moneyPlus().includes('₹300.00'));
 const debt=api.state.life.money[0];extra('moneyDone',debt.id);test('Debt settlement',debt.done===true);extra('moneyEdit',debt.id);submit('money-form',{kind:'payable',label:'Friend updated',amount:'120',date:d});test('Debt edit',debt.label==='Friend updated'&&debt.amount===120);extra('moneyDelete',debt.id);test('Debt delete',!api.state.life.money.some(x=>x.id===debt.id));
 const extended=api.validate(JSON.parse(JSON.stringify(api.state)));test('New data backup preserves calendar, gym and money',extended.todos.some(x=>x.date==='2028-02-29'&&x.time==='09:15')&&extended.life.gym[api.shift(d,-1)]&&extended.life.money.length===2);
+
+test('Two-column day workspace',api.calendarView().includes('day-sidebar')&&api.calendarView().includes('day-content')&&api.calendarView().includes('day-big'));
+extra('openDay','2026-12-31');extra('adjacentDay','1');test('Day navigation crosses year',api.calendarView().includes('Friday, 1 January 2027'));
+test('Focus history separate drawer',api.focusPlus().includes('history-dialog')&&!api.focusPlus().includes('Log completed work')&&!api.focusPlus().includes('Recent sessions'));
+test('No focus task field',!api.focusPlus().includes('name="label"')&&api.focusPlus().includes('name="mode"'));
+submit('timer-form',{minutes:'25',mode:'Pomodoro'});test('Timer starts without task name',api.state.life.timer?.label==='Pomodoro');
+action('cancelTimer','',true);
+extra('moneyTab','receivable');test('Money category shows only selected form',api.moneyPlus().includes('Money I will receive')&&api.moneyPlus().includes('Classmate')&&!api.moneyPlus().includes('Record expense'));
+extra('moneyTab','expense');test('Expense tab retains ledger',api.moneyPlus().includes('Record expense')&&api.moneyPlus().includes('₹60.35'));
+extra('moneyTab','overview');test('Money overview removes forms',!api.moneyPlus().includes('id="money-form"')&&!api.moneyPlus().includes('id="expense-form"'));
 console.log(passed+' smoke tests passed.');
