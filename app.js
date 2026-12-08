@@ -49,10 +49,21 @@ function validate(raw){
  for(const [k,v] of Object.entries(raw.activity)){if(validDate(k)&&Number.isSafeInteger(v)&&v>0)out.activity[k]=Math.min(v,10000)}
  out.life=validateLife(raw.life);out.settings={sidebarPinned:raw.settings?.sidebarPinned===true};return out;
 }
-let state=empty(), initialError='';
-try{const saved=localStorage.getItem(KEY);if(saved)state=validate(JSON.parse(saved))}catch(e){initialError='Stored data could not be read. Export a backup if possible before making changes. '+e.message}
+let state=empty(),initialError='',readOnlyUntilResolved=false,corruptRaw=null,corruptCopyKey=null;
+function preserveCorrupt(raw){readOnlyUntilResolved=true;corruptRaw=raw;corruptCopyKey=null;if(typeof raw==='string')try{const key=KEY+'-corrupt-'+Date.now();localStorage.setItem(key,raw);corruptCopyKey=key}catch{}}
+function readWorkspace(){let raw=null;try{raw=localStorage.getItem(KEY);return raw===null?empty():validate(JSON.parse(raw))}catch(e){preserveCorrupt(raw);initialError='Saved data could not be read. Your original record will not be overwritten. '+e.message;return empty()}}
+state=readWorkspace();
+function downloadJson(raw,name){const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backupStatus(){let stamp='';try{stamp=localStorage.getItem(KEY+'-last-exported')||''}catch{}const n=Date.parse(stamp);return{last:Number.isFinite(n)?new Date(n).toLocaleDateString():'Never',recent:Number.isFinite(n)&&Date.now()-n<30*86400000}}
+function markExport(){try{localStorage.setItem(KEY+'-last-exported',new Date().toISOString())}catch{}}
+function recoveryStatus(msg){const el=document.getElementById('recovery-status');if(el)el.textContent=msg}
+function resolveRecovery(next){if(!readOnlyUntilResolved)return false;if(corruptRaw!==null&&!corruptCopyKey){preserveCorrupt(corruptRaw);if(!corruptCopyKey){recoveryStatus('Unable to save a recovery copy. Download raw data and free storage space before retrying.');return false}}try{localStorage.setItem(KEY,JSON.stringify(next))}catch{recoveryStatus('Could not save replacement. Original data remains unchanged.');return false}state=next;readOnlyUntilResolved=false;initialError='';document.getElementById('recovery-dialog')?.close?.();render();return true}
+function showRecovery(){if(!readOnlyUntilResolved)return;const dlg=document.getElementById('recovery-dialog');if(!dlg?.showModal)return;recoveryStatus(corruptCopyKey?'Original data preserved in a separate local recovery copy.':'Original data remains untouched. A separate copy could not be saved. Download it if available.');const raw=document.getElementById('recovery-download');if(raw)raw.disabled=corruptRaw===null;if(!dlg.open)dlg.showModal()}
+function askConfirm({title='Confirm action',body,confirmText='Confirm',danger=false}){const dlg=document.getElementById('confirm-dialog');if(!dlg?.showModal||dlg.open)return Promise.resolve(false);const t=document.getElementById('confirm-title'),b=document.getElementById('confirm-body'),yes=document.getElementById('confirm-yes'),no=document.getElementById('confirm-no');t.textContent=title;b.textContent=body;yes.textContent=confirmText;yes.className=danger?'danger':'primary';dlg.returnValue='cancel';return new Promise(resolve=>{dlg.addEventListener('close',()=>resolve(dlg.returnValue==='yes'),{once:true});dlg.showModal();no.focus()})}
+async function importWorkspace(file){if(!file)return;try{if(file.size>20_000_000)throw Error('Backup exceeds 20 MB.');const next=validate(JSON.parse(await file.text()));if(!await askConfirm({title:'Restore backup',body:'Replace all local workspace data with this backup?',confirmText:'Restore backup',danger:true}))return;if(readOnlyUntilResolved){if(resolveRecovery(next))message('Backup restored.');return}state=next;editing={todo:null,journal:null,screen:null};commit('Backup restored.')}catch(e){if(readOnlyUntilResolved)recoveryStatus(e.message);else message(e.message,true)}}
+function setupRecovery(){const dlg=document.getElementById('recovery-dialog');if(!dlg?.addEventListener)return;dlg.addEventListener('cancel',e=>e.preventDefault());document.getElementById('recovery-download')?.addEventListener('click',()=>{if(corruptRaw!==null)downloadJson(corruptRaw,'kiro-corrupt-'+Date.now()+'.json')});document.getElementById('recovery-import')?.addEventListener('change',async e=>{await importWorkspace(e.target.files?.[0]);e.target.value=''});document.getElementById('recovery-fresh')?.addEventListener('click',async()=>{if(await askConfirm({title:'Start fresh?',body:'Replace the unreadable workspace with an empty one? The recovery copy will be kept.',confirmText:'Start fresh',danger:true}))resolveRecovery(empty())});showRecovery()}
 function message(s,error=false){notice.textContent=s;notice.className=error?'error':'';const dlg=typeof document.querySelector==='function'?document.querySelector('#view dialog[open]'):null;if(dlg){let n=dlg.querySelector('.dialog-notice');if(!n){n=document.createElement('div');n.className='dialog-notice';n.setAttribute('role','status');(dlg.querySelector('.day-content')||dlg).prepend(n)}n.textContent=s;n.classList.toggle('error',error)}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){message('Changes are in memory only: browser storage failed. Export a backup now.',true);return false}}
+function persist(){if(readOnlyUntilResolved){message('Recovery mode: changes are not saved. Resolve the original data first.',true);return false}try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){message('Changes are in memory only: browser storage failed. Export a backup now.',true);return false}}
 function activity(){const d=today();state.activity[d]=Math.min(10000,(state.activity[d]||0)+1)}
 let dashboardDate=today();
 let page='overview',taskDate=today(),journalDate=today(),screenDate=today(),month=today().slice(0,7),sectionFilter='all',editing={todo:null,journal:null,screen:null};
@@ -115,9 +126,9 @@ function screen(){
  const ranked=[...apps.values()].sort((a,b)=>b.minutes-a.minutes||a.name.localeCompare(b.name)),selected=state.screen.filter(x=>x.date===screenDate);
  return head('Screen time','Manually log daily app usage from your phone’s screen-time report. Track attention without surveillance.')+'<section class="card"><h2>'+(edit?'Edit app usage':'Log app usage')+'</h2><form id="screen-form" class="form-grid"><label>Date<input name="date" type="date" value="'+esc(edit?.date||screenDate)+'" max="'+today()+'" required></label><label>App name<input name="app" list="apps" maxlength="80" placeholder="Instagram" value="'+esc(edit?.app||'')+'" required><datalist id="apps"><option>Instagram</option><option>YouTube</option><option>WhatsApp</option><option>X</option><option>Chrome</option><option>Gaming</option></datalist></label><label>Hours<input name="hours" type="number" min="0" max="24" step="1" value="'+(edit?Math.floor(edit.minutes/60):0)+'" required></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" value="'+(edit?edit.minutes%60:0)+'" required></label><div class="row"><button class="primary">'+(edit?'Save changes':'Save daily total')+'</button>'+(edit?btn('cancel','screen','Cancel'):'')+'</div></form><p class="muted">Saving the same app and date replaces its previous total. Log each app separately; overlapping devices can inflate totals.</p></section><section class="card"><div class="toolbar">'+dateInput('month',month,'Overview month','month')+'</div><div class="grid">'+metric('Total screen time',duration(total),month)+metric('Most used app',ranked[0]?.name||'—',ranked[0]?duration(ranked[0].minutes):'No data')+metric('Daily average',duration(days.size?Math.round(total/days.size):0),'Across logged days')+metric('Days logged',days.size,'Manual records')+'</div><h2>App ranking</h2>'+(ranked.length?ranked.map(x=>'<div class="line"><span>'+esc(x.name)+'</span><strong>'+duration(x.minutes)+'</strong></div><div class="appbar"><i style="width:'+percent(x.minutes,ranked[0].minutes)+'%"></i></div>').join(''):'<p class="empty">No screen time logged this month.</p>')+'</section><section class="card"><div class="toolbar">'+dateInput('screenDate',screenDate,'Daily records')+'</div>'+(selected.length?selected.map(x=>'<div class="entry line"><div><strong>'+esc(x.app)+'</strong><div class="date">'+duration(x.minutes)+'</div></div><div class="row">'+btn('editScreen',x.id,'Edit')+btn('deleteScreen',x.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">No app usage on this date.</p>')+'</section>';
 }
-function settings(){return head('Data & backup','Your learning, daily life, journal and financial records stay in this browser, not in the public repository.')+'<div class="card"><h2>Export your workspace</h2><p>Download a JSON backup of curriculum progress, tasks, journal, screen time, habits, wellbeing, goals, expenses, focus sessions and activity. Keep it somewhere private.</p>'+btn('export','','Export JSON','primary')+'</div><div class="card"><h2>Restore from backup</h2><p>Importing replaces all data in this browser after validation and confirmation.</p><label>Bug Hunt backup<input type="file" id="import-file" accept=".json,application/json"></label></div><div class="card"><h2>Reset workspace</h2><p>Clear all local data. This cannot be undone without an exported backup.</p>'+btn('reset','','Reset all data','danger')+'</div><div class="card"><h2>Privacy & limits</h2><p>No login, remote database, device tracking or cloud sync is included. Browser storage is device- and origin-specific and can be cleared by browser settings. Back up regularly. A shared device or another script running on the same origin could access this data.</p></div>'}
+function settings(){const backup=backupStatus();return head('Data & backup','Your learning, daily life, journal and financial records stay in this browser, not in the public repository.')+'<div class="card"><h2>Export your workspace</h2><p>Storage protected: <strong id="storage-protection">'+(window.kiroStorageProtected===true?'Yes':window.kiroStorageProtected===false?'No':'Checking…')+'</strong> · Last exported: '+esc(backup.last)+'</p>'+(!backup.recent?'<p class="muted">Export a private backup if you have not made one in the last 30 days.</p>':'')+'<p>Download a JSON backup of curriculum progress, tasks, journal, screen time, habits, wellbeing, goals, expenses, focus sessions and activity. Keep it somewhere private.</p>'+btn('export','','Export JSON','primary')+'</div><div class="card"><h2>Restore from backup</h2><p>Importing replaces all data in this browser after validation and confirmation.</p><label>Bug Hunt backup<input type="file" id="import-file" accept=".json,application/json"></label></div><div class="card"><h2>Reset workspace</h2><p>Clear all local data. This cannot be undone without an exported backup.</p>'+btn('reset','','Reset all data','danger')+'</div><div class="card"><h2>Privacy & limits</h2><p>No login, remote database, device tracking or cloud sync is included. Browser storage is device- and origin-specific and can be cleared by browser settings. Back up regularly. A shared device or another script running on the same origin could access this data.</p></div>'}
 const pages={overview:lifeOverview,curriculum,today:calendarView,journal,settings,focus:focusPlus,goals:goalsPlus,budget:moneyPlus,gym,projects:projectsView,news:newsView};
-function render(){const detailsKey=el=>el.dataset.project||el.id;const previous=new Map([...root.querySelectorAll('details')].filter(el=>detailsKey(el)).map(el=>[detailsKey(el),el.open]));root.innerHTML=pages[page]();for(const el of root.querySelectorAll('details'))if(previous.has(detailsKey(el)))el.open=previous.get(detailsKey(el));applySidebarPreference();prepareMobileForms();restoreCalendarDialog();restoreHistory();restoreProjectDialog();restoreNewsDialog();document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});for(const a of document.querySelectorAll('#nav a, #mobile-more a')){const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+function render(){try{const detailsKey=el=>el.dataset.project||el.id;const previous=new Map([...root.querySelectorAll('details')].filter(el=>detailsKey(el)).map(el=>[detailsKey(el),el.open]));root.innerHTML=pages[page]();for(const el of root.querySelectorAll('details'))if(previous.has(detailsKey(el)))el.open=previous.get(detailsKey(el));applySidebarPreference();prepareMobileForms();restoreCalendarDialog();restoreHistory();restoreProjectDialog();restoreNewsDialog();document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});for(const a of document.querySelectorAll('#nav a, #mobile-more a')){const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')} }catch(err){console.error('Kiro render error',err);root.innerHTML='<section class="card error-recovery" role="alert"><h1>This page hit a problem</h1><p>Your workspace has not been reset. Retry or return home.</p><div class="row"><button type="button" data-action="retryPage" class="primary">Retry</button><a class="cta" href="#overview">Go Home</a></div></section>'}}
 function route(){const name=location.hash.slice(1);page=Object.hasOwn(pages,name)?name:'overview';if(page!=='today')calendarOpen=false;if(page!=='focus'){historyOpen=false;if(document.getElementById('immersive-timer')?.open)closeImmersive();}if(page!=='projects')projectDialogOpen=false;if(page!=='news')newsDialogOpen=false;const more=document.getElementById('mobile-more');if(more?.open)more.close();const mb=document.getElementById('more-nav');if(mb?.classList)mb.classList.toggle('active',!['overview','today','focus','gym'].includes(page));message('');render();tickFocus();tickStopwatch();if(page==='news'&&typeof window.fetch==='function')loadNews();if(typeof window.scrollTo==='function')window.scrollTo(0,0);if(typeof root.animate==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)root.animate([{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:200,easing:'ease-out'});window.kiroDockSync?.(page)}
 function commit(msg,cue=''){const ok=persist();render();tickFocus();tickStopwatch();if(ok&&msg)message(msg);if(ok&&cue)playCompletion(cue)}
 root.addEventListener('change',async e=>{
@@ -127,7 +138,7 @@ root.addEventListener('change',async e=>{
  if(f==='taskDate'&&validDate(el.value)){taskDate=el.value;editing.todo=null;render()}
  if(f==='screenDate'&&validDate(el.value)){screenDate=el.value;editing.screen=null;render()}
  if(f==='month'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(el.value)){month=el.value;render()}
- if(el.id==='import-file'&&el.files[0]){try{if(el.files[0].size>20_000_000)throw Error('Backup exceeds 20 MB.');const imported=validate(JSON.parse(await el.files[0].text()));if(confirm('Replace all local workspace data with this backup?')){state=imported;editing={todo:null,journal:null,screen:null};commit('Backup restored.')}}catch(err){message(err.message,true)}finally{el.value=''}}
+ if(el.id==='import-file'&&el.files?.[0]){await importWorkspace(el.files[0]);el.value=''}
 });
 root.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target, data=new FormData(f);const v=k=>String(data.get(k)||'').trim();
@@ -138,15 +149,16 @@ root.addEventListener('submit',e=>{
  if(existing&&current){state.screen=state.screen.filter(x=>x.id!==current.id);Object.assign(existing,{date,app,minutes})}else if(existing)Object.assign(existing,{app,minutes});else if(current)Object.assign(current,{date,app,minutes});else{state.screen.push({id:id(),date,app,minutes});activity()}
  screenDate=date;month=date.slice(0,7);editing.screen=null;commit('Screen time saved.')}
 });
-root.addEventListener('click',e=>{
+root.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action,key=b.dataset.id;
+ if(a==='retryPage'){render();return}
  if(a==='cancel'){editing[key]=null;render();return}
  if(a==='editTodo'||a==='editJournal'||a==='editScreen'){const k=a==='editTodo'?'todo':a==='editJournal'?'journal':'screen';editing[k]=key;render();root.querySelector(k==='todo'?'#todo-form':'form')?.scrollIntoView({block:'start'});return}
- if(a.startsWith('delete')){const k=a==='deleteTodo'?'todos':a==='deleteJournal'?'journal':'screen';if(confirm('Delete this record?')){state[k]=state[k].filter(x=>x.id!==key);const editKey=k==='todos'?'todo':k;if(editing[editKey]===key)editing[editKey]=null;commit('Record deleted.')}return}
- if(a==='export'){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='kiro-'+today()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
- if(a==='reset'&&confirm('Permanently reset all local Bug Hunt data? Export a backup first.')){state=empty();editing={todo:null,journal:null,screen:null};commit('Workspace reset.')}
+ if(a.startsWith('delete')){const k=a==='deleteTodo'?'todos':a==='deleteJournal'?'journal':'screen';if((await askConfirm({"title":"Delete record","body":"Delete this record?","confirmText":"Delete","danger":true}))){state[k]=state[k].filter(x=>x.id!==key);const editKey=k==='todos'?'todo':k;if(editing[editKey]===key)editing[editKey]=null;commit('Record deleted.')}return}
+ if(a==='export'){if(readOnlyUntilResolved){showRecovery();return}downloadJson(JSON.stringify(state,null,2),'kiro-'+today()+'.json');markExport();render();message('Backup download started.');return}
+ if(a==='reset'&&(await askConfirm({"title":"Reset workspace","body":"Permanently reset all local Bug Hunt data? Export a backup first.","confirmText":"Reset all data","danger":true}))){state=empty();editing={todo:null,journal:null,screen:null};commit('Workspace reset.')}
 });
-window.addEventListener('hashchange',route);window.addEventListener('storage',e=>{if(e.key===KEY){try{state=e.newValue?validate(JSON.parse(e.newValue)):empty();editing={todo:null,journal:null,screen:null};render();message('Updated from another tab.')}catch(err){message('Could not read changes from another tab.',true)}}});
+window.addEventListener('hashchange',route);window.addEventListener('storage',e=>{if(e.key===KEY&&!readOnlyUntilResolved){try{state=e.newValue?validate(JSON.parse(e.newValue)):empty();editing={todo:null,journal:null,screen:null};render();message('Updated from another tab.')}catch(err){preserveCorrupt(e.newValue);showRecovery();message('Could not read changes from another tab. Recovery mode enabled.',true)}}});
 
 
 function validateLife(raw){
@@ -258,7 +270,7 @@ function budget(){
  const e=lifeEditType==='expense'?life().expenses.find(x=>x.id===lifeEdit):null,items=life().expenses.filter(x=>x.date.startsWith(budgetMonth+'-')).sort((a,b)=>b.date.localeCompare(a.date)),total=items.reduce((n,x)=>n+Math.round(x.amount*100),0)/100,groups=new Map();for(const x of items)groups.set(x.category,(groups.get(x.category)||0)+Math.round(x.amount*100));
  return head('Expense ledger','Keep track of everyday spending in rupees.')+'<section class="card"><h2>'+(e?'Edit expense':'Record expense')+'</h2><form id="expense-form" class="form-grid"><label>Description<input name="label" maxlength="120" required value="'+esc(e?.label||'')+'"></label><label>Category<input name="category" maxlength="80" required list="expense-cats" value="'+esc(e?.category||'')+'"><datalist id="expense-cats"><option>Food</option><option>Travel</option><option>Education</option><option>Entertainment</option><option>Other</option></datalist></label><label>Amount (₹)<input name="amount" type="number" min="0.01" max="1000000000" step="0.01" required value="'+(e?.amount??'')+'"></label><label>Date<input name="date" type="date" max="'+today()+'" required value="'+esc(e?.date||today())+'"></label><div class="row"><button class="primary">Save expense</button>'+(e?lifeBtn('cancel','','Cancel'):'')+'</div></form></section><section class="card"><div class="toolbar"><label>Month<input type="month" data-life-field="budgetMonth" value="'+esc(budgetMonth)+'"></label></div><div class="metric accent">'+cash(total)+'</div><p class="muted">Total recorded expenses this month</p>'+[...groups].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="line"><span>'+esc(k)+'</span><strong>'+cash(v/100)+'</strong></div>'+bar(v,Math.round(total*100))).join('')+'</section><section class="card"><h2>Transactions</h2>'+(items.length?items.map(x=>'<div class="entry line"><div><strong>'+esc(x.label)+'</strong><div class="date">'+x.date+' · '+esc(x.category)+'</div></div><div class="row"><strong>'+cash(x.amount)+'</strong>'+lifeBtn('editExpense',x.id,'Edit')+lifeBtn('removeExpense',x.id,'Delete','small danger')+'</div></div>').join(''):'<p class="empty">No expenses this month.</p>')+'</section>';
 }
-root.addEventListener('change',e=>{
+root.addEventListener('change',async e=>{
  const x=e.target;if(x.dataset.lifeField==='lifeDate'&&validDate(x.value)&&x.value<=today()){lifeDate=x.value;render()}
  if(x.dataset.lifeField==='budgetMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){budgetMonth=x.value;render()}
  if(x.dataset.habit&&life().habits.some(h=>h.id===x.dataset.habit)){const key=x.dataset.habit;life().checks=life().checks.filter(c=>!(c.habitId===key&&c.date===lifeDate));if(x.checked)life().checks.push({id:id(),habitId:key,date:lifeDate});commit('Routine updated.')}
@@ -277,14 +289,14 @@ root.addEventListener('submit',e=>{
  lifeEdit=null;lifeEditType='';commit('Saved to your workspace.',cue);tickFocus();
  }catch(err){message(err.message,true)}
 });
-root.addEventListener('click',e=>{
+root.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-life]');if(!b)return;const a=b.dataset.life,k=b.dataset.key;
  if(a==='cancel'){lifeEdit=null;lifeEditType='';render();return}
  const editMap={editHabit:'habit',editGoal:'goal',editExpense:'expense'};if(editMap[a]){lifeEdit=k;lifeEditType=editMap[a];render();root.querySelector('form')?.scrollIntoView({block:'start',behavior:'smooth'});return}
  const del={removeHabit:'habits',removeWellness:'wellness',removeSession:'sessions',removeGoal:'goals',removeExpense:'expenses'};
- if(del[a]){if(!confirm('Delete this record?'))return;life()[del[a]]=life()[del[a]].filter(x=>x.id!==k);if(a==='removeHabit')life().checks=life().checks.filter(x=>x.habitId!==k);lifeEdit=null;lifeEditType='';commit('Deleted.');return}
+ if(del[a]){if(!(await askConfirm({"title":"Delete record","body":"Delete this record?","confirmText":"Delete","danger":true})))return;life()[del[a]]=life()[del[a]].filter(x=>x.id!==k);if(a==='removeHabit')life().checks=life().checks.filter(x=>x.habitId!==k);lifeEdit=null;lifeEditType='';commit('Deleted.');return}
  if(a==='completeGoal'){const x=life().goals.find(x=>x.id===k);if(!x)return;const completed=x.progress<100;x.progress=100;commit('Goal complete.',completed?'goal':'');return}
- if(a==='cancelTimer'){if(confirm('Cancel this focus session without logging it?')){life().timer=null;commit('Session cancelled.')}return}
+ if(a==='cancelTimer'){if((await askConfirm({"title":"Cancel focus session","body":"Cancel this focus session without logging it?","confirmText":"Cancel session","danger":true}))){life().timer=null;commit('Session cancelled.')}return}
  if(a==='finishTimer'){const t=life().timer;if(!t)return;if(t.remaining!=null||Date.now()<t.end)return message('Finish the timer before logging the session.',true);const cue=lastAlarm===timerAlarmKey(t)?'':t.isBreak?'break':'focus';if(!t.isBreak)life().sessions.push({id:id(),date:today(),label:t.label,minutes:t.minutes});life().timer=!t.isBreak&&t.breakMinutes?{label:'Rest and recharge',minutes:t.breakMinutes,end:Date.now()+t.breakMinutes*60000,remaining:null,mode:t.mode,breakMinutes:0,isBreak:true}:null;commit(t.isBreak?'Break finished.':'Focus session logged.',cue)}
 });
 function timerSeconds(t,now=Date.now()){return t?Math.max(0,Math.ceil((t.remaining??(t.end-now))/1000)):1500}
@@ -298,7 +310,7 @@ function digitalMarkup(seconds){
 function updateDigital(el,sec){if(!el)return;const label=clockText(sec);if(el.dataset?.clockValue===label)return;if(el.dataset)el.dataset.clockValue=label;el.innerHTML=digitalMarkup(sec);el.setAttribute?.('aria-label',label)}
 function tickFocus(){const t=life().timer,sec=timerSeconds(t);const draft=Number(root.querySelector('#timer-form input[name="minutes"]')?.value);updateDigital(document.getElementById('focus-clock'),!t&&Number.isInteger(draft)&&draft>=1&&draft<=180?draft*60:sec);updateDigital(document.getElementById('home-focus-clock'),sec);const cap=document.getElementById('focus-caption'),home=document.getElementById('home-focus-caption');if(t){const msg=sec?(t.remaining!=null?'Paused · '+t.label:t.label):t.isBreak?'Break finished. End your break.':'Session finished. Log your completed work.';if(cap)cap.textContent=msg;if(home)home.textContent=msg}if(typeof document.createElement==='function'){syncImmersive(t,sec);if(t&&t.remaining==null&&sec===0){const key=timerAlarmKey(t);if(lastAlarm!==key&&playUiSound(t.isBreak?'break':'focus')){lastAlarm=key;try{localStorage.setItem('0x01-last-timer-alarm',key)}catch{}}}}}
 
-if(typeof setInterval==='function'&&typeof document.createElement==='function')setInterval(tickFocus,1000);
+
 
 
 function priority(x){return ['High','Medium','Low'].includes(x)?x:'Medium'}
@@ -329,6 +341,7 @@ function restoreCalendarDialog(){
  if(page!=='today'||!calendarOpen)return;const dlg=document.getElementById('day-dialog');if(!dlg||typeof dlg.showModal!=='function')return;if(!dlg.open)dlg.showModal();dlg.addEventListener('cancel',()=>{calendarOpen=false;editing.todo=null},{once:true});
 }
 function reminders(){
+ if(readOnlyUntilResolved)return;
  const now=new Date(),d=dateKey(now),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  const due=state.todos.filter(x=>!x.done&&x.date===d&&validTime(x.time)&&x.time<=time&&!x.notified);
  if(!due.length)return;
@@ -412,7 +425,7 @@ function moneyPlus(){
  return html+form+(kind==='purchase'?group('This month · '+monthLabel(m),x=>x.date.startsWith(m+'-'))+group('Next month · '+monthLabel(next),x=>x.date.startsWith(next+'-'))+group('Other dates',x=>!x.date.startsWith(m+'-')&&!x.date.startsWith(next+'-')):group(title));
 }
 function tickStopwatch(){const sw=life().stopwatch,el=document.getElementById('stopwatch-clock');if(!el)return;const n=Math.floor(((sw?.elapsed||0)+(sw?.start?Math.max(0,Date.now()-sw.start):0))/1000);el.textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
-root.addEventListener('change',e=>{
+root.addEventListener('change',async e=>{
  const x=e.target,f=x.dataset.extraField;if(f==='dashboardDate'&&validDate(x.value)){dashboardDate=x.value;render();tickFocus();return}if(f==='calendarMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){calendarMonth=x.value;taskDate=calendarMonth+'-01';render()}if(f==='gymDate'&&validDate(x.value)&&x.value<=today()){gymDate=x.value;render()}if(x.dataset.gym&&validDate(x.dataset.gym)&&x.dataset.gym<=today()){const completed=x.checked&&!life().gym[x.dataset.gym];if(x.checked){life().gym[x.dataset.gym]=true;fitnessRecord(x.dataset.gym)}else delete life().gym[x.dataset.gym];commit('Gym log updated.',completed?'gym':'')}
  if(f==='technique'){const input=root.querySelector('#timer-form input[name="minutes"]');if(input&&techniques[x.value])input.value=techniques[x.value][0]}
 });
@@ -444,9 +457,9 @@ root.addEventListener('click',async e=>{
  if(a==='moneyEdit'){moneyEdit=k;moneyTab=life().money.find(x=>x.id===k)?.kind||'payable';render();root.querySelector('#money-form')?.scrollIntoView({block:'start',behavior:'smooth'})}
  if(a==='moneyCancel'){moneyEdit=null;render()}
  if(a==='moneyDone'){const x=life().money.find(x=>x.id===k);if(!x)return;x.done=!x.done;commit(undefined,x.done?'task':'')}
- if(a==='moneyDelete'&&confirm('Delete this money record?')){life().money=life().money.filter(x=>x.id!==k);moneyEdit=null;commit('Deleted.')}
+ if(a==='moneyDelete'&&(await askConfirm({"title":"Delete money record","body":"Delete this money record?","confirmText":"Delete","danger":true}))){life().money=life().money.filter(x=>x.id!==k);moneyEdit=null;commit('Deleted.')}
 });
-if(typeof document.createElement==='function'){setInterval(()=>{tickStopwatch();reminders()},1000);window.addEventListener('focus',reminders)}
+if(typeof document.createElement==='function')window.addEventListener('focus',reminders);
 
 
 const workStatuses=['Ongoing','Working','Future','Completed'];
@@ -478,15 +491,15 @@ root.addEventListener('submit',e=>{
  try{const clean=validateWorkProject(p),completed=clean.status==='Completed'&&old?.status!=='Completed';if(old)Object.assign(old,clean);else life().workProjects.push(clean);if(projectFilter!=='All')projectFilter=clean.status;projectClose();commit('Project saved.',completed?'project':'')}catch(err){message(err.message,true)}}
  else{const p=life().workProjects.find(x=>x.id===projectDetail),title=short(v('title'),200);if(!p||!title||p.milestones.length>=200)return message('Enter a milestone (maximum 200 per project).',true);p.milestones.push({id:id(),title,done:false});commit('Milestone added.')}
 });
-root.addEventListener('change',e=>{const key=e.target.dataset.workMilestone;if(!key)return;const p=life().workProjects.find(x=>x.id===projectDetail),m=p?.milestones.find(x=>x.id===key);if(m){const completed=e.target.checked&&!m.done;m.done=e.target.checked;commit('Milestone updated.',completed?'learning':'')}});
-root.addEventListener('click',e=>{const b=e.target.closest('button[data-extra]');if(!b)return;const a=b.dataset.extra,k=b.dataset.key;
+root.addEventListener('change',async e=>{const key=e.target.dataset.workMilestone;if(!key)return;const p=life().workProjects.find(x=>x.id===projectDetail),m=p?.milestones.find(x=>x.id===key);if(m){const completed=e.target.checked&&!m.done;m.done=e.target.checked;commit('Milestone updated.',completed?'learning':'')}});
+root.addEventListener('click',async e=>{const b=e.target.closest('button[data-extra]');if(!b)return;const a=b.dataset.extra,k=b.dataset.key;
  if(a==='projectFilter'&&['All',...workStatuses].includes(k)){projectFilter=k;projectClose();render()}
  if(a==='projectNew'){projectEdit=null;projectDetail=null;projectDialogOpen=true;render()}
  if(a==='projectOpen'||a==='projectEdit'){if(!life().workProjects.some(x=>x.id===k))return;projectEdit=a==='projectEdit'?k:null;projectDetail=a==='projectOpen'?k:null;projectDialogOpen=true;render()}
  if(a==='projectClose'){projectClose();render()}
- if(a==='projectMilestoneDelete'){const p=life().workProjects.find(x=>x.id===projectDetail);if(p&&confirm('Delete this milestone?')){p.milestones=p.milestones.filter(m=>m.id!==k);commit('Milestone deleted.')}}
+ if(a==='projectMilestoneDelete'){const p=life().workProjects.find(x=>x.id===projectDetail);if(p&&(await askConfirm({"title":"Delete milestone","body":"Delete this milestone?","confirmText":"Delete","danger":true}))){p.milestones=p.milestones.filter(m=>m.id!==k);commit('Milestone deleted.')}}
  if(a==='projectComplete'){const p=life().workProjects.find(x=>x.id===k);if(p){if(p.status==='Completed'){p.status='Working';p.progress=0}else{p.status='Completed';p.progress=100}if(projectFilter!=='All')projectFilter=p.status;commit('Project status updated.',p.status==='Completed'?'project':'')}}
- if(a==='projectDelete'&&confirm('Delete this project and its milestones?')){life().workProjects=life().workProjects.filter(x=>x.id!==k);projectClose();commit('Project deleted.')}
+ if(a==='projectDelete'&&(await askConfirm({"title":"Delete project","body":"Delete this project and its milestones?","confirmText":"Delete project","danger":true}))){life().workProjects=life().workProjects.filter(x=>x.id!==k);projectClose();commit('Project deleted.')}
 });
 const mobileMoreButton=document.getElementById('more-nav'),mobileMore=document.getElementById('mobile-more');
 if(mobileMoreButton?.addEventListener&&mobileMore?.showModal){
@@ -540,7 +553,7 @@ async function loadNews(force=false){
 root.addEventListener('load',e=>{const img=e.target;if(!img.classList?.contains('news-image'))return;img.classList.add('photo-ready');const note=img.parentElement?.nextElementSibling;if(note?.classList.contains('news-image-note'))note.textContent=img.dataset.photoStage==='publisher'?'Publisher image':'Illustrative photography · Pexels'},true);
 root.addEventListener('error',e=>{const img=e.target;if(!img.classList?.contains('news-image'))return;img.classList.remove('photo-ready');const note=img.parentElement?.nextElementSibling;if(note?.classList.contains('news-image-note'))note.textContent='Illustrative photography';if(img.dataset.photoStage==='publisher'){img.dataset.photoStage='stock';img.alt='Illustrative stock photo';img.src=img.dataset.stock}else if(img.dataset.photoStage==='stock'){img.dataset.photoStage='direct';img.src=img.dataset.direct}else{img.hidden=true;if(note?.classList.contains('news-image-note'))note.textContent='Topic illustration'}},true);
 root.addEventListener('submit',e=>{if(e.target.id==='news-search'){e.preventDefault();newsQuery=short(new FormData(e.target).get('q'),150);render()}});
-root.addEventListener('click',e=>{const b=e.target.closest('button[data-extra]');if(!b)return;const a=b.dataset.extra,k=b.dataset.key;
+root.addEventListener('click',async e=>{const b=e.target.closest('button[data-extra]');if(!b)return;const a=b.dataset.extra,k=b.dataset.key;
  if(a==='newsRefresh'){if(typeof window.fetch==='function')loadNews(true);return}
  if(a==='newsFilter'&&['All','AI','Startups','India','Coding','Hardware','Security','Technology','Saved','History'].includes(k)){newsFilter=k;render();return}
  if(a==='newsClear'){newsQuery='';render();return}
@@ -552,7 +565,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-extra]')
  if(a==='newsProject'){if(life().workProjects.some(p=>p.repo===item.url))return message('This article already has a project.',true);life().workProjects.push({id:id(),title:item.title.slice(0,160),status:'Future',priority:'Medium',created:today(),deadline:'',progress:0,description:'Explore this news: '+item.source,repo:item.url,milestones:[]});commit('Added to Future Projects.');return}
  if(a==='newsTask'){const title=('Read: '+item.title).slice(0,300);if(state.todos.some(t=>t.date===today()&&t.title===title))return message('Already in today’s checklist.',true);state.todos.push({id:id(),date:today(),title,done:false,time:'',priority:'Medium',notified:false});commit('Added to today’s calendar.')}
 });
-if(typeof window.fetch==='function'){window.addEventListener('focus',()=>{if(page==='news')loadNews()});setInterval(()=>{if(page==='news')loadNews()},300000)}
+if(typeof window.fetch==='function')window.addEventListener('focus',()=>{if(page==='news')loadNews()});
 
 let uiSound=true,lastAlarm='',audioCtx=null,immersiveWake=null,wakePending=false,wakeGeneration=0;
 try{uiSound=localStorage.getItem('0x01-sound')!=='off';lastAlarm=localStorage.getItem('0x01-last-timer-alarm')||''}catch{}
@@ -647,11 +660,11 @@ function setupWorkspaceLauncher(){
 setupWorkspaceLauncher();
 
 // Fitness controls use the same persistence, validation, backup and sound system.
-root.addEventListener('change',e=>{
+root.addEventListener('change',async e=>{
  const x=e.target;if(!validDate(gymDate)||gymDate>today())return;
  if(x.dataset.fitnessPlan==='day'&&Object.hasOwn(workoutPlans,x.value)){
   const prev=fitnessDay(gymDate);if(prev.plan===x.value)return;
-  if(prev.done.length&&!confirm('Change workout and clear the exercise checks for this date?')){x.value=prev.plan;return}
+  if(prev.done.length&&!(await askConfirm({"title":"Change workout","body":"Change workout and clear the exercise checks for this date?","confirmText":"Change workout","danger":true}))){x.value=prev.plan;return}
   life().fitness.days[gymDate]={plan:x.value,done:[]};commit('Workout updated.');return;
  }
  if(x.dataset.fitnessExercise!==undefined&&/^\d+$/.test(x.dataset.fitnessExercise)){
@@ -669,5 +682,14 @@ root.addEventListener('submit',e=>{
  if(form.id==='fitness-goal-form'){const start=kg('start'),target=kg('target');if(!validKg(start)||!validKg(target))return message('Enter valid starting and target weights.',true);v.goals[m]={start,target};commit('Monthly weight goal saved.');return}
  const n=kg('weight');if(!validKg(n))return message('Enter a valid weight in kg.',true);const was=weightProgress(m).reached;v.weights[gymDate]=n;const reached=weightProgress(m).reached;commit('Daily weigh-in saved.',reached&&!was?'goal':'');
 });
-root.addEventListener('click',e=>{const b=e.target.closest('[data-extra]');if(b?.dataset.extra==='fitnessDeleteWeight'){const d=b.dataset.key;if(validDate(d)&&Object.hasOwn(life().fitness.weights,d)&&confirm('Delete this weigh-in?')){delete life().fitness.weights[d];commit('Weigh-in deleted.')}}});
-route();if(initialError)message(initialError,true);tickFocus();tickStopwatch();
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-extra]');if(b?.dataset.extra==='fitnessDeleteWeight'){const d=b.dataset.key;if(validDate(d)&&Object.hasOwn(life().fitness.weights,d)&&(await askConfirm({"title":"Delete weigh-in","body":"Delete this weigh-in?","confirmText":"Delete","danger":true}))){delete life().fitness.weights[d];commit('Weigh-in deleted.')}}});
+window.addEventListener('error',e=>{if(e.target&&e.target!==window&&!e.error)return;message('Something went wrong. Your data is safe unless a storage warning is shown.',true)});
+window.addEventListener('unhandledrejection',e=>{console.error('Kiro async error',e.reason);message('Something went wrong. Your data is safe unless a storage warning is shown.',true)});
+route();if(initialError)message(initialError,true);setupRecovery();tickFocus();tickStopwatch();
+
+if(typeof document.createElement==='function'){
+ let pulse=null,newsPulse=null;
+ const start=()=>{if(pulse!==null)return;pulse=setInterval(()=>{tickFocus();tickStopwatch();reminders()},1000);if(typeof window.fetch==='function')newsPulse=setInterval(()=>{if(page==='news')loadNews()},300000)};
+ const stop=()=>{clearInterval(pulse);clearInterval(newsPulse);pulse=newsPulse=null};
+ window.addEventListener('pagehide',stop);window.addEventListener('pageshow',()=>{start();tickFocus();tickStopwatch();reminders()});start();
+}

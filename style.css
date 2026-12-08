@@ -271,6 +271,11 @@ dialog:not(#immersive-timer){box-shadow:none;border:1px solid var(--hair)}.mobil
 /* Keep horizontally scrolling tab groups inside the content gutter, including 320px screens. */
 @media(max-width:680px){.project-tabs,.money-tabs,.news-filters{margin-inline:0;padding-inline:0;max-width:100%;min-width:0;overflow-x:auto}.page-heading .hero{flex:1 1 145px;max-width:100%}.page-heading>button{margin-top:0;max-width:100%}.work-project-grid{min-width:0;max-width:100%}}
 
+/* Recovery and confirmation dialogs */
+#confirm-dialog,#recovery-dialog{width:min(460px,calc(100vw - 32px));padding:24px;border-radius:22px;background:var(--panel);color:var(--text)}
+#confirm-dialog .row{justify-content:flex-end;gap:10px;margin-top:24px}
+.recovery-actions{display:grid;gap:16px}.recovery-actions label{display:grid;gap:8px}.error-recovery{margin:24px 0}.error-recovery h1{font-size:26px}
+@media(max-width:680px){#confirm-dialog,#recovery-dialog{inset:auto 0 0;width:100%;max-width:100%;margin:0;border-radius:24px 24px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}}
 /* Kiro Wheel Dock */
 .dock-marker{display:none}
 #update-toast:not([hidden]){position:fixed;right:16px;bottom:20px;z-index:100;display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:calc(100vw - 32px);border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text)}

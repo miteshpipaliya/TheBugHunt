@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='mitdev-shell-kiro-10-wheel';
+const CACHE='mitdev-shell-kiro-11-recovery';
 const SHELL=['./','./index.html','./style.css','./curriculum.js','./anatomy.js','./app.js','./dock.js','./pwa.js','./manifest.webmanifest','./icons/kiro-192.png','./icons/kiro-512.png','./icons/kiro-1024.png','./icons/kiro-maskable-512.png','./icons/kiro-180.png','./icons/kiro-32.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mitdev-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
