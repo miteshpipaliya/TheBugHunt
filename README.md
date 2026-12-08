@@ -80,3 +80,7 @@ Responsive cyberpunk dashboard, real local data, seven-segment timer, fullscreen
 ## Crystal identity and workspace launcher
 
 0x01 uses the approved purple crystal artwork cropped above the lettering (resampled for web/PWA icons). The manifest id and all local storage keys are unchanged. The desktop and mobile layouts use a quieter purple palette and grouped, searchable More workspaces; all eleven existing routes remain available. New icon filenames and service-worker cache version help refresh installed apps. Existing installation icons may need an OS/browser refresh or reinstall; export a backup first. Full physical-device testing is still required.
+
+## Minimal fullscreen focus and completion feedback
+
+Fullscreen contains only the countdown and a low-contrast, focusable exit control; Escape and exit return to normal Focus Studio without cancelling the timer. Pause/restart/log/cancel remain available outside fullscreen. The compact desktop rail restores stacked icons and labels; mobile dock and searchable More remain. Web Audio provides local distinct completion cues for tasks, gym, learning, projects, goals, milestones, money checklist and focus/stopwatch sessions. Completion cues run only on newly completed records after successful persistence; a timer alarm is remembered locally to reduce repeats. Sound on/off applies throughout. Audio requires browser interaction and may not run while suspended or closed; no background audio guarantee. Storage keys for existing data remain unchanged.

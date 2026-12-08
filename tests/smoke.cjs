@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -102,4 +102,16 @@ test('Fullscreen start control available',api.focusPlus().includes('data-ui="sta
 test('Workspace search is case insensitive',api.workspaceMatch('tech radar','Tech Radar daily technology briefings'));
 test('Workspace search requires all terms',!api.workspaceMatch('gym money','Gym training'));
 test('Empty workspace search includes all',api.workspaceMatch('  ','Calendar'));
+
+const tones=[];const param={setValueAtTime(){},exponentialRampToValueAtTime(){}};
+window.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.destination={}}createOscillator(){return{frequency:param,connect(){},disconnect(){},start(){tones.push(1)},stop(){}}}createGain(){return{gain:param,connect(){},disconnect(){}}}};
+api.unlockSound();
+test('Distinct task gym focus chimes',JSON.stringify(api.soundPattern('task'))!==JSON.stringify(api.soundPattern('gym'))&&JSON.stringify(api.soundPattern('gym'))!==JSON.stringify(api.soundPattern('focus')));
+submit('todo-form',{title:'Sound check task'});const soundTask=api.state.todos.at(-1).id;let before=tones.length;change('todo',soundTask,true);test('Task completion plays two notes',tones.length-before===2);before=tones.length;change('todo',soundTask,true);change('todo',soundTask,false);test('Repeated and unchecked task silent',tones.length===before);
+before=tones.length;fire('change',{target:{dataset:{gym:d},checked:true}});test('Gym completion plays four notes',tones.length-before===4);before=tones.length;fire('change',{target:{dataset:{gym:d},checked:true}});fire('change',{target:{dataset:{gym:d},checked:false}});test('Repeated or unticked gym silent',tones.length===before);
+before=tones.length;change('topic',api.topicIds[2],true);test('Learning completion plays three notes',tones.length-before===3);
+before=tones.length;submit('goal-form',{title:'Audio goal',deadline:d,progress:'0'});const audioGoal=api.state.life.goals.at(-1).id;action('completeGoal',audioGoal,true);test('Goal completion plays four notes',tones.length-before===4);before=tones.length;action('completeGoal',audioGoal,true);test('Already completed goal silent',tones.length===before);
+api.toggleUiSound();before=tones.length;change('todo',soundTask,true);test('Mute prevents completion audio',tones.length===before&&api.playUiSound('focus')===false);
+api.toggleUiSound();before=tones.length;submit('timer-form',{minutes:'1',mode:'Custom'});api.state.life.timer.end=Date.now()-2000;action('finishTimer','',true);test('Expired focus logs with completion cue',tones.length-before===4&&api.state.life.timer===null);
+const full=fs.readFileSync(path.join(base,'index.html'),'utf8').split('<dialog id="immersive-timer"')[1].split('</dialog>')[0];test('Fullscreen has only clock and exit',full.includes('id="immersive-clock"')&&full.includes('id="immersive-exit"')&&(full.match(/<button\b/g)||[]).length===1&&!full.includes('immersive-controls'));
 console.log(passed+' smoke tests passed.');
