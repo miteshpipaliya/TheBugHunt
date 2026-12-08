@@ -43,7 +43,7 @@ Records are localStorage data scoped to the browser and website origin. Existing
 - `style.css`: responsive visual system and motion
 - `curriculum.js`: unchanged learning curriculum
 - `app.js`: existing tracker plus daily life modules and storage migration
-- `icons/panda-32.png`: Kiro favicon; other panda PNGs support PWA installation
+- `icons/kiro-32.png`: Kiro favicon; other Kiro PNGs support PWA installation
 - `vercel.json`: static deployment configuration
 
 Design your day. Build your future.
@@ -100,3 +100,7 @@ The website title, navigation, notification text, installation guidance, manifes
 ## Gym Studio
 
 Editable Monday–Sunday training split (default: chest/triceps, back/biceps, legs, rest, shoulders/core, full body, rest), original animated schematic front/back muscle highlighting, date-specific workout overrides and exercise checklists, independent gym attendance and existing streaks. Monthly weight goals store an explicit starting and target weight, optional daily kg weigh-ins, directional progress, remaining amount, chart and editable/deletable records. Each month has independent goals; historical data is retained. Existing localStorage and backup format remain compatible; older backups initialize new fitness fields. The illustrative map is not medical or measured activation data. No exercise prescriptions or automatic health assessments.
+
+## Anatomy and high-resolution brand artwork
+
+`anatomy.js` contains original curved, bilateral SVG artwork (not a third-party asset or medical model). Workout plans specify primary and secondary regions; exercise lists and persisted fitness schema are unchanged. The mascot is an original vector redraw of the supplied panda reference, not an AI upscale: `branding/logo.svg`, transparent and dark 4096×4096 PNG masters, and size-specific PNG renders. The PNGs use a compact indexed palette and direct vector contour rasterization, not Lanczos downscaling. `/branding/` is excluded via `.vercelignore` and is never in the offline shell. The new splash uses external JS, session-scoped browser display, a 1.2–3 second load window and a CSS fail-safe. No device-specific iOS startup-image assets are included. Android can use its native manifest splash. Legacy icons are retained temporarily for stale offline clients.

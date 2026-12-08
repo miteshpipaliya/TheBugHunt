@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate},fitnessDay,weightProgress,validateFitness,muscleMap,workoutPlans};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',fs.readFileSync(path.join(base,'anatomy.js'),'utf8')+'\n'+source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate},fitnessDay,weightProgress,validateFitness,muscleMap,muscleLegend,workoutPlans,ANATOMY};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -129,15 +129,15 @@ test('Ring zero and full arc',api.dashRing(0,139,'Overall').includes('stroke-das
 test('Dashboard uses actual focus and expenses',api.dashboardDay(d).focus===api.dailyFocus(d)&&api.dashboardDay(d).spent===60.35&&api.dashActivityChart(d).includes('Logged focus minutes'));
 extra('dashDate',selected);extra('dashOpenDay','');test('Dashboard opens selected calendar date',location.hash==='#today'&&api.calendarView().includes('Date-specific dashboard task'));
 extra('dashSkill','A');test('Dashboard skill opens filtered curriculum',location.hash==='#curriculum'&&api.curriculum().includes('A / Python')&&!api.curriculum().includes('B / Git'));
-const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='Kiro'&&branding.short_name==='Kiro'&&branding.icons.every(x=>x.src.includes('panda-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/panda-32.png')&&html.includes('icons/panda-180.png')&&shell.includes('icons/panda-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));test('Kiro visible website branding',html.includes('<title>Kiro</title>')&&html.includes('name="apple-mobile-web-app-title" content="Kiro"')&&html.includes('Install Kiro')&&!html.includes('0x01'));
+const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='Kiro'&&branding.short_name==='Kiro'&&branding.icons.every(x=>x.src.includes('kiro-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/kiro-32.png')&&html.includes('icons/kiro-180.png')&&shell.includes('icons/kiro-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));test('Kiro visible website branding',html.includes('<title>Kiro</title>')&&html.includes('name="apple-mobile-web-app-title" content="Kiro"')&&html.includes('Install Kiro')&&!html.includes('0x01'));
 test('Kiro dashboard and notifications',api.lifeOverview().includes('Kiro / OVERVIEW')&&source.includes("new Notification('Kiro · Task reminder'"));
 test('Existing data and preferences preserved',source.includes("const KEY='the-bug-hunt-v1'")&&source.includes("'0x01-sound'")&&source.includes("'0x01-last-timer-alarm'")&&source.includes("'mitdev-techradar-cache-v1'"));
-test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-7')&&shell.includes("startsWith('mitdev-shell-')"));
+test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-8')&&shell.includes("startsWith('mitdev-shell-')"));
 test('Kiro install guidance',fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('Install Kiro'));
 
 const monday=api.dashboardWeek(d)[0],m=d.slice(0,7);
 test('Default weekly training schedule',api.fitnessDay(monday).plan==='chest'&&api.fitnessDay(api.shift(monday,2)).plan==='legs');
-test('Muscle map front and back targets',api.muscleMap(['chest','triceps']).includes('FRONT')&&api.muscleMap(['chest','triceps']).includes('BACK')&&api.muscleMap(['chest']).includes('muscle-region active'));
+test('Muscle map front and back targets',api.muscleMap(['chest','triceps']).includes('FRONT')&&api.muscleMap(['chest','triceps']).includes('BACK')&&api.muscleMap(['chest']).includes('m m-primary'));
 fire('change',{target:{dataset:{extraField:'gymDate'},value:d}});
 fire('change',{target:{dataset:{fitnessPlan:'day'},value:'chest'}});
 fire('change',{target:{dataset:{fitnessExercise:'0'},checked:true}});
@@ -158,4 +158,15 @@ test('Fitness survives backup validation',restoredFitness.weights[d]===67.5&&res
 const legacyFitness=JSON.parse(JSON.stringify(api.state));delete legacyFitness.life.fitness;test('Older backup initializes fitness',api.validate(legacyFitness).life.fitness.split.length===7);
 test('Invalid fitness backup rejected',(()=>{try{api.validateFitness({...restoredFitness,weights:{[d]:-1}});return false}catch{return true}})());
 test('Gym renders weight chart and exercise controls',api.gym().includes('Monthly weigh-ins')&&api.gym().includes('data-fitness-exercise')&&api.gym().includes('weight-chart'));
+
+const leg=api.workoutPlans.legs,legSvg=api.muscleMap(leg.muscles,leg.secondary);
+for(const k of ['quads','glutes','calves'])test('Primary legs '+k,legSvg.includes('class="m m-primary" data-muscle="'+k+'"'));
+test('Hamstrings secondary',legSvg.includes('class="m m-secondary" data-muscle="hamstrings"'));
+test('Rest day has no highlight classes',!api.muscleMap([],[]).includes('class="m m-primary"')&&!api.muscleMap([],[]).includes('class="m m-secondary"'));
+test('Bilateral anatomy paths',Object.values(api.ANATOMY).every(v=>Object.values(v.muscles).every(paths=>paths.length%2===0&&paths[0]!==paths[1])));
+test('Primary legend expands and rest message',api.muscleLegend(leg.muscles,leg.secondary).includes('+1 more')&&api.muscleLegend([],[]).includes('Rest day'));
+extra('muscleLegend','primary');test('Primary expansion displays all chips',api.muscleLegend(leg.muscles,leg.secondary).includes('Show less'));
+test('Anatomy script precedes app script',html.indexOf('src="anatomy.js"')>0&&html.indexOf('src="anatomy.js"')<html.indexOf('src="app.js"')&&shell.includes('./anatomy.js'));
+test('PWA 1024 and maskable icons',branding.icons.some(x=>x.sizes==='1024x1024')&&branding.icons.some(x=>x.purpose==='maskable')&&!shell.includes('branding/'));
+test('Startup splash and BugBoy signature',html.includes('<body><div id="splash"')&&html.includes('class="splash-signature">BugBoy')&&fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('kiroSplashShown'));
 console.log(passed+' smoke tests passed.');
