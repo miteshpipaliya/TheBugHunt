@@ -10,7 +10,30 @@ for(let i=0;i<8;i++){const base=i*6;sections.push({key:String.fromCharCode(65+i)
 const capstones=rows.slice(49,52).map(r=>({name:r[0],features:r[1].split(';'),tests:r[2].split(';')}));
 const topicIds=sections.flatMap(s=>s.topics.map((_,i)=>s.key+'-t'+i));
 const projectIds=sections.flatMap(s=>s.projects.map((_,i)=>s.key+'-p'+i)).concat(capstones.map((_,i)=>'Z-p'+i));
-const empty=()=>({version:1,topics:{},projects:{},todos:[],journal:[],screen:[],activity:{},life:{habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]}});
+const workoutPlans={
+ chest:{name:'Chest & triceps',muscles:['chest','triceps','shoulders'],exercises:[['Bench press','chest'],['Incline dumbbell press','chest'],['Cable fly','chest'],['Triceps pushdown','triceps'],['Overhead triceps extension','triceps']]},
+ back:{name:'Back & biceps',muscles:['lats','upperback','biceps','forearms'],exercises:[['Lat pulldown','lats'],['Seated cable row','upperback'],['One-arm dumbbell row','lats'],['Dumbbell curl','biceps'],['Hammer curl','forearms']]},
+ legs:{name:'Legs',muscles:['quads','hamstrings','glutes','calves'],exercises:[['Goblet squat','quads'],['Romanian deadlift','hamstrings'],['Leg press','quads'],['Leg curl','hamstrings'],['Standing calf raise','calves']]},
+ shoulders:{name:'Shoulders & core',muscles:['shoulders','upperback','abs','obliques'],exercises:[['Dumbbell shoulder press','shoulders'],['Lateral raise','shoulders'],['Face pull','upperback'],['Plank','abs'],['Side plank','obliques']]},
+ core:{name:'Abs & core',muscles:['abs','obliques'],exercises:[['Dead bug','abs'],['Bird dog','abs'],['Plank','abs'],['Side plank','obliques'],['Pallof press','obliques']]},
+ full:{name:'Full body',muscles:['chest','shoulders','lats','upperback','biceps','triceps','forearms','abs','obliques','quads','hamstrings','glutes','calves'],exercises:[['Goblet squat','quads'],['Push-up','chest'],['Dumbbell row','lats'],['Hip hinge','glutes'],['Farmer carry','forearms']]},
+ rest:{name:'Recovery / rest',muscles:[],exercises:[]}
+};
+const defaultSplit=['rest','chest','back','legs','rest','shoulders','full'];
+const muscleNames={chest:'Chest',shoulders:'Shoulders',triceps:'Triceps',biceps:'Biceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',upperback:'Upper back',lats:'Lats',quads:'Quadriceps',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves'};
+function emptyFitness(){return{split:[...defaultSplit],days:{},goals:{},weights:{}}}
+function validKg(n){return typeof n==='number'&&Number.isFinite(n)&&n>0&&n<=500}
+function validFitnessMonth(m){return typeof m==='string'&&validDate(m+'-01')}
+function validateFitness(raw){
+ const out=emptyFitness();if(raw===undefined)return out;if(!plain(raw))throw Error('Invalid fitness data');
+ if(!Array.isArray(raw.split)||raw.split.length!==7||raw.split.some(k=>!Object.hasOwn(workoutPlans,k)))throw Error('Invalid workout schedule');out.split=[...raw.split];
+ for(const key of ['days','goals','weights'])if(!plain(raw[key])||Object.keys(raw[key]).length>20000)throw Error('Invalid fitness '+key);
+ for(const [d,v] of Object.entries(raw.days)){if(!validDate(d)||!plain(v)||!Object.hasOwn(workoutPlans,v.plan)||!Array.isArray(v.done)||v.done.some(i=>!Number.isInteger(i)||i<0||i>=workoutPlans[v.plan].exercises.length))throw Error('Invalid workout record');out.days[d]={plan:v.plan,done:[...new Set(v.done)]}}
+ for(const [m,v] of Object.entries(raw.goals)){if(!validFitnessMonth(m)||!plain(v)||!validKg(v.start)||!validKg(v.target))throw Error('Invalid weight goal');out.goals[m]={start:v.start,target:v.target}}
+ for(const [d,v] of Object.entries(raw.weights)){if(!validDate(d)||!validKg(v))throw Error('Invalid weigh-in');out.weights[d]=v}
+ return out;
+}
+const empty=()=>({version:1,topics:{},projects:{},todos:[],journal:[],screen:[],activity:{},life:{habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},fitness:emptyFitness(),money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]}});
 const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const short=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function validate(raw){
@@ -127,7 +150,7 @@ window.addEventListener('hashchange',route);window.addEventListener('storage',e=
 
 
 function validateLife(raw){
- const clean={habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]};
+ const clean={habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},fitness:emptyFitness(),money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]};
  if(raw===undefined)return clean;if(!plain(raw))throw Error('Invalid life workspace.');
  const arr=(key,fn)=>{if(!Array.isArray(raw[key])||raw[key].length>20000)throw Error('Invalid '+key);const ids=new Set();return raw[key].map(x=>{if(!plain(x)||!short(x.id,120)||ids.has(x.id))throw Error('Invalid record ID');ids.add(x.id);return fn(x)})};
  const str=(x,n)=>{if(!short(x,n))throw Error('Missing record text');return short(x,n)};
@@ -140,6 +163,7 @@ function validateLife(raw){
  clean.goals=arr('goals',x=>({id:x.id,title:str(x.title,160),deadline:dt(x.deadline),progress:num(x.progress,0,100),priority:priority(x.priority),note:short(x.note,500)}));
  clean.expenses=arr('expenses',x=>({id:x.id,date:dt(x.date),label:str(x.label,120),category:str(x.category,80),amount:num(x.amount,0.01,1e9)}));
  if(raw.timer!==null&&raw.timer!==undefined){const x=raw.timer;if(!plain(x))throw Error('Invalid timer');clean.timer={label:str(x.label,100),minutes:num(x.minutes,1,180),end:num(x.end,1,9e15),remaining:x.remaining==null?null:num(x.remaining,0,10800000),mode:short(x.mode,40)||'Custom',breakMinutes:x.breakMinutes==null?0:num(x.breakMinutes,0,30),isBreak:x.isBreak===true}}
+ clean.fitness=validateFitness(raw.fitness);
  if(raw.gym!==undefined){if(!plain(raw.gym))throw Error('Invalid gym log');for(const [d,v] of Object.entries(raw.gym))if(validDate(d)&&v===true)clean.gym[d]=true}
  if(raw.money!==undefined)clean.money=arr('money',x=>{if(!['payable','receivable','purchase'].includes(x.kind))throw Error('Invalid money record');return{id:x.id,kind:x.kind,label:str(x.label,120),date:dt(x.date),amount:num(x.amount,.01,1e9),done:x.done===true,note:short(x.note,500)}});
  if(raw.stopwatch!=null){const x=raw.stopwatch;if(!plain(x))throw Error('Invalid stopwatch');clean.stopwatch={elapsed:num(x.elapsed,0,1e15),start:x.start==null?null:num(x.start,1,9e15)}}
@@ -311,11 +335,42 @@ function gymStats(){
  const dates=Object.keys(life().gym).filter(d=>life().gym[d]&&d<=today()).sort();let longest=0,run=0,prev='';for(const d of dates){run=prev&&shift(prev,1)===d?run+1:1;longest=Math.max(longest,run);prev=d}
  let d=today(),current=0;if(!life().gym[d])d=shift(d,-1);while(life().gym[d]){current++;d=shift(d,-1)}return{current,longest,total:dates.length};
 }
+function fitnessDay(d){const v=life().fitness;return v.days[d]||{plan:v.split[new Date(d+'T12:00:00').getDay()],done:[]}}
+function fitnessRecord(d){const v=life().fitness;if(!v.days[d])v.days[d]=fitnessDay(d);return v.days[d]}
+function weightProgress(m){
+ const v=life().fitness,g=v.goals[m]||null,logs=Object.entries(v.weights).filter(([d])=>d.startsWith(m+'-')&&d<=today()).sort(([a],[b])=>a.localeCompare(b));
+ const latest=logs.at(-1)?.[1]??null;let progress=0,remaining=null,reached=false;
+ if(g&&latest!==null){const dir=Math.sign(g.target-g.start);remaining=Math.max(0,dir===0?Math.abs(g.target-latest):dir*(g.target-latest));reached=remaining<0.000001;progress=dir===0?(reached?100:0):Math.max(0,Math.min(100,Math.round((latest-g.start)/(g.target-g.start)*100)))}
+ return{goal:g,logs,latest,remaining,reached,progress};
+}
+function fitnessKg(n){return n===null?'—':Number(n.toFixed(2)).toLocaleString('en-IN',{maximumFractionDigits:2})+' kg'}
+function planOptions(selected){return Object.entries(workoutPlans).map(([k,p])=>'<option value="'+k+'" '+(selected===k?'selected':'')+'>'+esc(p.name)+'</option>').join('')}
+function muscleMap(active){
+ // Original schematic vector anatomy, paired bilateral muscle regions, no external image assets.
+ const base='<ellipse cx="60" cy="21" rx="14" ry="19"/><path d="M52 35L49 45 30 50 22 76 28 101 20 133 12 159 15 178 23 179 32 157 43 122 43 154 34 193 35 218 39 251 34 272 52 275 57 252 60 221 63 252 68 275 86 272 81 251 85 218 86 193 77 154 77 122 88 157 97 179 105 178 108 159 100 133 92 101 98 76 90 50 71 45 68 35Z"/>';
+ const front={chest:'M57 49Q39 43 32 59L36 77 57 80Z',shoulders:'M31 50Q18 53 20 73L31 78 37 59Z',biceps:'M21 78L33 81 31 108 21 120 17 107Z',forearms:'M20 122L30 114 23 150 15 161 12 151Z',abs:'M47 82L58 83 58 97 45 97ZM45 100L58 100 58 114 46 115ZM46 118L58 117 58 139 50 133Z',obliques:'M35 82L44 85 42 116 49 137 38 134 32 111Z',quads:'M39 150L56 144 56 175 50 207 38 210 35 182Z',calves:'M40 218L52 216 53 232 47 254 40 250Z'};
+ const back={upperback:'M58 45L39 49 31 62 45 76 58 66Z',shoulders:'M31 50Q19 51 20 73L30 79 38 61Z',lats:'M34 77L45 78 58 70 58 117 48 133 37 120Z',triceps:'M21 79L32 82 30 109 20 122 16 107Z',forearms:'M20 125L30 114 23 150 15 161 12 151Z',glutes:'M39 136Q48 130 58 139L58 161Q47 173 38 159Z',hamstrings:'M39 168L57 166 53 190 50 208 38 211 34 191Z',calves:'M39 218Q47 211 54 220L52 243 46 255 38 246Z'};
+ const draw=(parts,label,x)=>'<g transform="translate('+x+' 12)"><g class="muscle-body">'+base+'</g>'+Object.entries(parts).map(([k,p])=>'<g class="muscle-region'+(active.includes(k)?' active':'')+'" data-muscle="'+k+'"><title>'+muscleNames[k]+'</title><path d="'+p+'"/><path d="'+p+'" transform="translate(120 0) scale(-1 1)"/></g>').join('')+'<text x="60" y="294" text-anchor="middle" class="muscle-label">'+label+'</text></g>';
+ return '<svg class="muscle-map" viewBox="0 0 290 318" role="img" aria-label="Front and back muscle diagram. Target areas: '+esc(active.map(k=>muscleNames[k]).join(', ')||'Recovery day')+'">'+draw(front,'FRONT',12)+draw(back,'BACK',157)+'</svg>';
+}
+function weightChart(m,p){
+ const days=new Date(Number(m.slice(0,4)),Number(m.slice(5)),0).getDate(),values=p.logs.map(x=>x[1]);if(p.goal)values.push(p.goal.start,p.goal.target);if(!values.length)return '<p class="empty">Log a weight to begin your monthly chart.</p>';
+ const lo=Math.min(...values)-.5,hi=Math.max(...values)+.5,x=d=>42+(Number(d.slice(-2))-1)/(days-1)*258,y=n=>14+(hi-n)/(hi-lo)*104;
+ const points=p.logs.map(([d,n])=>x(d)+','+y(n)).join(' ');
+ return '<svg class="weight-chart" viewBox="0 0 320 145" role="img" aria-label="Monthly recorded weight in kilograms">'+[0,.5,1].map(t=>'<line x1="42" x2="300" y1="'+(14+t*104)+'" y2="'+(14+t*104)+'" stroke="#414146" stroke-dasharray="3 4"/><text x="36" y="'+(18+t*104)+'" text-anchor="end">'+(hi-t*(hi-lo)).toFixed(1)+'</text>').join('')+(p.goal?'<line x1="42" x2="300" y1="'+y(p.goal.target)+'" y2="'+y(p.goal.target)+'" stroke="#a7ce93" stroke-dasharray="5 4"><title>Target '+p.goal.target+' kg</title></line>':'')+'<polyline points="'+points+'" fill="none" stroke="#ecdcc6" stroke-width="2.5" stroke-linejoin="round"/>'+p.logs.map(([d,n])=>'<circle cx="'+x(d)+'" cy="'+y(n)+'" r="3.5" fill="#ecdcc6"><title>'+d+': '+n+' kg</title></circle>').join('')+'<text x="42" y="138">1</text><text x="170" y="138" text-anchor="middle">'+Math.ceil(days/2)+'</text><text x="300" y="138" text-anchor="end">'+days+'</text></svg>';
+}
+function gymWeightPanel(d){
+ const m=d.slice(0,7),p=weightProgress(m),g=p.goal,weight=life().fitness.weights[d],remaining=p.remaining===null?'—':p.reached?'Reached':fitnessKg(p.remaining);
+ return '<section class="card fitness-weight"><div class="line"><div><div class="eyebrow">MONTHLY WEIGHT TRACKER</div><h2>'+esc(monthLabel(m))+'</h2></div><span class="tag">'+p.logs.length+' weigh-ins</span></div><div class="fitness-weight-stats"><div><small>Starting weight</small><strong>'+fitnessKg(g?.start??null)+'</strong></div><div><small>Latest weight</small><strong>'+fitnessKg(p.latest)+'</strong></div><div><small>Goal weight</small><strong>'+fitnessKg(g?.target??null)+'</strong></div><div><small>Remaining</small><strong>'+remaining+'</strong></div></div>'+(g&&p.latest!==null?'<div class="fitness-weight-progress">'+dashRing(p.progress,100,'Goal progress')+'<div><strong>'+(p.reached?'Goal reached':fitnessKg(p.remaining)+' to goal')+'</strong><p class="muted">Weight can fluctuate day to day. This is a directional progress estimate, not a health assessment.</p></div></div>':'<p class="muted">Set a starting weight and goal for this month, then record your actual weigh-ins.</p>')+
+ '<form id="fitness-goal-form" class="form-grid fitness-form"><label>Starting weight (kg)<input name="start" type="number" min="0.01" max="500" step="0.01" required value="'+(g?.start??'')+'"></label><label>Target weight (kg)<input name="target" type="number" min="0.01" max="500" step="0.01" required value="'+(g?.target??'')+'"></label><button class="primary wide">'+(g?'Update monthly goal':'Set monthly goal')+'</button></form>'+
+ '<form id="fitness-weight-form" class="fitness-weigh-form"><label>Weight on '+esc(longDate(d))+' (kg)<input name="weight" type="number" min="0.01" max="500" step="0.01" required value="'+(weight??'')+'" placeholder="Enter kg"></label><button class="primary">'+(weight?'Update':'Save weigh-in')+'</button></form>'+weightChart(m,p)+'<div class="fitness-log"><h3>Monthly weigh-ins</h3>'+(p.logs.length?[...p.logs].reverse().map(([date,n])=>'<div class="entry line"><span>'+esc(longDate(date))+'</span><strong>'+fitnessKg(n)+'</strong>'+extraBtn('fitnessDeleteWeight',date,'Delete','small danger')+'</div>').join(''):'<p class="muted">No weigh-ins yet.</p>')+'</div><p class="muted">Each month has its own goal and history. Choose a date in another month to view or set that month’s goal. Weigh-ins are optional; rest and sustainable progress matter.</p></section>';
+}
 function gym(){
- const s=gymStats(),end=today(),start=shift(end,-364),offset=(new Date(start+'T12:00:00').getDay()+6)%7;
- let heat='<div class="heat-scroll"><div class="heat gym-heat">';for(let i=0;i<offset;i++)heat+='<span class="cell blank"></span>';for(let i=0;i<365;i++){const d=shift(start,i);heat+='<button type="button" class="cell" data-level="'+(life().gym[d]?4:0)+'" data-extra="gymDate" data-key="'+d+'" title="'+longDate(d)+' · '+(life().gym[d]?'Gym completed':'Not logged')+'" aria-label="'+longDate(d)+'"></button>'}heat+='</div></div>';
- const history=Array.from({length:14},(_,i)=>shift(end,-i));
- return head('Gym tracker','A separate workout record and streak. Rest days are allowed; track consistency at your own pace.')+'<div class="grid">'+metric('Current streak',s.current+' days','Consecutive workout days')+metric('Best streak',s.longest+' days','Personal record')+metric('Gym visits',s.total,'All recorded dates')+metric('This month',Object.keys(life().gym).filter(d=>d.startsWith(end.slice(0,7))&&life().gym[d]).length,'Workout days')+'</div><section class="card"><h2>Workout activity · last 365 days</h2>'+heat+'<div class="legend">Not logged <i class="cell"></i><i class="cell" data-level="4"></i> Gym completed</div></section><section class="card"><div class="toolbar"><label>Workout date<input type="date" data-extra-field="gymDate" max="'+end+'" value="'+gymDate+'"></label></div><h2>'+longDate(gymDate)+'</h2><label class="check"><input type="checkbox" data-gym="'+gymDate+'" '+(life().gym[gymDate]?'checked':'')+'><span>Hit gym today</span></label></section><section class="card"><h2>Recent days</h2>'+history.map(d=>'<div class="entry line"><div><strong>'+longDate(d)+'</strong></div><label class="check"><input type="checkbox" data-gym="'+d+'" '+(life().gym[d]?'checked':'')+'><span>Hit gym</span></label></div>').join('')+'</section>';
+ const s=gymStats(),end=today(),start=shift(end,-364),offset=(new Date(start+'T12:00:00').getDay()+6)%7,d=gymDate,record=fitnessDay(d),plan=workoutPlans[record.plan];
+ let heat='<div class="heat-scroll"><div class="heat gym-heat">';for(let i=0;i<offset;i++)heat+='<span class="cell blank"></span>';for(let i=0;i<365;i++){const date=shift(start,i);heat+='<button type="button" class="cell" data-level="'+(life().gym[date]?4:0)+'" data-extra="gymDate" data-key="'+date+'" title="'+longDate(date)+' · '+(life().gym[date]?'Gym completed':'Not logged')+'" aria-label="'+longDate(date)+'"></button>'}heat+='</div></div>';
+ const history=Array.from({length:14},(_,i)=>shift(end,-i)),week=dashboardWeek(d);
+ const calendar='<section class="card fitness-calendar"><div class="line"><div><div class="eyebrow">TRAINING CALENDAR</div><h2>'+esc(longDate(d))+'</h2></div><label>Choose date<input type="date" data-extra-field="gymDate" max="'+end+'" value="'+d+'"></label></div><div class="fitness-week">'+week.map(date=>'<button type="button" class="fitness-day '+(date===d?'selected':'')+'" data-extra="gymDate" data-key="'+date+'" '+(date>end?'disabled':'')+' aria-pressed="'+(date===d)+'"><small>'+new Date(date+'T12:00:00').toLocaleDateString('en',{weekday:'short'})+'</small><strong>'+date.slice(-2)+'</strong><span>'+esc(workoutPlans[fitnessDay(date).plan].name)+'</span><i class="'+(life().gym[date]?'logged':'')+'"></i></button>').join('')+'</div></section>';
+ return head('Gym studio','Train consistently, track your workouts and follow your monthly weight goal.')+calendar+'<div class="grid">'+metric('Current streak',s.current+' days','Consecutive workout days')+metric('Best streak',s.longest+' days','Personal record')+metric('Gym visits',s.total,'All recorded dates')+metric('This month',Object.keys(life().gym).filter(date=>date.startsWith(d.slice(0,7))&&life().gym[date]).length,monthLabel(d.slice(0,7)))+'</div><div class="fitness-grid"><section class="card fitness-anatomy"><div class="line"><div><div class="eyebrow">TARGET MUSCLES</div><h2>'+esc(plan.name)+'</h2></div><span class="tag">'+(record.plan==='rest'?'Recovery':'Training')+'</span></div>'+muscleMap(plan.muscles)+'<div class="fitness-muscles">'+(plan.muscles.length?plan.muscles.map(k=>'<span><i></i>'+muscleNames[k]+'</span>').join(''):'<span>Rest day · no muscle targets</span>')+'</div><p class="muted">Highlighted regions show planned targets, not measured muscle activation.</p></section><section class="card fitness-workout"><div class="eyebrow">DAILY WORKOUT</div><h2>'+esc(plan.name)+'</h2><label>Workout for this date<select data-fitness-plan="day">'+planOptions(record.plan)+'</select></label><div class="line fitness-workout-progress"><strong>'+record.done.length+' / '+plan.exercises.length+' exercises</strong><span>'+percent(record.done.length,plan.exercises.length)+'%</span></div>'+bar(record.done.length,plan.exercises.length)+(plan.exercises.length?plan.exercises.map(([name,muscle],i)=>'<label class="check fitness-exercise"><input type="checkbox" data-fitness-exercise="'+i+'" '+(record.done.includes(i)?'checked':'')+'><span><strong>'+esc(name)+'</strong><small>'+muscleNames[muscle]+'</small></span></label>').join(''):'<p class="empty">Recovery day. Rest, gentle mobility or a comfortable walk are optional.</p>')+'<label class="check fitness-hit"><input type="checkbox" data-gym="'+d+'" '+(life().gym[d]?'checked':'')+'><span>Hit gym · workout completed</span></label><p class="muted">Choose exercises and loads appropriate to your ability. Checking exercises does not automatically mark a gym visit.</p></section>'+gymWeightPanel(d)+'<section class="card fitness-split"><div class="eyebrow">WEEKLY ROUTINE</div><h2>Customize your split</h2><p class="muted">Changes affect days without a saved workout record. Existing logged checklists stay as they were.</p><form id="fitness-split-form">'+[1,2,3,4,5,6,0].map(i=>'<label class="fitness-split-row"><span>'+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]+'</span><select name="day'+i+'">'+planOptions(life().fitness.split[i])+'</select></label>').join('')+'<button class="primary">Save weekly routine</button></form></section></div><section class="card"><h2>Workout activity · last 365 days</h2>'+heat+'<div class="legend">Not logged <i class="cell"></i><i class="cell" data-level="4"></i> Gym completed</div></section><section class="card"><h2>Recent days</h2>'+history.map(date=>'<div class="entry line"><div><strong>'+longDate(date)+'</strong><small class="fitness-history-label">'+esc(workoutPlans[fitnessDay(date).plan].name)+'</small></div><label class="check"><input type="checkbox" data-gym="'+date+'" '+(life().gym[date]?'checked':'')+'><span>Hit gym</span></label></div>').join('')+'</section>';
 }
 function focusPlus(){
  const t=life().timer,sw=life().stopwatch,sessions=[...life().sessions].sort((a,b)=>b.date.localeCompare(a.date));
@@ -348,7 +403,7 @@ function moneyPlus(){
 }
 function tickStopwatch(){const sw=life().stopwatch,el=document.getElementById('stopwatch-clock');if(!el)return;const n=Math.floor(((sw?.elapsed||0)+(sw?.start?Math.max(0,Date.now()-sw.start):0))/1000);el.textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
 root.addEventListener('change',e=>{
- const x=e.target,f=x.dataset.extraField;if(f==='dashboardDate'&&validDate(x.value)){dashboardDate=x.value;render();tickFocus();return}if(f==='calendarMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){calendarMonth=x.value;render()}if(f==='gymDate'&&validDate(x.value)&&x.value<=today()){gymDate=x.value;render()}if(x.dataset.gym&&validDate(x.dataset.gym)&&x.dataset.gym<=today()){const completed=x.checked&&!life().gym[x.dataset.gym];if(x.checked)life().gym[x.dataset.gym]=true;else delete life().gym[x.dataset.gym];commit('Gym log updated.',completed?'gym':'')}
+ const x=e.target,f=x.dataset.extraField;if(f==='dashboardDate'&&validDate(x.value)){dashboardDate=x.value;render();tickFocus();return}if(f==='calendarMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){calendarMonth=x.value;render()}if(f==='gymDate'&&validDate(x.value)&&x.value<=today()){gymDate=x.value;render()}if(x.dataset.gym&&validDate(x.dataset.gym)&&x.dataset.gym<=today()){const completed=x.checked&&!life().gym[x.dataset.gym];if(x.checked){life().gym[x.dataset.gym]=true;fitnessRecord(x.dataset.gym)}else delete life().gym[x.dataset.gym];commit('Gym log updated.',completed?'gym':'')}
  if(f==='technique'){const input=root.querySelector('#timer-form input[name="minutes"]');if(input&&techniques[x.value])input.value=techniques[x.value][0]}
 });
 root.addEventListener('submit',e=>{
@@ -531,4 +586,29 @@ function setupWorkspaceLauncher(){
  search.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=dlg.querySelector('.more-group:not([hidden]) a:not([hidden])');if(a){e.preventDefault();a.click()}}});
 }
 setupWorkspaceLauncher();
+
+// Fitness controls use the same persistence, validation, backup and sound system.
+root.addEventListener('change',e=>{
+ const x=e.target;if(!validDate(gymDate)||gymDate>today())return;
+ if(x.dataset.fitnessPlan==='day'&&Object.hasOwn(workoutPlans,x.value)){
+  const prev=fitnessDay(gymDate);if(prev.plan===x.value)return;
+  if(prev.done.length&&!confirm('Change workout and clear the exercise checks for this date?')){x.value=prev.plan;return}
+  life().fitness.days[gymDate]={plan:x.value,done:[]};commit('Workout updated.');return;
+ }
+ if(x.dataset.fitnessExercise!==undefined&&/^\d+$/.test(x.dataset.fitnessExercise)){
+  const i=Number(x.dataset.fitnessExercise),v=fitnessDay(gymDate);if(i>=workoutPlans[v.plan].exercises.length)return;
+  const checked=v.done.includes(i);if(checked===x.checked)return;
+  const rec=fitnessRecord(gymDate);rec.done=x.checked?[...rec.done,i]:rec.done.filter(n=>n!==i);commit('Exercise checklist updated.',x.checked?'task':'');
+ }
+});
+root.addEventListener('submit',e=>{
+ const form=e.target;if(!['fitness-goal-form','fitness-weight-form','fitness-split-form'].includes(form.id))return;e.preventDefault();
+ if(!validDate(gymDate)||gymDate>today())return message('Choose a valid workout date.',true);
+ const data=new FormData(form),v=life().fitness,m=gymDate.slice(0,7);
+ if(form.id==='fitness-split-form'){const split=Array.from({length:7},(_,i)=>String(data.get('day'+i)));if(split.some(k=>!Object.hasOwn(workoutPlans,k)))return message('Choose a valid workout for each day.',true);v.split=split;commit('Weekly routine saved.');return}
+ const kg=k=>Math.round(Number(data.get(k))*100)/100;
+ if(form.id==='fitness-goal-form'){const start=kg('start'),target=kg('target');if(!validKg(start)||!validKg(target))return message('Enter valid starting and target weights.',true);v.goals[m]={start,target};commit('Monthly weight goal saved.');return}
+ const n=kg('weight');if(!validKg(n))return message('Enter a valid weight in kg.',true);const was=weightProgress(m).reached;v.weights[gymDate]=n;const reached=weightProgress(m).reached;commit('Daily weigh-in saved.',reached&&!was?'goal':'');
+});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-extra]');if(b?.dataset.extra==='fitnessDeleteWeight'){const d=b.dataset.key;if(validDate(d)&&Object.hasOwn(life().fitness.weights,d)&&confirm('Delete this weigh-in?')){delete life().fitness.weights[d];commit('Weigh-in deleted.')}}});
 route();if(initialError)message(initialError,true);tickFocus();tickStopwatch();

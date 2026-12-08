@@ -96,3 +96,7 @@ Text-free panda mascot recreated from the supplied reference, with warm ivory an
 ## Kiro branding
 
 The website title, navigation, notification text, installation guidance, manifest name and short name now use Kiro. The panda artwork and theme remain unchanged. Historical storage keys, cache namespaces, notification tags, deployment URL, curriculum name and manifest ID are intentionally retained for compatibility. A different deployment origin has separate local data; export and import a backup to use a preview with existing records.
+
+## Gym Studio
+
+Editable Monday–Sunday training split (default: chest/triceps, back/biceps, legs, rest, shoulders/core, full body, rest), original animated schematic front/back muscle highlighting, date-specific workout overrides and exercise checklists, independent gym attendance and existing streaks. Monthly weight goals store an explicit starting and target weight, optional daily kg weigh-ins, directional progress, remaining amount, chart and editable/deletable records. Each month has independent goals; historical data is retained. Existing localStorage and backup format remain compatible; older backups initialize new fitness fields. The illustrative map is not medical or measured activation data. No exercise prescriptions or automatic health assessments.
