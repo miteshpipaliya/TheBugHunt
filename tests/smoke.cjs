@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -77,4 +77,20 @@ action('cancelTimer','',true);
 extra('moneyTab','receivable');test('Money category shows only selected form',api.moneyPlus().includes('Money I will receive')&&api.moneyPlus().includes('Classmate')&&!api.moneyPlus().includes('Record expense'));
 extra('moneyTab','expense');test('Expense tab retains ledger',api.moneyPlus().includes('Record expense')&&api.moneyPlus().includes('₹60.35'));
 extra('moneyTab','overview');test('Money overview removes forms',!api.moneyPlus().includes('id="money-form"')&&!api.moneyPlus().includes('id="expense-form"'));
+
+extra('projectNew','');submit('work-project-form',{title:'MessPass',status:'Future',priority:'High',deadline:'2028-02-29',progress:'10',repo:'',description:'Hostel pilot'});
+test('Personal project created separately from curriculum',api.state.life.workProjects.length===1&&api.projectIds.length===43);
+const wp=api.state.life.workProjects[0];extra('projectOpen',wp.id);submit('project-milestone-form',{title:'Design database'});
+test('Project milestone added',wp.milestones.length===1&&api.projectsView().includes('Design database'));
+fire('change',{target:{dataset:{workMilestone:wp.milestones[0].id},checked:true}});test('Project milestone completion persists',wp.milestones[0].done);
+extra('projectEdit',wp.id);submit('work-project-form',{title:'MessPass pilot',status:'Working',priority:'Medium',deadline:'2028-02-29',progress:'35',repo:'',description:'Build and test'});
+test('Project editing and category change',wp.status==='Working'&&wp.progress===35&&wp.title==='MessPass pilot'&&wp.milestones.length===1);
+extra('projectFilter','Future');test('Future filter excludes working project',!api.projectsView().includes('MessPass pilot'));
+extra('projectFilter','Working');test('Working filter includes project',api.projectsView().includes('MessPass pilot'));
+extra('projectOpen',wp.id);extra('projectComplete',wp.id);test('Completed projects move to completed status',wp.status==='Completed'&&wp.progress===100);
+const savedProject=api.validate(JSON.parse(JSON.stringify(api.state)));test('Project and milestone survive backup restore',savedProject.life.workProjects[0].milestones[0].done);
+delete savedProject.life.workProjects;test('Old backup adds empty projects safely',api.validate(savedProject).life.workProjects.length===0);
+test('Unsafe project links rejected',api.safeProjectUrl('javascript:alert(1)')==='');
+if(typeof URL==='function')test('HTTPS project links accepted',api.safeProjectUrl('https://example.com')==='https://example.com/');
+extra('projectDelete',wp.id);test('Project deletion',api.state.life.workProjects.length===0);
 console.log(passed+' smoke tests passed.');

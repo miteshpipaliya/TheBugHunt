@@ -51,3 +51,7 @@ Design your day. Build your future.
 ## Install MitDev
 
 Use Download in the top header. Chromium browsers can show the native installation prompt when eligible; on iPhone/iPad use Safari → Share → Add to Home Screen. Desktop Chrome and Edge also expose installation through their browser menus. The app uses the existing logo, standalone manifest, 192/512 PNG icons, a maskable icon and an offline app-shell service worker. Initial online load is required. Data stays in the browser; reminders still require the app to be open. Native install and offline behavior should be verified on target devices.
+
+## Projects and mobile layout
+
+Mobile dock: Home, Calendar, Focus, Projects, More. More contains Learn, Goals, Journal, Gym, Money and Settings. Projects is separate from the Bug Hunt curriculum: create and edit personal projects with Ongoing, Working, Future or Completed status, priority, optional deadline, manual progress, repository link, description and milestones. Existing records are preserved; all projects are included in local backups. No cloud sync or new background push is included.
