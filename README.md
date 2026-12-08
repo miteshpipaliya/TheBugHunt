@@ -6,14 +6,14 @@ A local-first personal daily-life workspace. The Bug Hunt remains the learning c
 
 - Floating Techfest-inspired icon rail on desktop, scrollable mobile bottom dock, violet/mint dark theme, motion with reduced-motion support.
 - Home dashboard with habits, sleep, focus, screen time, weekly focus chart, goals, and learning statistics.
-- Planner: dated tasks with create, edit, complete and delete.
+- Calendar: true month grid, Sunday–Saturday alignment, month jump, date-specific task dialog, priorities and optional reminder times; CRUD and completion.
 - Routine: recurring custom habits, date-based checklists, wellbeing log (sleep, water, exercise, mood, reflection).
-- Focus studio: persistent countdown, explicit completion logging, manual sessions and recent history.
+- Focus studio: Pomodoro 25/5, 50/10, 52/17, 90/15, custom timer, pause/resume/restart, rest countdown, stopwatch and explicit session logging.
 - Learn: 96 concept checks, 40 practice projects and 3 capstones from The Bug Hunt.
-- Goals: target dates, progress and CRUD.
+- Goals: target dates, high/medium/low priority, milestone notes, progress, overdue indicators and CRUD.
 - Journal: dated private entries and CRUD.
-- Screen: manual app usage with monthly ranking and totals.
-- Money: INR expense ledger, categories, monthly totals and CRUD.
+- Gym: independent 365-day workout heatmap, current/best streak, dated checklist and weekday labels. Screen-time UI is hidden; previous records remain in backups.
+- Money: INR expense ledger, payables, receivables, due dates, settlement, planned purchases this month and next month, categories, monthly totals and CRUD.
 - Settings: JSON export, validated restore, reset and older Bug Hunt backup compatibility.
 
 ## Local development
@@ -32,11 +32,11 @@ Static site, framework Other, repository root, no build/install command, output 
 
 ## Privacy and storage
 
-Records are localStorage data scoped to the browser and website origin. Existing data on the same origin is retained using the original key. Export/import to transfer from another origin or device. No cloud login, cross-device sync, automatic phone screen-time collection or background timer notifications. Focus timers use a persisted end time and must be explicitly logged after completion. The streak tracks learning actions, not actual GitHub commits. Multiple simultaneous editing tabs can overwrite changes; use one editing tab. Back up regularly. Backups contain personal information; keep them private.
+Records are localStorage data scoped to the browser and website origin. Existing data on the same origin is retained using the original key. Export/import to transfer from another origin or device. No cloud login or cross-device sync. Calendar reminders use local device time and are checked while the application is open; system notifications require browser support and permission. Closed-browser delivery and background push are not implemented. Focus timers use a persisted end time and must be explicitly logged after completion. The streak tracks learning actions, not actual GitHub commits. Multiple simultaneous editing tabs can overwrite changes; use one editing tab. Back up regularly. Backups contain personal information; keep them private.
 
 ## Tests
 
-`node tests/smoke.cjs` (Node.js 20+). Mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
+`node tests/smoke.cjs` (Node.js 20+). 52 mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
 
 ## Source
 
