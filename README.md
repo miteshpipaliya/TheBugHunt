@@ -1,4 +1,4 @@
-# mitdev — Personal OS
+# MitDev
 
 A local-first personal daily-life workspace. The Bug Hunt remains the learning curriculum inside mitdev.
 
@@ -7,7 +7,6 @@ A local-first personal daily-life workspace. The Bug Hunt remains the learning c
 - Floating Techfest-inspired icon rail on desktop, scrollable mobile bottom dock, violet/mint dark theme, motion with reduced-motion support.
 - Home dashboard with habits, sleep, focus, screen time, weekly focus chart, goals, and learning statistics.
 - Calendar: true month grid, Sunday–Saturday alignment, month jump, date-specific task dialog, priorities and optional reminder times; CRUD and completion.
-- Routine: recurring custom habits, date-based checklists, wellbeing log (sleep, water, exercise, mood, reflection).
 - Focus studio: Pomodoro 25/5, 50/10, 52/17, 90/15, custom timer, pause/resume/restart, rest countdown, stopwatch and explicit session logging.
 - Learn: 96 concept checks, 40 practice projects and 3 capstones from The Bug Hunt.
 - Goals: target dates, high/medium/low priority, milestone notes, progress, overdue indicators and CRUD.
@@ -36,7 +35,7 @@ Records are localStorage data scoped to the browser and website origin. Existing
 
 ## Tests
 
-`node tests/smoke.cjs` (Node.js 20+). 52 mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
+`node tests/smoke.cjs` (Node.js 20+). 60 mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
 
 ## Source
 
@@ -48,3 +47,7 @@ Records are localStorage data scoped to the browser and website origin. Existing
 - `vercel.json`: static deployment configuration
 
 Design your day. Build your future.
+
+## Install MitDev
+
+Use Download in the top header. Chromium browsers can show the native installation prompt when eligible; on iPhone/iPad use Safari → Share → Add to Home Screen. Desktop Chrome and Edge also expose installation through their browser menus. The app uses the existing logo, standalone manifest, 192/512 PNG icons, a maskable icon and an offline app-shell service worker. Initial online load is required. Data stays in the browser; reminders still require the app to be open. Native install and offline behavior should be verified on target devices.
