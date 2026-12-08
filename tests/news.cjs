@@ -10,3 +10,5 @@ a.equal(e.hnItems({hits:[{title:'Story',url:'https://example.com',created_at:'20
 a.equal(e.feedItems({items:[{title:'Story',link:'https://techcrunch.com/news',isoDate:'2026-12-08T01:00:00Z',mediaContent:[{$:{url:'https://techcrunch.com/photo.jpg'}}]}]},'TechCrunch')[0].image,'https://techcrunch.com/photo.jpg');
 a.equal(e.feedItems({items:[{title:'Story',link:'https://techcrunch.com/news',isoDate:'2026-12-08T01:00:00Z',content:'<img src="https://techcrunch.com/photo.jpg">'}]},'TechCrunch')[0].image,'https://techcrunch.com/photo.jpg');
 console.log('11 news engine assertions passed.');
+
+const p=require('../lib/news-photos.cjs');for(const [category,ids] of Object.entries(p.photos)){a.ok(ids.includes(Number(p.photoId(category,'https://example.org/story'))));a.ok(p.allowed.has(p.photoId(category,'https://example.org/story')))}a.equal(p.photoId('AI','same'),p.photoId('AI','same'));a.ok(!p.allowed.has('https://example.org'));console.log('16 photo catalog assertions passed.');
