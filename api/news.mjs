@@ -10,7 +10,7 @@ const feeds=[
  ['GitHub Blog','https://github.blog/feed/','Coding'],
  ['OpenAI News','https://openai.com/news/rss.xml','AI']
 ];
-const key='mitdev-thebughunt-techradar-v3';
+const key='mitdev-thebughunt-techradar-v4';
 async function read(url,json=false){
  let err;for(let i=0;i<2;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(4500),headers:{'User-Agent':'MitDev personal news reader/1.0','Accept':json?'application/json':'application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);return json?await r.json():await r.text()}catch(e){err=e}}
  throw err;
@@ -23,7 +23,7 @@ async function collect(now){
  const articles=digest(groups,now).map(a=>({...a,stockPhoto:catalog.photoId(a.category,a.url)}));
  const sources=settled.map((x,i)=>({name:i<feeds.length?feeds[i][0]+(feeds[i][2]==='India'?' India':''):'Hacker News',ok:x.status==='fulfilled',count:x.status==='fulfilled'?x.value.length:0}));
  if(!articles.length)throw Error('No usable recent articles from configured sources.');
- return {version:1,day:dayKey(now),updatedAt:new Date(now).toISOString(),articles,sources};
+ return {version:1,day:dayKey(now),updatedAt:new Date(now).toISOString(),articles,sources,olderOnly:articles.every(a=>now-Date.parse(a.publishedAt)>DAY)};
 }
 let pending=null;
 export default async function handler(req,res){
@@ -34,7 +34,7 @@ export default async function handler(req,res){
  const now=Date.now();
  const manual=req.query?.refresh==='1',age=now-Date.parse(old?.updatedAt||'');
  // Bound refresh cost to one collection per five minutes per regional cache.
- if(old?.articles?.length&&old.day===dayKey(now)&&age>=0&&(!manual||age<300000))return res.status(200).json({...old,stale:false,refreshLimited:manual&&age<300000});
+ if(old?.articles?.length&&old.day===dayKey(now)&&age>=0&&age<DAY&&(!manual||age<300000))return res.status(200).json({...old,stale:false,refreshLimited:manual&&age<300000});
  try{
   if(!pending)pending=collect(now).finally(()=>{pending=null});
   const data=await pending;

@@ -12,3 +12,11 @@ a.equal(e.feedItems({items:[{title:'Story',link:'https://techcrunch.com/news',is
 console.log('11 news engine assertions passed.');
 
 const p=require('../lib/news-photos.cjs');for(const [category,ids] of Object.entries(p.photos)){a.ok(ids.includes(Number(p.photoId(category,'https://example.org/story'))));a.ok(p.allowed.has(p.photoId(category,'https://example.org/story')))}a.equal(p.photoId('AI','same'),p.photoId('AI','same'));a.ok(!p.allowed.has('https://example.org'));console.log('16 photo catalog assertions passed.');
+
+a.equal(e.excerpt('<p>Hello &amp; world</p><script>ignored</script>'),'Hello & world');
+a.ok(e.excerpt(Array(50).fill('word').join(' ')).split(' ').length<=25);
+const popular=e.digest([[item('Popular','https://example.org/pop','2026-12-08T05:00:00Z','Hacker News',{score:1000,comments:100}),item('Quiet','https://example.org/quiet','2026-12-08T05:00:00Z'),item('Yesterday','https://example.org/old','2026-12-06T05:00:00Z','Hacker News',{score:10000})]],now);
+a.equal(popular.length,2);a.equal(popular[0].title,'Popular');
+const merged=e.digest([[item('Same','https://example.org/same','2026-12-08T05:00:00Z','Publisher',{preview:'Short description'})],[item('Same','https://example.org/same','2026-12-08T06:00:00Z','Hacker News',{dateKind:'submitted',score:123,comments:42,discussion:'456'})]],now);
+a.equal(merged[0].source,'Publisher');a.equal(merged[0].preview,'Short description');a.equal(merged[0].score,123);a.equal(merged[0].comments,42);
+console.log('8 editorial ranking and excerpt assertions passed.');
