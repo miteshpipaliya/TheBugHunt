@@ -413,7 +413,7 @@ function moneyPlus(){
 }
 function tickStopwatch(){const sw=life().stopwatch,el=document.getElementById('stopwatch-clock');if(!el)return;const n=Math.floor(((sw?.elapsed||0)+(sw?.start?Math.max(0,Date.now()-sw.start):0))/1000);el.textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
 root.addEventListener('change',e=>{
- const x=e.target,f=x.dataset.extraField;if(f==='dashboardDate'&&validDate(x.value)){dashboardDate=x.value;render();tickFocus();return}if(f==='calendarMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){calendarMonth=x.value;render()}if(f==='gymDate'&&validDate(x.value)&&x.value<=today()){gymDate=x.value;render()}if(x.dataset.gym&&validDate(x.dataset.gym)&&x.dataset.gym<=today()){const completed=x.checked&&!life().gym[x.dataset.gym];if(x.checked){life().gym[x.dataset.gym]=true;fitnessRecord(x.dataset.gym)}else delete life().gym[x.dataset.gym];commit('Gym log updated.',completed?'gym':'')}
+ const x=e.target,f=x.dataset.extraField;if(f==='dashboardDate'&&validDate(x.value)){dashboardDate=x.value;render();tickFocus();return}if(f==='calendarMonth'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.value)){calendarMonth=x.value;taskDate=calendarMonth+'-01';render()}if(f==='gymDate'&&validDate(x.value)&&x.value<=today()){gymDate=x.value;render()}if(x.dataset.gym&&validDate(x.dataset.gym)&&x.dataset.gym<=today()){const completed=x.checked&&!life().gym[x.dataset.gym];if(x.checked){life().gym[x.dataset.gym]=true;fitnessRecord(x.dataset.gym)}else delete life().gym[x.dataset.gym];commit('Gym log updated.',completed?'gym':'')}
  if(f==='technique'){const input=root.querySelector('#timer-form input[name="minutes"]');if(input&&techniques[x.value])input.value=techniques[x.value][0]}
 });
 root.addEventListener('submit',e=>{
@@ -619,7 +619,7 @@ function setupWorkspaceLauncher(){
  if(!dlg?.querySelectorAll||!search?.addEventListener)return;
  const items='a[data-page],button[data-command]';
  function filter(){let count=0;for(const group of dlg.querySelectorAll('.more-group')){let visible=0;for(const a of group.querySelectorAll(items)){const yes=workspaceMatch(search.value,a.textContent+' '+(a.dataset.page||a.dataset.command||''));a.hidden=!yes;if(yes)visible++}group.hidden=visible===0;count+=visible}document.getElementById('more-empty').hidden=count>0}
- function reset(){search.value='';filter()}
+ function reset(){search.value='';filter();dlg.querySelector('button[data-command="sound"]')?.setAttribute('aria-pressed',String(uiSound))}
  function show(){reset();if(!dlg.open)dlg.showModal();search.focus()}
  open?.addEventListener('click',show);document.getElementById('command-search')?.addEventListener('click',show);mobile?.addEventListener('click',()=>{reset();search.focus()});
  search.addEventListener('input',filter);dlg.addEventListener('close',reset);

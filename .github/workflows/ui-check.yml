@@ -1,0 +1,35 @@
+name: Kiro UI verification
+on:
+  push:
+    branches: [ClaudeUI, main]
+    paths:
+      - '**.js'
+      - '**.cjs'
+      - '**.css'
+      - '**.html'
+      - 'manifest.webmanifest'
+      - '.github/workflows/ui-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm install --no-save --package-lock=false playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Start local server with production CSP
+        run: |
+          node -e 'const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),headers=require("./vercel.json").headers[0].headers;http.createServer((req,res)=>{const u=new URL(req.url,"http://localhost"),p=path.join(process.cwd(),u.pathname==="/"?"/index.html":u.pathname);for(const h of headers)res.setHeader(h.key,h.value);const mime={".js":"application/javascript",".css":"text/css",".html":"text/html",".png":"image/png",".webmanifest":"application/manifest+json",".svg":"image/svg+xml"};res.setHeader("Content-Type",mime[path.extname(p)]||"text/plain");fs.readFile(p,(e,b)=>{if(e){res.statusCode=404;res.end("Not found")}else res.end(b)})}).listen(8765,"127.0.0.1")' > /tmp/kiro-server.log 2>&1 &
+      - run: node tests/ui-browser.cjs
+      - name: Lighthouse accessibility
+        run: |
+          export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          npx lighthouse http://127.0.0.1:8765/ --only-categories=accessibility --output=json --output-path=/tmp/kiro-lighthouse.json --chrome-flags="--headless --no-sandbox" --quiet
+          node -e 'const s=require("/tmp/kiro-lighthouse.json").categories.accessibility.score*100; console.log("Accessibility:",s);if(s<90)process.exit(1)'
