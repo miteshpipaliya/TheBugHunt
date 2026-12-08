@@ -267,3 +267,6 @@ dialog:not(#immersive-timer){box-shadow:none;border:1px solid var(--hair)}.mobil
 
 /* Resolve legacy mobile visibility and retain compact, scroll-safe panels. */
 @media(max-width:680px){.sidebar nav>a[data-page="gym"]{display:flex}.header-right{min-width:0}.top .mobile-brand{align-self:start}.cal-day{overflow:hidden}.calendar-head .row{max-width:100%}.calendar-head .month-jump input{max-width:100%}.dashboard-v4 .dash-card-head{flex-wrap:wrap}.dash-add-task{flex-wrap:wrap}.dash-add-task label{min-width:100px}.fitness-weigh-form{flex-wrap:wrap}.fitness-grid>*,.news-grid>*,.dash-bento>*{min-width:0}.day-workspace .day-sidebar .row{flex-wrap:wrap}.top .header-right .news-header-link{width:48px;height:48px}.top .header-right #today-label{display:block}}
+
+/* Keep horizontally scrolling tab groups inside the content gutter, including 320px screens. */
+@media(max-width:680px){.project-tabs,.money-tabs,.news-filters{margin-inline:0;padding-inline:0;max-width:100%;min-width:0;overflow-x:auto}.page-heading .hero{flex:1 1 145px;max-width:100%}.page-heading>button{margin-top:0;max-width:100%}.work-project-grid{min-width:0;max-width:100%}}
