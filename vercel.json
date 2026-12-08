@@ -1,7 +1,7 @@
 {
   "framework": null,
   "buildCommand": null,
-  "installCommand": null,
+  "installCommand": "npm install --omit=dev",
   "outputDirectory": ".",
   "headers": [
     {
@@ -21,7 +21,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://techcrunch.com https://*.techcrunch.com https://*.wp.com https://techcrunch.wpcomstaging.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
         }
       ]
     },
@@ -47,5 +47,16 @@
         }
       ]
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/news",
+      "schedule": "0 1 * * *"
+    }
+  ],
+  "functions": {
+    "api/news.mjs": {
+      "maxDuration": 30
+    }
+  }
 }

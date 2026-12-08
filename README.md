@@ -55,3 +55,7 @@ Use Download in the top header. Chromium browsers can show the native installati
 ## Projects and mobile layout
 
 Mobile dock: Home, Calendar, Focus, Projects, More. More contains Learn, Goals, Journal, Gym, Money and Settings. Projects is separate from the Bug Hunt curriculum: create and edit personal projects with Ongoing, Working, Future or Completed status, priority, optional deadline, manual progress, repository link, description and milestones. Existing records are preserved; all projects are included in local backups. No cloud sync or new background push is included.
+
+## Tech Radar
+
+News is available from the header, desktop rail and mobile More menu. The Vercel `/api/news` function collects TechCrunch RSS (including India), GitHub Blog, OpenAI News and Hacker News via the Algolia public search API. No API key or paid subscription is needed. It caches a daily briefing in regional Runtime Cache, refreshed on demand or by the daily 01:00 UTC cron (06:30 IST, Hobby scheduling may run up to 59 minutes later). The cache is ephemeral; browsers preserve their last successful briefing for offline viewing. Only source titles, dates, links and permitted TechCrunch feed thumbnails are displayed. HN dates are submission dates. Older stories are labeled. No guaranteed number of fresh articles, AI summaries, or closed-app push notifications. Bookmarks, opened history and project/calendar additions stay local. Run `npm install` and `npm test` for tests; use Vercel dev for the API locally.
