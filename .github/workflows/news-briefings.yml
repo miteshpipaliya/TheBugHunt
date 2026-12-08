@@ -1,0 +1,68 @@
+name: Daily Tech Radar briefings
+on:
+  schedule:
+    - cron: '45 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/generate_briefings.py', '.github/workflows/news-briefings.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mitdev-news-briefings
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only runtime
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==4.51.3 trafilatura==2.0.0 beautifulsoup4==4.13.4 requests==2.32.4
+      - name: Generate original explanations
+        run: python scripts/generate_briefings.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news-briefings
+          path: data/news-briefings.json
+          retention-days: 1
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: news-briefings
+          path: incoming
+      - name: Merge and publish summaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/news-briefings.json')
+          old=json.loads(p.read_text())['articles']
+          incoming=json.loads(Path('incoming/news-briefings.json').read_text())['articles']
+          old.update({k:v for k,v in incoming.items() if k not in old})
+          seeds={k:v for k,v in old.items() if v.get('basis','').startswith('Source-grounded')}
+          p.write_text(json.dumps({'version':1,'articles':{**seeds,**dict(list(old.items())[-120:])}},ensure_ascii=False,indent=2)+'\n')
+          PY
+          git diff --quiet -- data/news-briefings.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news-briefings.json
+          git commit -m "Refresh daily Tech Radar briefings"
+          git pull --rebase origin main
+          git push origin HEAD:main
