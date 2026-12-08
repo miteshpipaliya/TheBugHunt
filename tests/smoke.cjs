@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -93,4 +93,10 @@ delete savedProject.life.workProjects;test('Old backup adds empty projects safel
 test('Unsafe project links rejected',api.safeProjectUrl('javascript:alert(1)')==='');
 if(typeof URL==='function')test('HTTPS project links accepted',api.safeProjectUrl('https://example.com')==='https://example.com/');
 extra('projectDelete',wp.id);test('Project deletion',api.state.life.workProjects.length===0);
+test('Seven segment zero and long duration',api.clockText(0)==='00:00'&&api.clockText(10800)==='180:00');
+test('Timer uses remaining time while paused',api.timerSeconds({remaining:12345,end:0},50000)===13);
+test('Timer uses absolute deadline and clamps expired',api.timerSeconds({remaining:null,end:5000},1000)===4&&api.timerSeconds({remaining:null,end:5000},6000)===0);
+test('Digital clock accessible label',api.digitalMarkup(1500).includes('aria-label="25:00"')&&api.digitalMarkup(1500).includes('seg-off'));
+test('Command dashboard preserves learning and shortcuts',api.lifeOverview().includes('Learning activity')&&api.lifeOverview().includes('Today’s schedule')&&api.lifeOverview().includes('Tech Radar'));
+test('Fullscreen start control available',api.focusPlus().includes('data-ui="startFullscreen"'));
 console.log(passed+' smoke tests passed.');
