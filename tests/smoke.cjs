@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -99,4 +99,7 @@ test('Timer uses absolute deadline and clamps expired',api.timerSeconds({remaini
 test('Digital clock accessible label',api.digitalMarkup(1500).includes('aria-label="25:00"')&&api.digitalMarkup(1500).includes('seg-off'));
 test('Command dashboard preserves learning and shortcuts',api.lifeOverview().includes('Learning activity')&&api.lifeOverview().includes('Today’s schedule')&&api.lifeOverview().includes('Tech Radar'));
 test('Fullscreen start control available',api.focusPlus().includes('data-ui="startFullscreen"'));
+test('Workspace search is case insensitive',api.workspaceMatch('tech radar','Tech Radar daily technology briefings'));
+test('Workspace search requires all terms',!api.workspaceMatch('gym money','Gym training'));
+test('Empty workspace search includes all',api.workspaceMatch('  ','Calendar'));
 console.log(passed+' smoke tests passed.');

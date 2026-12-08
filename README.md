@@ -76,3 +76,7 @@ Daily GitHub Actions CPU inference uses open-weight Qwen2.5-1.5B-Instruct and pu
 ## 0x01 interface
 
 Responsive cyberpunk dashboard, real local data, seven-segment timer, fullscreen or immersive fallback, optional Web Audio feedback and supported Screen Wake Lock. Existing local-storage key and backup schema are unchanged. No cloud metrics are simulated. Browser/OS policies may restrict sound, fullscreen and wake lock. Existing news backend remains unchanged.
+
+## Crystal identity and workspace launcher
+
+0x01 uses the approved purple crystal artwork cropped above the lettering (resampled for web/PWA icons). The manifest id and all local storage keys are unchanged. The desktop and mobile layouts use a quieter purple palette and grouped, searchable More workspaces; all eleven existing routes remain available. New icon filenames and service-worker cache version help refresh installed apps. Existing installation icons may need an OS/browser refresh or reinstall; export a backup first. Full physical-device testing is still required.
