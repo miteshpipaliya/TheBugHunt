@@ -132,7 +132,7 @@ extra('dashSkill','A');test('Dashboard skill opens filtered curriculum',location
 const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='Kiro'&&branding.short_name==='Kiro'&&branding.icons.every(x=>x.src.includes('kiro-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/kiro-32.png')&&html.includes('icons/kiro-180.png')&&shell.includes('icons/kiro-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));test('Kiro visible website branding',html.includes('<title>Kiro</title>')&&html.includes('name="apple-mobile-web-app-title" content="Kiro"')&&html.includes('Install Kiro')&&!html.includes('0x01'));
 test('Kiro dashboard and notifications',api.lifeOverview().includes('Kiro / OVERVIEW')&&source.includes("new Notification('Kiro · Task reminder'"));
 test('Existing data and preferences preserved',source.includes("const KEY='the-bug-hunt-v1'")&&source.includes("'0x01-sound'")&&source.includes("'0x01-last-timer-alarm'")&&source.includes("'mitdev-techradar-cache-v1'"));
-test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-9-claudeui')&&shell.includes("startsWith('mitdev-shell-')"));
+test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-10-wheel')&&shell.includes("startsWith('mitdev-shell-')"));
 test('Kiro install guidance',fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('Install Kiro'));
 
 const monday=api.dashboardWeek(d)[0],m=d.slice(0,7);
@@ -176,5 +176,7 @@ test('Command destinations reuse existing pages',api.commandDestination('task')=
 test('Calendar week preview renders real dates and task titles',api.calendarWeekPreview(d).includes('calendar-week-preview')&&api.calendarWeekPreview(d).includes('data-extra="openDay"'));
 test('Calendar floating add button',api.calendarView().includes('class="calendar-fab primary"'));
 test('More and command search include all pages and actions', ['overview','today','focus','gym','projects','news','curriculum','goals','journal','budget','settings'].every(k=>html.includes('data-page="'+k+'"'))&&['task','focus','weight','install','sound'].every(k=>html.includes('data-command="'+k+'"'))&&html.includes('id="command-search"'));
-test('Spacious UI keeps anatomy cached',shell.includes('./anatomy.js')&&shell.includes('mitdev-shell-kiro-9-claudeui'));
+test('Spacious UI keeps anatomy cached',shell.includes('./anatomy.js')&&shell.includes('mitdev-shell-kiro-10-wheel'));
+test('Dedicated dock tick',api.soundPattern('tick')[0]===1800);
+test('Wheel script cached and update activation',html.includes('src="dock.js"')&&shell.includes('./dock.js')&&shell.includes('self.skipWaiting()'));
 console.log(passed+' smoke tests passed.');

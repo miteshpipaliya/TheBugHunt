@@ -29,3 +29,11 @@ function setupSplash(){
  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded,{once:true});
 }
 setupSplash();
+
+if('serviceWorker' in navigator){let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled){const t=document.getElementById('update-toast');if(t)t.hidden=false}controlled=true});document.getElementById('update-reload')?.addEventListener('click',()=>{if(document.querySelector('dialog[open]')||typeof life==='function'&&life().timer){document.querySelector('#update-toast span').textContent='Close dialogs and finish or cancel your timer before reloading.';return}location.reload()})}
+async function requestStorageProtection(){try{window.kiroStorageProtected=!!(await navigator.storage?.persisted?.()||await navigator.storage?.persist?.())}catch{window.kiroStorageProtected=false}const el=document.getElementById('storage-protection');if(el)el.textContent=window.kiroStorageProtected?'Yes':'No'}
+if(document.readyState==='complete')requestStorageProtection();else window.addEventListener('load',requestStorageProtection,{once:true});
+const editableSelection='input,textarea,select,[contenteditable="true"],.selectable';
+const allowsSelection=node=>!!(node?.nodeType===1?node:node?.parentElement)?.closest(editableSelection);
+for(const name of ['selectstart','contextmenu','dragstart'])document.addEventListener(name,e=>{if(!allowsSelection(e.target))e.preventDefault()});
+document.addEventListener('selectionchange',()=>{const s=window.getSelection?.();if(!s||s.isCollapsed||allowsSelection(document.activeElement)||allowsSelection(s.anchorNode)&&allowsSelection(s.focusNode))return;s.removeAllRanges()});
