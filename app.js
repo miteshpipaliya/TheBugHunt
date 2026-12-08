@@ -33,7 +33,7 @@ function validateFitness(raw){
  for(const [d,v] of Object.entries(raw.weights)){if(!validDate(d)||!validKg(v))throw Error('Invalid weigh-in');out.weights[d]=v}
  return out;
 }
-const empty=()=>({version:1,topics:{},projects:{},todos:[],journal:[],screen:[],activity:{},life:{habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},fitness:emptyFitness(),money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]}});
+const empty=()=>({version:1,settings:{sidebarPinned:false},topics:{},projects:{},todos:[],journal:[],screen:[],activity:{},life:{habits:[],checks:[],wellness:[],sessions:[],goals:[],expenses:[],timer:null,gym:{},fitness:emptyFitness(),money:[],stopwatch:null,workProjects:[],newsSaved:[],newsRead:[],newsHistory:[]}});
 const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const short=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function validate(raw){
@@ -47,7 +47,7 @@ function validate(raw){
  const appDays=new Set();
  out.screen=take(raw.screen,x=>{const app=short(x.app,80),minutes=x.minutes,k=x.date+'|'+app.toLowerCase();if(!app||!Number.isInteger(minutes)||minutes<0||minutes>1440||appDays.has(k))throw Error('Invalid screen-time record.');appDays.add(k);return{id:x.id,date:x.date,app,minutes}});
  for(const [k,v] of Object.entries(raw.activity)){if(validDate(k)&&Number.isSafeInteger(v)&&v>0)out.activity[k]=Math.min(v,10000)}
- out.life=validateLife(raw.life);return out;
+ out.life=validateLife(raw.life);out.settings={sidebarPinned:raw.settings?.sidebarPinned===true};return out;
 }
 let state=empty(), initialError='';
 try{const saved=localStorage.getItem(KEY);if(saved)state=validate(JSON.parse(saved))}catch(e){initialError='Stored data could not be read. Export a backup if possible before making changes. '+e.message}
@@ -117,8 +117,8 @@ function screen(){
 }
 function settings(){return head('Data & backup','Your learning, daily life, journal and financial records stay in this browser, not in the public repository.')+'<div class="card"><h2>Export your workspace</h2><p>Download a JSON backup of curriculum progress, tasks, journal, screen time, habits, wellbeing, goals, expenses, focus sessions and activity. Keep it somewhere private.</p>'+btn('export','','Export JSON','primary')+'</div><div class="card"><h2>Restore from backup</h2><p>Importing replaces all data in this browser after validation and confirmation.</p><label>Bug Hunt backup<input type="file" id="import-file" accept=".json,application/json"></label></div><div class="card"><h2>Reset workspace</h2><p>Clear all local data. This cannot be undone without an exported backup.</p>'+btn('reset','','Reset all data','danger')+'</div><div class="card"><h2>Privacy & limits</h2><p>No login, remote database, device tracking or cloud sync is included. Browser storage is device- and origin-specific and can be cleared by browser settings. Back up regularly. A shared device or another script running on the same origin could access this data.</p></div>'}
 const pages={overview:lifeOverview,curriculum,today:calendarView,journal,settings,focus:focusPlus,goals:goalsPlus,budget:moneyPlus,gym,projects:projectsView,news:newsView};
-function render(){const open=[...root.querySelectorAll('details[open]')].map(x=>x.dataset.project);root.innerHTML=pages[page]();for(const el of root.querySelectorAll('details'))if(open.includes(el.dataset.project))el.open=true;restoreCalendarDialog();restoreHistory();restoreProjectDialog();restoreNewsDialog();document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});for(const a of document.querySelectorAll('#nav a, #mobile-more a')){const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
-function route(){const name=location.hash.slice(1);page=Object.hasOwn(pages,name)?name:'overview';if(page!=='today')calendarOpen=false;if(page!=='focus'){historyOpen=false;if(document.getElementById('immersive-timer')?.open)closeImmersive();}if(page!=='projects')projectDialogOpen=false;if(page!=='news')newsDialogOpen=false;const more=document.getElementById('mobile-more');if(more?.open)more.close();const mb=document.getElementById('more-nav');if(mb?.classList)mb.classList.toggle('active',!['overview','today','focus','projects'].includes(page));message('');render();tickFocus();tickStopwatch();if(page==='news'&&typeof window.fetch==='function')loadNews();if(typeof window.scrollTo==='function')window.scrollTo(0,0);if(typeof root.animate==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)root.animate([{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'})}
+function render(){const detailsKey=el=>el.dataset.project||el.id;const previous=new Map([...root.querySelectorAll('details')].filter(el=>detailsKey(el)).map(el=>[detailsKey(el),el.open]));root.innerHTML=pages[page]();for(const el of root.querySelectorAll('details'))if(previous.has(detailsKey(el)))el.open=previous.get(detailsKey(el));applySidebarPreference();prepareMobileForms();restoreCalendarDialog();restoreHistory();restoreProjectDialog();restoreNewsDialog();document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});for(const a of document.querySelectorAll('#nav a, #mobile-more a')){const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+function route(){const name=location.hash.slice(1);page=Object.hasOwn(pages,name)?name:'overview';if(page!=='today')calendarOpen=false;if(page!=='focus'){historyOpen=false;if(document.getElementById('immersive-timer')?.open)closeImmersive();}if(page!=='projects')projectDialogOpen=false;if(page!=='news')newsDialogOpen=false;const more=document.getElementById('mobile-more');if(more?.open)more.close();const mb=document.getElementById('more-nav');if(mb?.classList)mb.classList.toggle('active',!['overview','today','focus','gym'].includes(page));message('');render();tickFocus();tickStopwatch();if(page==='news'&&typeof window.fetch==='function')loadNews();if(typeof window.scrollTo==='function')window.scrollTo(0,0);if(typeof root.animate==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)root.animate([{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:200,easing:'ease-out'})}
 function commit(msg,cue=''){const ok=persist();render();tickFocus();tickStopwatch();if(ok&&msg)message(msg);if(ok&&cue)playCompletion(cue)}
 root.addEventListener('change',async e=>{
  const el=e.target,k=el.dataset.kind,f=el.dataset.field;
@@ -311,12 +311,16 @@ const longDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'l
 const monthLabel=m=>new Date(m+'-01T12:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 const extraBtn=(a,k,label,cls='small')=>'<button type="button" class="'+cls+'" data-extra="'+a+'" data-key="'+esc(k)+'">'+esc(label)+'</button>';
 const priorityOptions=p=>['High','Medium','Low'].map(x=>'<option '+(x===priority(p)?'selected':'')+'>'+x+'</option>').join('');
+function calendarWeekPreview(d){
+ const days=dashboardWeek(d);
+ return '<details class="calendar-week-preview" id="calendar-week-preview"><summary>Week preview · '+esc(longDate(days[0]))+'</summary><div class="calendar-week-rows">'+days.map(date=>{const tasks=state.todos.filter(t=>t.date===date);return '<div class="calendar-week-row"><button type="button" data-extra="openDay" data-key="'+date+'" aria-label="Open '+esc(longDate(date))+'"><strong>'+esc(new Date(date+'T12:00:00').toLocaleDateString('en',{weekday:'short',day:'numeric'}))+'</strong><small>'+tasks.filter(t=>t.done).length+'/'+tasks.length+' done</small></button><div>'+(tasks.length?tasks.map(t=>'<span class="'+(t.done?'week-task-done':'')+'">'+esc(t.title)+'</span>').join(''):'<small class="muted">No tasks</small>')+'</div></div>'}).join('')+'</div></details>';
+}
 function calendarView(){
  const items=state.todos.filter(x=>x.date===taskDate),edit=state.todos.find(x=>x.id===editing.todo),cells=monthCells(calendarMonth),todayKey=today();
  const monthTasks=state.todos.filter(x=>x.date.startsWith(calendarMonth+'-')),pending=monthTasks.filter(x=>!x.done).length,completed=items.filter(x=>x.done).length;
  let html=head('Calendar','Plan ahead, one day at a time.')+'<section class="card calendar-card"><div class="line calendar-head"><div><div class="eyebrow">YOUR SCHEDULE</div><h2>'+monthLabel(calendarMonth)+'</h2><small>'+monthTasks.length+' tasks · '+(monthTasks.length-pending)+' completed · '+pending+' pending</small></div><div class="row">'+extraBtn('month','-1','‹')+'<label class="month-jump">Jump to month<input aria-label="Jump to month" type="month" data-extra-field="calendarMonth" value="'+calendarMonth+'"></label>'+extraBtn('calendarToday','','Today')+extraBtn('month','1','›')+'</div></div><div class="calendar-grid">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<div class="cal-weekday">'+x+'</div>').join('');
  for(const d of cells){if(!d){html+='<div class="cal-blank"></div>';continue}const a=state.todos.filter(x=>x.date===d),n=a.filter(x=>x.done).length;html+='<button class="cal-day '+(d===todayKey?'cal-today':'')+'" type="button" data-extra="openDay" data-key="'+d+'" aria-label="'+longDate(d)+', '+a.length+' tasks" '+(d===todayKey?'aria-current="date"':'')+'><span class="cal-number">'+Number(d.slice(-2))+'</span>'+(d===todayKey?'<span class="today-pill">Today</span>':'')+(a.length?'<span class="cal-task">'+n+'/'+a.length+' done</span>'+a.slice(0,2).map(x=>'<span class="cal-preview '+(x.done?'cal-done':'')+'"><i class="priority-dot '+priority(x.priority).toLowerCase()+'"></i>'+esc(x.title)+'</span>').join('')+(a.length>2?'<small>+'+(a.length-2)+' more</small>':''):'<span class="cal-add">+ Add task</span>')+'</button>'}
- html+='</div></section><section class="card reminder-card"><div class="line"><h2>Reminders</h2>'+extraBtn('notify','','Enable notifications')+'</div><p class="muted">Reminders work while Kiro is open. Browser permission is required for system notifications.</p><div id="reminder-list" role="status">'+state.todos.filter(x=>x.date===todayKey&&!x.done&&validTime(x.time)).sort((a,b)=>a.time.localeCompare(b.time)).map(x=>'<div class="entry line"><span>'+esc(x.title)+'</span><small>'+esc(x.time)+(x.notified?' · Reminder due':'')+'</small></div>').join('')+'</div></section>';
+ html+='</div>'+calendarWeekPreview(taskDate)+'</section><button type="button" class="calendar-fab primary" data-extra="openDay" data-key="'+taskDate+'" aria-label="Add task for '+esc(longDate(taskDate))+'">+ Add task</button><section class="card reminder-card"><div class="line"><h2>Reminders</h2>'+extraBtn('notify','','Enable notifications')+'</div><p class="muted">Reminders work while Kiro is open. Browser permission is required for system notifications.</p><div id="reminder-list" role="status">'+state.todos.filter(x=>x.date===todayKey&&!x.done&&validTime(x.time)).sort((a,b)=>a.time.localeCompare(b.time)).map(x=>'<div class="entry line"><span>'+esc(x.title)+'</span><small>'+esc(x.time)+(x.notified?' · Reminder due':'')+'</small></div>').join('')+'</div></section>';
  const date=new Date(taskDate+'T12:00:00'),weekday=date.toLocaleDateString('en-IN',{weekday:'long'}),label=date.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
  html+='<dialog id="day-dialog" class="day-workspace" aria-labelledby="day-title"><aside class="day-sidebar"><img class="brand-crystal" src="icons/kiro-192.png" srcset="icons/kiro-192.png 1x, icons/kiro-512.png 2x" width="44" height="44" alt="Kiro"><div class="eyebrow">DAY PLAN</div><div class="day-big">'+date.getDate()+'</div><h2 id="day-title">'+weekday+'</h2><p>'+label+'</p><div class="day-summary"><small>Daily progress</small><div class="metric">'+completed+' / '+items.length+'</div>'+bar(completed,items.length)+'<small>Tasks completed</small></div><div class="row">'+extraBtn('adjacentDay','-1','‹ Previous')+extraBtn('adjacentDay','1','Next ›')+'</div></aside><section class="day-content"><div class="line day-top"><div><div class="eyebrow">YOUR TO-DO LIST</div><h2>'+longDate(taskDate)+'</h2></div>'+extraBtn('closeDay','','Close ×')+'</div><form id="todo-form" class="form-grid"><label class="wide">Task<input name="title" maxlength="300" required value="'+esc(edit?.title||'')+'" placeholder="What needs to get done?"></label><label>Priority<select name="priority">'+priorityOptions(edit?.priority)+'</select></label><label>Reminder time (optional)<input name="time" type="time" value="'+esc(edit?.time||'')+'"></label><div class="row"><button class="primary">'+(edit?'Save changes':'+ Add task')+'</button>'+(edit?btn('cancel','todo','Cancel'):'')+'</div></form><div class="line"><h3>Checklist</h3><small>'+completed+'/'+items.length+'</small></div>'+(items.length?items.map(x=>'<div class="entry day-task"><div class="line">'+check('todo',x.id,x.title,x.done)+'<div class="row">'+btn('editTodo',x.id,'Edit')+btn('deleteTodo',x.id,'Delete','small danger')+'</div></div><small><i class="priority-dot '+priority(x.priority).toLowerCase()+'"></i> '+esc(priority(x.priority))+' priority'+(x.time?' · '+esc(x.time):'')+'</small></div>').join(''):'<p class="empty">No tasks on this date. Add your first task above.</p>')+'</section></dialog>';
  return html;
@@ -424,9 +428,9 @@ root.addEventListener('click',async e=>{
  if(a==='dashToday'){dashboardDate=today();render();tickFocus();return}
  if(a==='dashOpenDay'){taskDate=dashboardDate;calendarMonth=taskDate.slice(0,7);editing.todo=null;calendarOpen=true;location.hash='#today';route();return}
  if(a==='dashSkill'&&(k==='Z'||sections.some(x=>x.key===k))){sectionFilter=k;location.hash='#curriculum';route();return}
- if(a==='month'){calendarMonth=monthShift(calendarMonth,Number(k));render()}
+ if(a==='month'){calendarMonth=monthShift(calendarMonth,Number(k));taskDate=calendarMonth+'-01';render()}
  if(a==='calendarToday'){calendarMonth=today().slice(0,7);taskDate=today();render()}
- if(a==='openDay'&&validDate(k)){taskDate=k;editing.todo=null;calendarOpen=true;render()}
+ if(a==='openDay'&&validDate(k)){taskDate=k;calendarMonth=k.slice(0,7);editing.todo=null;calendarOpen=true;render()}
  if(a==='closeDay'){calendarOpen=false;editing.todo=null;render()}if(a==='adjacentDay'){taskDate=shift(taskDate,Number(k));calendarMonth=taskDate.slice(0,7);editing.todo=null;render()}if(a==='openHistory'){historyOpen=true;render()}if(a==='closeHistory'){historyOpen=false;render()}if(a==='moneyTab'&&['overview','expense','payable','receivable','purchase'].includes(k)){moneyTab=k;moneyEdit=null;lifeEdit=null;lifeEditType='';render()}
  if(a==='notify'){if(typeof Notification==='undefined')return message('Browser notifications are unavailable here. In-app reminders still work.',true);try{const p=await Notification.requestPermission();message(p==='granted'?'Browser notifications enabled. Keep Kiro open for reminders.':'Permission not granted. In-app reminders still work.');reminders()}catch{message('Notifications unavailable. In-app reminders still work.',true)}}
  if(a==='muscleLegend'&&['primary','secondary'].includes(k)){if(muscleLegendOpen.has(k))muscleLegendOpen.delete(k);else muscleLegendOpen.add(k);render();root.querySelector('button[data-extra="muscleLegend"][data-key="'+k+'"]')?.focus();return}
@@ -581,16 +585,63 @@ setupCyberUi();
 
 // Searchable workspace launcher: all existing routes remain available.
 function workspaceMatch(query,text){return String(query).toLowerCase().trim().split(/\s+/).every(term=>String(text).toLowerCase().includes(term))}
+// One command palette serves desktop keyboard, mobile search and the More dock.
+function commandDestination(action){
+ if(action==='task')return 'today';
+ if(action==='focus')return 'focus';
+ if(action==='weight')return 'gym';
+ return null;
+}
+function applySidebarPreference(){
+ const pinned=state.settings?.sidebarPinned===true;
+ document.body?.classList?.toggle('sidebar-pinned',pinned);
+ const b=document.getElementById('sidebar-pin');if(b?.setAttribute){b.setAttribute('aria-pressed',String(pinned));b.setAttribute('aria-label',pinned?'Unpin sidebar':'Pin sidebar');const label=b.querySelector('span');if(label)label.textContent=pinned?'Unpin sidebar':'Pin sidebar'}
+}
+function mobileSheetEdit(id){return id==='journal-form'?!!editing.journal:id==='goal-form'?lifeEditType==='goal'&&!!lifeEdit:id==='expense-form'?lifeEditType==='expense'&&!!lifeEdit:id==='money-form'?!!moneyEdit:false}
+const mobileFormTitles={'journal-form':'Journal entry','goal-form':'Goal','expense-form':'Expense','money-form':'Money record','fitness-goal-form':'Monthly weight goal','fitness-weight-form':'Daily weigh-in'};
+function prepareMobileForms(){
+ if(!window.matchMedia?.('(max-width:680px)').matches||!document.createElement)return;
+ for(const [id,title] of Object.entries(mobileFormTitles)){
+  const form=root.querySelector('#'+id);if(!form||form.closest('dialog'))continue;
+  const parent=form.parentElement,trigger=document.createElement('button'),dlg=document.createElement('dialog'),top=document.createElement('div'),heading=document.createElement('h2'),close=document.createElement('button');
+  dlg.id='sheet-'+id;dlg.className='mobile-form-sheet';dlg.setAttribute('aria-labelledby',dlg.id+'-title');
+  trigger.type='button';trigger.className='primary mobile-form-trigger';trigger.textContent=mobileSheetEdit(id)?'Edit '+title.toLowerCase():id==='fitness-weight-form'?'Log weight':id==='fitness-goal-form'?'Set / edit monthly goal':'Open '+title.toLowerCase()+' form';trigger.setAttribute('aria-haspopup','dialog');
+  heading.id=dlg.id+'-title';heading.textContent=title;top.className='line sheet-heading';close.type='button';close.className='sheet-close';close.textContent='Close ×';top.append(heading,close);dlg.append(top);
+  parent.insertBefore(trigger,form);parent.insertBefore(dlg,form);dlg.append(form);
+  const show=()=>{if(!dlg.open)dlg.showModal()};
+  trigger.addEventListener('click',show);close.addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('close',()=>{if(trigger.isConnected)trigger.focus()});
+  if(mobileSheetEdit(id))show();
+ }
+}
 function setupWorkspaceLauncher(){
  const dlg=document.getElementById('mobile-more'),search=document.getElementById('more-search'),open=document.getElementById('workspace-launcher'),mobile=document.getElementById('more-nav');
  if(!dlg?.querySelectorAll||!search?.addEventListener)return;
- function filter(){let count=0;for(const group of dlg.querySelectorAll('.more-group')){let visible=0;for(const a of group.querySelectorAll('a[data-page]')){const yes=workspaceMatch(search.value,a.textContent+' '+a.dataset.page);a.hidden=!yes;if(yes)visible++}group.hidden=visible===0;count+=visible}document.getElementById('more-empty').hidden=count>0}
+ const items='a[data-page],button[data-command]';
+ function filter(){let count=0;for(const group of dlg.querySelectorAll('.more-group')){let visible=0;for(const a of group.querySelectorAll(items)){const yes=workspaceMatch(search.value,a.textContent+' '+(a.dataset.page||a.dataset.command||''));a.hidden=!yes;if(yes)visible++}group.hidden=visible===0;count+=visible}document.getElementById('more-empty').hidden=count>0}
  function reset(){search.value='';filter()}
- search.addEventListener('input',filter);
- open?.addEventListener('click',()=>{reset();if(!dlg.open)dlg.showModal();search.focus()});
- mobile?.addEventListener('click',reset);
- dlg.addEventListener('close',reset);
- search.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=dlg.querySelector('.more-group:not([hidden]) a:not([hidden])');if(a){e.preventDefault();a.click()}}});
+ function show(){reset();if(!dlg.open)dlg.showModal();search.focus()}
+ open?.addEventListener('click',show);document.getElementById('command-search')?.addEventListener('click',show);mobile?.addEventListener('click',()=>{reset();search.focus()});
+ search.addEventListener('input',filter);dlg.addEventListener('close',reset);
+ search.addEventListener('keydown',e=>{const visible=[...dlg.querySelectorAll(items)].filter(a=>!a.hidden);if(e.key==='Enter'&&visible.length){e.preventDefault();visible[0].click()}else if(e.key==='ArrowDown'&&visible.length){e.preventDefault();visible[0].focus()}});
+ dlg.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key)||e.target===search)return;const visible=[...dlg.querySelectorAll(items)].filter(a=>!a.hidden),i=visible.indexOf(e.target);if(i<0)return;e.preventDefault();if(e.key==='ArrowUp'&&i===0)search.focus();else visible[(i+(e.key==='ArrowDown'?1:-1)+visible.length)%visible.length]?.focus()});
+ dlg.addEventListener('click',e=>{const b=e.target.closest('button[data-command]');if(!b)return;const action=b.dataset.command;
+  if(action==='sound'){toggleUiSound();b.setAttribute('aria-pressed',String(uiSound));return}
+  if(action==='install'){dlg.close();document.getElementById('install-app')?.click();return}
+  const dest=commandDestination(action);if(!dest)return;dlg.close();
+  if(action==='task'){taskDate=page==='overview'?dashboardDate:page==='today'?taskDate:today();calendarMonth=taskDate.slice(0,7);editing.todo=null;calendarOpen=true}
+  if(action==='weight')gymDate=today();
+  // Replace the hash without a second render, to retain newly opened sheets.
+  if(location.hash!=='#'+dest)window.history.pushState(null,'','#'+dest);
+  route();
+  if(action==='task')root.querySelector('#todo-form input[name="title"]')?.focus();
+  if(action==='focus'){const target=root.querySelector('#timer-form input[name="minutes"]')||root.querySelector('.focus-card');target?.scrollIntoView({block:'center'});target?.focus?.()}
+  if(action==='weight'){const form=root.querySelector('#fitness-weight-form');const sheet=form?.closest('dialog');if(sheet&&!sheet.open)sheet.showModal();form?.scrollIntoView({block:'center'});form?.querySelector('input')?.focus()}
+ });
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();if(dlg.open){dlg.close();return}if(document.querySelector('dialog[open]'))return;show()}});
+ const pin=document.getElementById('sidebar-pin');pin?.addEventListener('click',()=>{state.settings={...state.settings,sidebarPinned:!state.settings?.sidebarPinned};persist();applySidebarPreference()});
+ const mq=window.matchMedia?.('(max-width:680px)');mq?.addEventListener?.('change',()=>render());
+ applySidebarPreference();
 }
 setupWorkspaceLauncher();
 

@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',fs.readFileSync(path.join(base,'anatomy.js'),'utf8')+'\n'+source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate},fitnessDay,weightProgress,validateFitness,muscleMap,muscleLegend,workoutPlans,ANATOMY};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',fs.readFileSync(path.join(base,'anatomy.js'),'utf8')+'\n'+source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate},fitnessDay,weightProgress,validateFitness,muscleMap,muscleLegend,workoutPlans,ANATOMY,calendarWeekPreview,commandDestination};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -132,7 +132,7 @@ extra('dashSkill','A');test('Dashboard skill opens filtered curriculum',location
 const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='Kiro'&&branding.short_name==='Kiro'&&branding.icons.every(x=>x.src.includes('kiro-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/kiro-32.png')&&html.includes('icons/kiro-180.png')&&shell.includes('icons/kiro-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));test('Kiro visible website branding',html.includes('<title>Kiro</title>')&&html.includes('name="apple-mobile-web-app-title" content="Kiro"')&&html.includes('Install Kiro')&&!html.includes('0x01'));
 test('Kiro dashboard and notifications',api.lifeOverview().includes('Kiro / OVERVIEW')&&source.includes("new Notification('Kiro · Task reminder'"));
 test('Existing data and preferences preserved',source.includes("const KEY='the-bug-hunt-v1'")&&source.includes("'0x01-sound'")&&source.includes("'0x01-last-timer-alarm'")&&source.includes("'mitdev-techradar-cache-v1'"));
-test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-8')&&shell.includes("startsWith('mitdev-shell-')"));
+test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-9-claudeui')&&shell.includes("startsWith('mitdev-shell-')"));
 test('Kiro install guidance',fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('Install Kiro'));
 
 const monday=api.dashboardWeek(d)[0],m=d.slice(0,7);
@@ -169,4 +169,12 @@ extra('muscleLegend','primary');test('Primary expansion displays all chips',api.
 test('Anatomy script precedes app script',html.indexOf('src="anatomy.js"')>0&&html.indexOf('src="anatomy.js"')<html.indexOf('src="app.js"')&&shell.includes('./anatomy.js'));
 test('PWA 1024 and maskable icons',branding.icons.some(x=>x.sizes==='1024x1024')&&branding.icons.some(x=>x.purpose==='maskable')&&!shell.includes('branding/'));
 test('Startup splash and BugBoy signature',html.includes('<body><div id="splash"')&&html.includes('class="splash-signature">BugBoy')&&fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('kiroSplashShown'));
+
+test('Old workspace backup defaults sidebar to unpinned',(()=>{const old=JSON.parse(JSON.stringify(api.state));delete old.settings;return api.validate(old).settings.sidebarPinned===false})());
+test('Pinned sidebar survives backup validation',api.validate({...api.state,settings:{sidebarPinned:true}}).settings.sidebarPinned===true);
+test('Command destinations reuse existing pages',api.commandDestination('task')==='today'&&api.commandDestination('focus')==='focus'&&api.commandDestination('weight')==='gym'&&api.commandDestination('unknown')===null);
+test('Calendar week preview renders real dates and task titles',api.calendarWeekPreview(d).includes('calendar-week-preview')&&api.calendarWeekPreview(d).includes('data-extra="openDay"'));
+test('Calendar floating add button',api.calendarView().includes('class="calendar-fab primary"'));
+test('More and command search include all pages and actions', ['overview','today','focus','gym','projects','news','curriculum','goals','journal','budget','settings'].every(k=>html.includes('data-page="'+k+'"'))&&['task','focus','weight','install','sound'].every(k=>html.includes('data-command="'+k+'"'))&&html.includes('id="command-search"'));
+test('Spacious UI keeps anatomy cached',shell.includes('./anatomy.js')&&shell.includes('mitdev-shell-kiro-9-claudeui'));
 console.log(passed+' smoke tests passed.');
