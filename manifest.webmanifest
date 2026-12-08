@@ -1,28 +1,28 @@
 {
   "id": "./",
-  "name": "MitDev",
-  "short_name": "MitDev",
+  "name": "0x01",
+  "short_name": "0x01",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c0d14",
-  "theme_color": "#101018",
-  "description": "Personal workspace for planning, learning, focus and fitness.",
+  "background_color": "#080a11",
+  "theme_color": "#090b12",
+  "description": "Personal command centre for planning, learning, focus, projects and fitness.",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/0x01-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/0x01-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/maskable-512.png",
+      "src": "icons/0x01-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

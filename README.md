@@ -1,4 +1,4 @@
-# MitDev
+# 0x01 — Personal command centre
 
 A local-first personal daily-life workspace. The Bug Hunt remains the learning curriculum inside mitdev.
 
@@ -72,3 +72,7 @@ Daily editorial briefing: article cards and details show brief publisher RSS des
 Detailed news explanations: View More shows What happened, Why it matters and How it works / context for matching briefings. Eight initial source-grounded editorial briefings are included. Data is served from /api/news-briefings and cached locally. Unavailable explanations retain a source link without inventing content.
 
 Daily GitHub Actions CPU inference uses open-weight Qwen2.5-1.5B-Instruct and publicly accessible original source pages; no paid inference API or API key is required. The collector respects robots rules, rejects nonpublic DNS addresses, pins the public address, does not follow redirects and skips identified restricted sources. Only original summaries are published. Scheduled at 01:45 UTC (07:15 IST), subject to GitHub runner availability; first execution needs verification. AI output is clearly labeled and can be inaccurate. Inaccessible articles retain the source link.
+
+## 0x01 interface
+
+Responsive cyberpunk dashboard, real local data, seven-segment timer, fullscreen or immersive fallback, optional Web Audio feedback and supported Screen Wake Lock. Existing local-storage key and backup schema are unchanged. No cloud metrics are simulated. Browser/OS policies may restrict sound, fullscreen and wake lock. Existing news backend remains unchanged.
