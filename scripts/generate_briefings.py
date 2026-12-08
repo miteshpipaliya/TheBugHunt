@@ -17,7 +17,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 FILE = Path("data/news-briefings.json")
-UA = "MitDevBriefing/1.0"
+UA = "KiroBriefing/1.0"
 BLOCK = {"x.com", "twitter.com", "facebook.com", "linkedin.com", "ft.com", "bloomberg.com", "wsj.com"}
 def public_fetch(url):
     u = urllib.parse.urlsplit(url)

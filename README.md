@@ -1,6 +1,6 @@
-# 0x01 — Personal command centre
+# Kiro
 
-A local-first personal daily-life workspace. The Bug Hunt remains the learning curriculum inside mitdev.
+A local-first personal daily-life workspace. The Bug Hunt remains the learning curriculum inside Kiro.
 
 ## Features
 
@@ -35,7 +35,7 @@ Records are localStorage data scoped to the browser and website origin. Existing
 
 ## Tests
 
-`node tests/smoke.cjs` (Node.js 20+). 60 mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
+`node tests/smoke.cjs` (Node.js 20+). Mocked-DOM logic checks, not full browser end-to-end or accessibility certification.
 
 ## Source
 
@@ -43,12 +43,12 @@ Records are localStorage data scoped to the browser and website origin. Existing
 - `style.css`: responsive visual system and motion
 - `curriculum.js`: unchanged learning curriculum
 - `app.js`: existing tracker plus daily life modules and storage migration
-- `icon.svg`: mitdev favicon
+- `icons/panda-32.png`: Kiro favicon; other panda PNGs support PWA installation
 - `vercel.json`: static deployment configuration
 
 Design your day. Build your future.
 
-## Install MitDev
+## Install Kiro
 
 Use Download in the top header. Chromium browsers can show the native installation prompt when eligible; on iPhone/iPad use Safari → Share → Add to Home Screen. Desktop Chrome and Edge also expose installation through their browser menus. The app uses the existing logo, standalone manifest, 192/512 PNG icons, a maskable icon and an offline app-shell service worker. Initial online load is required. Data stays in the browser; reminders still require the app to be open. Native install and offline behavior should be verified on target devices.
 
@@ -73,13 +73,13 @@ Detailed news explanations: View More shows What happened, Why it matters and Ho
 
 Daily GitHub Actions CPU inference uses open-weight Qwen2.5-1.5B-Instruct and publicly accessible original source pages; no paid inference API or API key is required. The collector respects robots rules, rejects nonpublic DNS addresses, pins the public address, does not follow redirects and skips identified restricted sources. Only original summaries are published. Scheduled at 01:45 UTC (07:15 IST), subject to GitHub runner availability; first execution needs verification. AI output is clearly labeled and can be inaccurate. Inaccessible articles retain the source link.
 
-## 0x01 interface
+## Kiro interface
 
 Responsive cyberpunk dashboard, real local data, seven-segment timer, fullscreen or immersive fallback, optional Web Audio feedback and supported Screen Wake Lock. Existing local-storage key and backup schema are unchanged. No cloud metrics are simulated. Browser/OS policies may restrict sound, fullscreen and wake lock. Existing news backend remains unchanged.
 
 ## Crystal identity and workspace launcher
 
-0x01 uses the approved purple crystal artwork cropped above the lettering (resampled for web/PWA icons). The manifest id and all local storage keys are unchanged. The desktop and mobile layouts use a quieter purple palette and grouped, searchable More workspaces; all eleven existing routes remain available. New icon filenames and service-worker cache version help refresh installed apps. Existing installation icons may need an OS/browser refresh or reinstall; export a backup first. Full physical-device testing is still required.
+Kiro uses the approved purple crystal artwork cropped above the lettering (resampled for web/PWA icons). The manifest id and all local storage keys are unchanged. The desktop and mobile layouts use a quieter purple palette and grouped, searchable More workspaces; all eleven existing routes remain available. New icon filenames and service-worker cache version help refresh installed apps. Existing installation icons may need an OS/browser refresh or reinstall; export a backup first. Full physical-device testing is still required.
 
 ## Minimal fullscreen focus and completion feedback
 
@@ -91,4 +91,12 @@ The home dashboard includes a Monday–Sunday date strip, previous/next week, To
 
 ### Panda identity
 
-Text-free panda mascot recreated from the supplied reference, with warm ivory and graphite styling. Five resampled PNG assets support browser favicon, iOS, Android and maskable PWA icons. Existing application name, manifest identity, local-storage keys, routes and functionality are unchanged; the service worker cache version is updated. Brand name pending user selection.
+Text-free panda mascot recreated from the supplied reference, with warm ivory and graphite styling. Five resampled PNG assets support browser favicon, iOS, Android and maskable PWA icons. Existing application name, manifest identity, local-storage keys, routes and functionality are unchanged; the service worker cache version is updated. The selected application name is Kiro.
+
+## Kiro branding
+
+The website title, navigation, notification text, installation guidance, manifest name and short name now use Kiro. The panda artwork and theme remain unchanged. Historical storage keys, cache namespaces, notification tags, deployment URL, curriculum name and manifest ID are intentionally retained for compatibility. A different deployment origin has separate local data; export and import a backup to use a preview with existing records.
+
+## Gym Studio
+
+Editable Monday–Sunday training split (default: chest/triceps, back/biceps, legs, rest, shoulders/core, full body, rest), original animated schematic front/back muscle highlighting, date-specific workout overrides and exercise checklists, independent gym attendance and existing streaks. Monthly weight goals store an explicit starting and target weight, optional daily kg weigh-ins, directional progress, remaining amount, chart and editable/deletable records. Each month has independent goals; historical data is retained. Existing localStorage and backup format remain compatible; older backups initialize new fitness fields. The illustrative map is not medical or measured activation data. No exercise prescriptions or automatic health assessments.

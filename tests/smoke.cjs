@@ -6,7 +6,7 @@ const handlers={},saved={};const root={querySelectorAll:()=>[],querySelector:()=
 const document={getElementById:k=>k==='view'?root:k==='notice'?notice:{textContent:''},querySelectorAll:()=>[]};
 const window={CURRICULUM:curriculum,addEventListener(){}},localStorage={getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},location={hash:'#overview'};
 class FakeFormData{constructor(x){this.values=x.values}get(k){return this.values[k]??null}}
-const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate}};');
+const run=new Function('document','window','localStorage','location','FormData','confirm',source+'\nreturn {get state(){return state},today,shift,validate,streaks,screen,overview,curriculum,journal,daily,topicIds,projectIds,sections,capstones,validDate,habitDone,dailyFocus,budget,routine,focus,goals,monthCells,monthShift,calendarView,gymStats,gym,focusPlus,goalsPlus,moneyPlus,validTime,projectsView,validateWorkProject,safeProjectUrl,timerSeconds,clockText,digitalMarkup,lifeOverview,workspaceMatch,soundPattern,unlockSound,playUiSound,toggleUiSound,timerAlarmKey,dashboardDay,dashboardWeek,learningTotals,dashRing,dashActivityChart,get dashboardDate(){return dashboardDate},fitnessDay,weightProgress,validateFitness,muscleMap,workoutPlans};');
 const api=run(document,window,localStorage,location,FakeFormData,()=>true);
 let passed=0;function test(name,ok){assert.ok(ok,name);passed++;console.log('PASS '+name)}
 const fire=(k,e)=>handlers[k].forEach(fn=>fn(e));
@@ -129,4 +129,33 @@ test('Ring zero and full arc',api.dashRing(0,139,'Overall').includes('stroke-das
 test('Dashboard uses actual focus and expenses',api.dashboardDay(d).focus===api.dailyFocus(d)&&api.dashboardDay(d).spent===60.35&&api.dashActivityChart(d).includes('Logged focus minutes'));
 extra('dashDate',selected);extra('dashOpenDay','');test('Dashboard opens selected calendar date',location.hash==='#today'&&api.calendarView().includes('Date-specific dashboard task'));
 extra('dashSkill','A');test('Dashboard skill opens filtered curriculum',location.hash==='#curriculum'&&api.curriculum().includes('A / Python')&&!api.curriculum().includes('B / Git'));
-const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='0x01'&&branding.icons.every(x=>x.src.includes('panda-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/panda-32.png')&&html.includes('icons/panda-180.png')&&shell.includes('icons/panda-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));console.log(passed+' smoke tests passed.');
+const branding=JSON.parse(fs.readFileSync(path.join(base,'manifest.webmanifest'),'utf8'));const shell=fs.readFileSync(path.join(base,'sw.js'),'utf8');const html=fs.readFileSync(path.join(base,'index.html'),'utf8');test('PWA identity preserved and panda icons registered',branding.id==='./'&&branding.name==='Kiro'&&branding.short_name==='Kiro'&&branding.icons.every(x=>x.src.includes('panda-')&&shell.includes(x.src)));test('Panda favicon and Apple icon',html.includes('icons/panda-32.png')&&html.includes('icons/panda-180.png')&&shell.includes('icons/panda-32.png'));test('Website and offline cache use panda',!html.includes('icons/crystal-')&&!source.includes('icons/crystal-')&&!shell.includes('icons/crystal-'));test('Kiro visible website branding',html.includes('<title>Kiro</title>')&&html.includes('name="apple-mobile-web-app-title" content="Kiro"')&&html.includes('Install Kiro')&&!html.includes('0x01'));
+test('Kiro dashboard and notifications',api.lifeOverview().includes('Kiro / OVERVIEW')&&source.includes("new Notification('Kiro · Task reminder'"));
+test('Existing data and preferences preserved',source.includes("const KEY='the-bug-hunt-v1'")&&source.includes("'0x01-sound'")&&source.includes("'0x01-last-timer-alarm'")&&source.includes("'mitdev-techradar-cache-v1'"));
+test('Kiro offline cache refresh',shell.includes('mitdev-shell-kiro-7')&&shell.includes("startsWith('mitdev-shell-')"));
+test('Kiro install guidance',fs.readFileSync(path.join(base,'pwa.js'),'utf8').includes('Install Kiro'));
+
+const monday=api.dashboardWeek(d)[0],m=d.slice(0,7);
+test('Default weekly training schedule',api.fitnessDay(monday).plan==='chest'&&api.fitnessDay(api.shift(monday,2)).plan==='legs');
+test('Muscle map front and back targets',api.muscleMap(['chest','triceps']).includes('FRONT')&&api.muscleMap(['chest','triceps']).includes('BACK')&&api.muscleMap(['chest']).includes('muscle-region active'));
+fire('change',{target:{dataset:{extraField:'gymDate'},value:d}});
+fire('change',{target:{dataset:{fitnessPlan:'day'},value:'chest'}});
+fire('change',{target:{dataset:{fitnessExercise:'0'},checked:true}});
+test('Exercise check is date specific',api.fitnessDay(d).done.includes(0)&&!api.fitnessDay(api.shift(d,-1)).done.includes(0));
+fire('change',{target:{dataset:{fitnessExercise:'0'},checked:false}});test('Exercise uncheck',!api.fitnessDay(d).done.includes(0));
+submit('fitness-goal-form',{start:'70',target:'72'});submit('fitness-weight-form',{weight:'71'});
+test('Monthly gain goal calculations',api.weightProgress(m).progress===50&&api.weightProgress(m).remaining===1);
+submit('fitness-goal-form',{start:'70',target:'68'});submit('fitness-weight-form',{weight:'69'});
+test('Monthly loss goal calculations',api.weightProgress(m).progress===50&&api.weightProgress(m).remaining===1);
+submit('fitness-weight-form',{weight:'67.5'});test('Goal crossing clamps progress',api.weightProgress(m).reached&&api.weightProgress(m).progress===100&&api.weightProgress(m).remaining===0);
+submit('fitness-weight-form',{weight:'0'});test('Invalid weigh-in rejected',api.weightProgress(m).latest===67.5);
+test('One weigh-in per date',api.weightProgress(m).logs.length===1);
+test('Other month has independent goals',api.weightProgress(api.monthShift(m,-1)).goal===null);
+const days={};for(let i=0;i<7;i++)days['day'+i]='rest';submit('fitness-split-form',days);
+test('Weekly schedule updates while logged day stays fixed',api.fitnessDay(api.shift(d,8)).plan==='rest'&&api.fitnessDay(d).plan==='chest');
+const restoredFitness=api.validate(JSON.parse(JSON.stringify(api.state))).life.fitness;
+test('Fitness survives backup validation',restoredFitness.weights[d]===67.5&&restoredFitness.goals[m].target===68&&restoredFitness.days[d].plan==='chest');
+const legacyFitness=JSON.parse(JSON.stringify(api.state));delete legacyFitness.life.fitness;test('Older backup initializes fitness',api.validate(legacyFitness).life.fitness.split.length===7);
+test('Invalid fitness backup rejected',(()=>{try{api.validateFitness({...restoredFitness,weights:{[d]:-1}});return false}catch{return true}})());
+test('Gym renders weight chart and exercise controls',api.gym().includes('Monthly weigh-ins')&&api.gym().includes('data-fitness-exercise')&&api.gym().includes('weight-chart'));
+console.log(passed+' smoke tests passed.');
