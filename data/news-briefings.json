@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "articles": {
+    "https://www.int08h.com/post/p-256-obituary/": {
+      "what": "The author writes a satirical obituary for P-256, a widely deployed elliptic curve, following concerns about its security margin. It reviews the curve's history and adoption. The piece explicitly says that no official paper establishing the alleged cause has been published.",
+      "why": "P-256 supports authentication in many systems, including TLS, passkeys and signed software updates. Replacing such a widespread cryptographic primitive would require coordinated migration. The satire is not proof that every existing P-256 key is compromised.",
+      "how": "Elliptic-curve cryptography uses mathematical relationships between public and private keys for signatures and key agreement. The article discusses alternatives such as P-384 and Ed25519 and past implementation concerns. Consult official security guidance before changing production systems.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/": {
+      "what": "An electronics hobbyist tested radio communication between a solar-powered alpine hut without internet and a family home roughly three kilometres away. The first tests successfully exchanged periodic messages.",
+      "why": "This illustrates a low-power way to monitor remote equipment without extending Wi-Fi or buying cellular service. The actual sensor deployment is still planned.",
+      "how": "ESP32-C3 boards paired with 868 MHz LoRa modules exchange small packets across a verified line of sight. A planned receiving station will forward sensor readings over Wi-Fi to an MQTT broker and dashboard.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/": {
+      "what": "GitHub introduced Copilot Fusion, a generally available multi-model coding-agent workflow. GitHub reports that its Max setting led the cited Artificial Analysis coding-agent index at a lower cost than its comparison system.",
+      "why": "An agentic coding task can require hundreds of model calls. Using expensive models on every routine step wastes resources; adaptive orchestration aims to balance quality and cost. Benchmarks do not guarantee identical results on every repository.",
+      "how": "Fusion selects a workflow and reasoning effort for each turn. It may use one model, escalate a weak draft to a stronger model, or ask other models to critique a draft. Retaining a root model helps reuse cached context.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/": {
+      "what": "DoorDash is partnering with AI-agent startup Instinct to let users request restaurant, grocery and retail deliveries through an agent. Instinct's chief executive announced the partnership.",
+      "why": "This is an example of AI moving from recommendations to real-world transactions. It also raises questions about account permissions, order confirmation and privacy.",
+      "how": "Users connect their DoorDash account and describe what they need in a message. Instinct says it can use contextual details, such as an invitation or a grocery-list image, to help construct an order.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://techcrunch.com/2026/12/07/meet-the-quantum-diamond-microscope-it-could-soon-peer-inside-your-brain/": {
+      "what": "Lucid Matter is developing brain-imaging equipment based on quantum sensing, with a grant of up to $1.5 million to develop a roadmap and assemble a team. It aims to adapt sensing technology previously applied to computer chips.",
+      "why": "This approach could help researchers study electrical activity through the tiny magnetic fields it produces. It is a development project, not a proven clinical product.",
+      "how": "Engineered nitrogen-related defects in diamond have optical properties sensitive to magnetic fields. Researchers use light and microwave excitation to measure those changes and potentially reconstruct patterns of activity.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://www.materia-ui.com/": {
+      "what": "Materia UI is a web component library inspired by the visual style of Final Fantasy VII. Its documentation presents interactive components, including a styled accordion, and an npm installation command.",
+      "why": "It demonstrates how a distinctive visual system can be packaged as reusable frontend components instead of rebuilding every interface element from scratch.",
+      "how": "The library exposes React-based components with documentation and code examples. Developers can install the package and inspect the repository to understand styling, accessibility and component behavior.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://takeitapart.app/": {
+      "what": "Bento is a free, open-source tool for learning how software is built. It offers runnable lessons and a way to explore the structure of public GitHub projects, with a fuller desktop application.",
+      "why": "Learning from real projects can connect programming concepts to actual files, dependencies and application architecture.",
+      "how": "Users can provide a repository link and explore a map of its components. The product also offers AI-assisted explanations using supported existing AI tools; the browser includes ready-made lessons without an AI account.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    },
+    "https://wasmdroid.dev/": {
+      "what": "Wasmdroid demonstrates an Android 17-based environment running in a browser using a Linux kernel compiled to WebAssembly. Its site lists preinstalled open-source applications and support for trying APKs.",
+      "why": "It shows how browser-based execution can enable experiments with operating systems without a conventional virtual-machine installation. Performance and persistence remain important limitations.",
+      "how": "The system runs compiled kernel code in the browser, uses browser graphics capabilities and routes networking through its service. Reloading removes user-installed apps, and the application requires WebGL2.",
+      "basis": "Source-grounded editorial briefing",
+      "generatedAt": "2026-12-08"
+    }
+  }
+}

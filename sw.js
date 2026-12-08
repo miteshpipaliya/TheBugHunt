@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='mitdev-shell-20261208-7';
+const CACHE='mitdev-shell-20261208-8';
 const SHELL=['./','./index.html','./style.css','./curriculum.js','./app.js','./pwa.js','./manifest.webmanifest','./icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mitdev-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

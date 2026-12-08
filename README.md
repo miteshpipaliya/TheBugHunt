@@ -68,3 +68,5 @@ Tech Radar uses publisher feed images where provided and a fixed catalog of Pexe
 Manual Refresh requests a new server collection at most every five minutes; the daily cron remains configured. Refresh can be delayed by upstream outages or rate limits.
 
 Daily editorial briefing: article cards and details show brief publisher RSS descriptions (up to 25 words), not copied article bodies. Hacker News-only entries show actual submission/engagement metadata when no publisher preview exists. Know More links to the original source. Photos have no text overlays; provenance appears below. Trending ranks recent stories with observed Hacker News points/comments; Latest sorts chronologically. Older stories appear only when no fresh items exist and are labeled. Daily cron remains 01:00 UTC, manual refresh retains a five-minute cooldown.
+
+Detailed news explanations: View More shows What happened, Why it matters and How it works / context for matching briefings. Eight initial source-grounded editorial briefings are included. Data is served from /api/news-briefings and cached locally. Unavailable explanations retain a source link without inventing content.

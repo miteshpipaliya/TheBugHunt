@@ -60,6 +60,9 @@
     },
     "api/news-photo.mjs": {
       "maxDuration": 15
+    },
+    "api/news-briefings.mjs": {
+      "maxDuration": 10
     }
   }
 }
