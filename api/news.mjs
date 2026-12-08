@@ -12,7 +12,7 @@ const feeds=[
 ];
 const key='mitdev-thebughunt-techradar-v4';
 async function read(url,json=false){
- let err;for(let i=0;i<2;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(4500),headers:{'User-Agent':'MitDev personal news reader/1.0','Accept':json?'application/json':'application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);return json?await r.json():await r.text()}catch(e){err=e}}
+ let err;for(let i=0;i<2;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(4500),headers:{'User-Agent':'Kiro personal news reader/1.0','Accept':json?'application/json':'application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);return json?await r.json():await r.text()}catch(e){err=e}}
  throw err;
 }
 async function collect(now){
