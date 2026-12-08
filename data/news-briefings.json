@@ -182,6 +182,83 @@
       "how": "By releasing Transcribe 2 with lower word error rates and additional functionalities such as word-level timestamps and automatic language detection",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-08T09:16:28.913498+00:00"
+    },
+    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844": {
+      "what": "HashiCorp's CI systems were potentially accessed",
+      "why": "Unauthorized activity was detected on December 5, 2026",
+      "how": "HashiCorp initiated an investigation and implemented containment measures",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:41:20.322584+00:00"
+    },
+    "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end": {
+      "what": "Donald Knuth delivered his annual Christmas Lecture titled 'Claude and The Art of Computer Programming', discussing his experiences with artificial intelligence.",
+      "why": "The lecture aimed to address the increasing number of errors in Knuth's works due to AI-generated content, highlighting both the challenges and opportunities presented by technology.",
+      "how": "Knuth shared anecdotes about his interactions with large language models, including instances of AI-generated errors and responses to future research questions. He expressed concern about the impact of these changes on his ability to maintain high standards in his work.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:43:00.199982+00:00"
+    },
+    "https://blog.documentfoundation.org/blog/2026/12/07/record-number-of-downloads-and-donations-for-libreoffice/": {
+      "what": "LibreOffice saw record numbers of downloads and donations",
+      "why": "Growth surged unexpectedly due to increased awareness of open-source software and digital sovereignty",
+      "how": "Developers' efforts led to improvements in quality, user experience, and localization, attracting more users",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:43:46.404262+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/": {
+      "what": "Canva launched Cora, an AI assistant designed to streamline design creation.",
+      "why": "The launch follows layoffs and reduced growth projections due to AI's impact on the software industry.",
+      "how": "Cora integrates AI capabilities across Canva's features, reducing costs and improving efficiency.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:47:56.787247+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/": {
+      "what": "Uber is backing Brazilian motorcycle rental startup Mottu with a $125 million equity deal.",
+      "why": "To expand its network of drivers and delivery couriers in Brazil and Mexico.",
+      "how": "The deal includes a commercial agreement allowing Uber's drivers and couriers to access Mottu's fleet of about 250,000 rental motorcycles.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:48:59.701174+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/": {
+      "what": "Formal, a cybersecurity startup founded by 16-year-old Mokhtar Bacha, has raised $35 million in a series A funding round.",
+      "why": "The company's approach to solving AI's fundamental cybersecurity problem involves controlling access at the network layer using blockchain principles.",
+      "how": "Formal uses a client installed on devices and a programmable proxy to enforce policies on AI agents' interactions with systems.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:51:27.007573+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/": {
+      "what": "Nori launches an AI agent called SuperNori to assist families with daily tasks",
+      "why": "The agent helps with shopping, meal planning, organizing chores, and making purchase requests",
+      "how": "Users interact with SuperNori through the Nori Family Hub, which combines a smart TV with various functionalities",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:53:07.901952+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/": {
+      "what": "Nvidia faces scrutiny over illegal chip diversion",
+      "why": "Journalists uncovered issues through investigative reports, leading to concerns about oversight and potential leaks",
+      "how": "Commerce Department did not play a role in identifying the problem; instead, it was journalists like those from The New York Times and Bloomberg who brought it to Nvidia's attention",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:53:55.236624+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/": {
+      "what": "Roblox launches Build, an AI-powered game creation tool",
+      "why": "To allow anyone to design games without programming skills",
+      "how": "Users input text prompts to generate basic games; features include interactive elements and improved understanding capabilities",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:54:33.989621+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/": {
+      "what": "The New York Times is suing SpaceXAI over alleged training of Grok on copyrighted works.",
+      "why": "The suit claims that the AI's training infringes on copyrights held by The New York Times.",
+      "how": "The lawsuit alleges that the use of copyrighted material violates the principle of fair use.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:55:14.371609+00:00"
+    },
+    "https://techcrunch.com/2026/12/08/move-over-lithium-ion-thermal-batteries-are-heating-up/": {
+      "what": "EarthEn develops thermal batteries for industrial applications",
+      "why": "To address inefficiencies in industrial boiler usage and improve overall energy management",
+      "how": "By creating a compact, reusable thermal battery that captures and stores excess heat generated by industrial processes",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-08T18:59:16.443178+00:00"
     }
   }
 }
