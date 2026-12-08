@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='mitdev-shell-0x01-dashboard-4';
-const SHELL=['./','./index.html','./style.css','./curriculum.js','./app.js','./pwa.js','./manifest.webmanifest','./icons/crystal-192.png','./icons/crystal-512.png','./icons/crystal-maskable-512.png','./icons/crystal-180.png'];
+const CACHE='mitdev-shell-0x01-panda-5';
+const SHELL=['./','./index.html','./style.css','./curriculum.js','./app.js','./pwa.js','./manifest.webmanifest','./icons/panda-192.png','./icons/panda-512.png','./icons/panda-maskable-512.png','./icons/panda-180.png','./icons/panda-32.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mitdev-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

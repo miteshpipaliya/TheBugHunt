@@ -5,24 +5,24 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0b12",
-  "theme_color": "#0d0d15",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
   "description": "Personal command centre for planning, learning, focus, projects and fitness.",
   "icons": [
     {
-      "src": "icons/crystal-192.png",
+      "src": "icons/panda-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/crystal-512.png",
+      "src": "icons/panda-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/crystal-maskable-512.png",
+      "src": "icons/panda-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

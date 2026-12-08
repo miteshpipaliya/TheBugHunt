@@ -88,3 +88,7 @@ Fullscreen contains only the countdown and a low-contrast, focusable exit contro
 ## Date-driven analytics dashboard
 
 The home dashboard includes a Monday–Sunday date strip, previous/next week, Today, and a native date picker. Tasks, focus logs, gym, expenses and journals are filtered by the selected local calendar date. Quick task creation uses that date; Open calendar opens the full editor on that day. Weekly chart uses recorded focus minutes, not illustrative metrics. Learning mastery is cumulative: 96 concepts + 43 projects, with skill-level progress and links into the existing curriculum. Projects/goals, live timer and latest news are explicitly current data, not reconstructed historical snapshots. Current data schema, PWA identity, sound and fullscreen behavior are unchanged.
+
+### Panda identity
+
+Text-free panda mascot recreated from the supplied reference, with warm ivory and graphite styling. Five resampled PNG assets support browser favicon, iOS, Android and maskable PWA icons. Existing application name, manifest identity, local-storage keys, routes and functionality are unchanged; the service worker cache version is updated. Brand name pending user selection.
