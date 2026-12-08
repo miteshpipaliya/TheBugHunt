@@ -8,4 +8,5 @@ a.equal(e.dayKey(Date.parse('2026-12-08T00:29:00Z')),'2026-12-07');a.equal(e.day
 a.equal(e.imageUrl('https://evil.example/photo.jpg'),'');a.equal(e.imageUrl('https://techcrunch.com/photo.jpg'),'https://techcrunch.com/photo.jpg');
 a.equal(e.hnItems({hits:[{title:'Story',url:'https://example.com',created_at:'2026-12-08T01:00:00Z',points:42}]} )[0].dateKind,'submitted');
 a.equal(e.feedItems({items:[{title:'Story',link:'https://techcrunch.com/news',isoDate:'2026-12-08T01:00:00Z',mediaContent:[{$:{url:'https://techcrunch.com/photo.jpg'}}]}]},'TechCrunch')[0].image,'https://techcrunch.com/photo.jpg');
-console.log('10 news engine assertions passed.');
+a.equal(e.feedItems({items:[{title:'Story',link:'https://techcrunch.com/news',isoDate:'2026-12-08T01:00:00Z',content:'<img src="https://techcrunch.com/photo.jpg">'}]},'TechCrunch')[0].image,'https://techcrunch.com/photo.jpg');
+console.log('11 news engine assertions passed.');

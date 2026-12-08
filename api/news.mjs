@@ -2,14 +2,14 @@ import Parser from 'rss-parser';
 import { getCache } from '@vercel/functions';
 import engine from '../lib/news-engine.cjs';
 const {digest,dayKey,feedItems,hnItems,DAY}=engine;
-const parser=new Parser({customFields:{item:[['media:content','mediaContent',{keepArray:true}],['media:thumbnail','mediaThumbnail',{keepArray:true}]]}});
+const parser=new Parser({customFields:{item:[['media:content','mediaContent',{keepArray:true}],['media:thumbnail','mediaThumbnail',{keepArray:true}],['image','featuredImage',{keepArray:true}],['description','description'],['content:encoded','content:encoded']]}});
 const feeds=[
  ['TechCrunch','https://techcrunch.com/feed/',''],
  ['TechCrunch','https://techcrunch.com/tag/india/feed/','India'],
  ['GitHub Blog','https://github.blog/feed/','Coding'],
  ['OpenAI News','https://openai.com/news/rss.xml','AI']
 ];
-const key='mitdev-thebughunt-techradar-v1';
+const key='mitdev-thebughunt-techradar-v2';
 async function read(url,json=false){
  let err;for(let i=0;i<2;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(4500),headers:{'User-Agent':'MitDev personal news reader/1.0','Accept':json?'application/json':'application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);return json?await r.json():await r.text()}catch(e){err=e}}
  throw err;
