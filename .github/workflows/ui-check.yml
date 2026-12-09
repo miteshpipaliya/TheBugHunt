@@ -1,7 +1,7 @@
 name: Kiro UI verification
 on:
   push:
-    branches: [ClaudeUI, main]
+    branches: [ClaudeUI, main, android-download]
     paths:
       - '**.js'
       - '**.cjs'
