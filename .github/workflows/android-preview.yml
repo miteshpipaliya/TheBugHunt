@@ -1,0 +1,40 @@
+name: Kiro Android download preview QA
+on:
+  push:
+    branches: [android-download]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KIRO_BASE_URL: https://mitdev-55w2eggvt-miteshpipaliya2202-2838s-projects.vercel.app/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm install --no-save --package-lock=false playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Verify CORS on exact preview deployment
+        run: |
+          set -euo pipefail
+          for path in news news-photo news-briefings; do
+            for origin in https://localhost https://mitdev-weld.vercel.app; do
+              status=$(curl -sS -D /tmp/cors -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $origin" -H 'Access-Control-Request-Method: GET' "$KIRO_BASE_URL""api/$path")
+              test "$status" = 204
+              tr -d '\r' </tmp/cors | grep -iFx "access-control-allow-origin: $origin"
+            done
+            status=$(curl -sS -D /tmp/cors -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://evil.example' -H 'Access-Control-Request-Method: GET' "$KIRO_BASE_URL""api/$path")
+            test "$status" = 403
+            if grep -iq '^access-control-allow-origin:' /tmp/cors; then exit 1; fi
+          done
+      - run: node tests/android-browser.cjs
+      - name: Lighthouse Android page
+        run: |
+          export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          npx lighthouse "${KIRO_BASE_URL}#android" --only-categories=accessibility --output=json --output-path=/tmp/kiro-android-lighthouse.json --chrome-flags="--headless --no-sandbox" --quiet
+          node -e 'const x=require("/tmp/kiro-android-lighthouse.json");const s=x.categories.accessibility.score*100;console.log("Android accessibility:",s);if(s<90)process.exit(1)'

@@ -28,6 +28,7 @@ jobs:
         run: |
           node -e 'const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),headers=require("./vercel.json").headers[0].headers;http.createServer((req,res)=>{const u=new URL(req.url,"http://localhost"),p=path.join(process.cwd(),u.pathname==="/"?"/index.html":u.pathname);for(const h of headers)res.setHeader(h.key,h.value);const mime={".js":"application/javascript",".css":"text/css",".html":"text/html",".png":"image/png",".webmanifest":"application/manifest+json",".svg":"image/svg+xml"};res.setHeader("Content-Type",mime[path.extname(p)]||"text/plain");fs.readFile(p,(e,b)=>{if(e){res.statusCode=404;res.end("Not found")}else res.end(b)})}).listen(8765,"127.0.0.1")' > /tmp/kiro-server.log 2>&1 &
       - run: node tests/ui-browser.cjs
+      - run: node tests/android-browser.cjs
       - name: Lighthouse accessibility
         run: |
           export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
