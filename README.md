@@ -114,3 +114,7 @@ UI verification is provided in `.github/workflows/ui-check.yml` and `tests/ui-br
 ## Wheel dock and reliability
 
 Mobile wheel dock includes all eleven pages; scroll settles before routing, with muted-aware local tick audio and optional vibration. Header search retains install and workspace commands. Desktop navigation remains unchanged. Recovery preserves unreadable workspace data and locks writes; if the recovery copy cannot be saved, replacement is blocked until storage can preserve the original. Native dialogs confirm destructive changes. Storage persistence is best effort; the last-export date records when a backup download was initiated, not confirmed saved. Updates show a reload prompt, not an automatic reload. Selection/context-menu prevention is best effort and does not prevent browser tools or OS actions. Existing reminder limitation remains: Kiro must be open. Legacy CSS layers remain where removing them could change unrelated screens; wheel rules are scoped in one final block.
+
+## Blog Studio
+
+Journal is now Blog (`#blog`; old `#journal` links redirect). Existing journal records are retained under the original storage key and array, with optional status, category, tags, pin and update timestamp fields. Legacy entries are treated as privately published. Drafts, filtering, reading view, basic safe Markdown formatting, individual Markdown export, and existing JSON backups are supported. Published means completed locally, not posted to the internet. No cloud sync or public publishing is included.

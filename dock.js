@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const nav=document.getElementById('nav'),mq=matchMedia('(max-width:680px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');if(!nav)return;
- const order=['overview','today','focus','projects','curriculum','gym','goals','journal','budget','news','settings'],original=[...nav.children],items=order.map(k=>nav.querySelector('a[data-page="'+k+'"]')).filter(Boolean);
+ const order=['overview','today','focus','projects','curriculum','gym','goals','blog','budget','news','settings'],original=[...nav.children],items=order.map(k=>nav.querySelector('a[data-page="'+k+'"]')).filter(Boolean);
  let active=false,lock=false,held=false,raf=0,timer=0,unlock=0,candidate=null,lastTick=-Infinity;
  const current=()=>items.find(a=>a.dataset.page===location.hash.slice(1))||items[0],center=a=>a.offsetLeft+a.offsetWidth/2-nav.clientWidth/2;
  function draw(silent=false){if(!active)return;let nearest=null,best=Infinity;for(const a of items){const d=Math.abs(center(a)-nav.scrollLeft);a.style.setProperty('--d',String(Math.min(1,d/(nav.clientWidth/2||1))));if(d<best){best=d;nearest=a}}for(const a of items)a.classList.toggle('is-center',a===nearest);if(nearest!==candidate){candidate=nearest;const now=performance.now();if(!silent&&!lock&&now-lastTick>=45){lastTick=now;window.playDockTick?.()}}return nearest}
