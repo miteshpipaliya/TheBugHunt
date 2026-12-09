@@ -1,0 +1,32 @@
+name: Verify public Android download
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/stage-android-download.mjs','vercel.json','app.js','.github/workflows/android-download-production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Verify Vercel public download
+        run: |
+          set -euo pipefail
+          url=https://mitdev-weld.vercel.app/downloads/Kiro-test.apk
+          for i in $(seq 1 18); do
+            if curl -fsSL --max-time 20 -D "$RUNNER_TEMP/apk-headers" -o "$RUNNER_TEMP/Kiro-test.apk" "$url" && [ "$(stat -c %s "$RUNNER_TEMP/Kiro-test.apk")" = 6055267 ] && echo "f1a757f7d74253c942a77b35cf797681c2ceabe5419a91e9d4919ad3d9feee79  $RUNNER_TEMP/Kiro-test.apk" | sha256sum -c -; then
+              grep -i 'content-type: application/vnd.android.package-archive' "$RUNNER_TEMP/apk-headers"
+              grep -i 'content-disposition: attachment' "$RUNNER_TEMP/apk-headers"
+              echo "$url — verified public APK" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Public APK not verified"; exit 1

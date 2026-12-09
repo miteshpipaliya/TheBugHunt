@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Stage and verify APK
+        run: node scripts/stage-android-download.mjs
       - run: npm install --no-save --package-lock=false playwright lighthouse
       - run: npx playwright install --with-deps chromium
       - name: Start local server with production CSP

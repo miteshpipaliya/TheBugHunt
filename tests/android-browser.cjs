@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.env.KIRO_BASE_URL||'http://127.0.0.1:8765/';
 const endpoint='https://api.github.com/repos/miteshpipaliya/Kiro/releases/tags/latest-debug';
-const href='https://github.com/miteshpipaliya/Kiro/releases/download/latest-debug/Kiro-debug.apk';
+const href='/downloads/Kiro-test.apk';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{for(const width of [375,1280]){
