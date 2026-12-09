@@ -1,3 +1,4 @@
+import { cors } from '../lib/cors.mjs';
 import Parser from 'rss-parser';
 import { getCache } from '@vercel/functions';
 import engine from '../lib/news-engine.cjs';
@@ -27,7 +28,8 @@ async function collect(now){
 }
 let pending=null;
 export default async function handler(req,res){
- if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'GET required'})}
+ if(cors(req,res))return;
+ if(req.method!=='GET'&&req.method!=='HEAD'){res.setHeader('Allow','GET, HEAD');return res.status(405).json({error:'GET required'})}
  res.setHeader('Cache-Control','no-store');
  let cache,old;
  try{cache=getCache();old=await cache.get(key)}catch(e){console.error('News cache read failed',e.message)}

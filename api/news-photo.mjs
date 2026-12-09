@@ -1,7 +1,9 @@
+import { cors } from '../lib/cors.mjs';
 import catalog from '../lib/news-photos.cjs';
 const {allowed}=catalog;
 export default async function handler(req,res){
- const id=String(req.query.id||'');
+ if(cors(req,res))return;
+ const id=String(req.query?.id||'');
  if(req.method!=='GET'&&req.method!=='HEAD'){res.setHeader('Allow','GET, HEAD');return res.status(405).end()}
  if(!allowed.has(id))return res.status(404).end();
  const url='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=720';

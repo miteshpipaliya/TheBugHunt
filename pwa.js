@@ -2,10 +2,14 @@
 let installEvent=null;
 const installButton=document.getElementById('install-app'),installDialog=document.getElementById('install-dialog'),installHelp=document.getElementById('install-help');
 function installed(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
-function updateInstall(){installButton.hidden=installed()}
+function updateInstall(){installButton.hidden=false}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;updateInstall()});
-window.addEventListener('appinstalled',()=>{installEvent=null;installButton.hidden=true});
-installButton.addEventListener('click',async()=>{
+window.addEventListener('appinstalled',()=>{installEvent=null;updateInstall()});
+installButton.addEventListener('click',()=>{location.hash='android'});
+document.getElementById('install-android')?.addEventListener('click',()=>installDialog.close());
+function openInstallHelp(){installHelp.textContent='Install the Android APK or add the web app to your home screen.';if(!installDialog.open)installDialog.showModal();}
+window.openKiroInstall=openInstallHelp;
+document.getElementById('install-pwa').addEventListener('click',async()=>{
  if(installEvent){const event=installEvent;installEvent=null;try{await event.prompt();const result=await event.userChoice;if(result.outcome==='accepted')installButton.hidden=true;else updateInstall();return}catch{}}
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  installHelp.textContent=ios?'Open Kiro in Safari, tap Share, then Add to Home Screen. Confirm the name Kiro and tap Add.':'Open your browser menu and choose Install Kiro, Install app, or Add to Home screen. On desktop Chrome or Edge, you may also see an install icon in the address bar. If no option appears, use a supported browser over HTTPS.';
