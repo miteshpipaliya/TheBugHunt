@@ -25,10 +25,12 @@ jobs:
           for path in news news-photo news-briefings; do
             for origin in https://localhost https://mitdev-weld.vercel.app; do
               status=$(curl -sS -D /tmp/cors -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $origin" -H 'Access-Control-Request-Method: GET' "$KIRO_BASE_URL""api/$path")
+              echo "OPTIONS $path / $origin: HTTP $status"
               test "$status" = 204
               tr -d '\r' </tmp/cors | grep -iFx "access-control-allow-origin: $origin"
             done
             status=$(curl -sS -D /tmp/cors -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://evil.example' -H 'Access-Control-Request-Method: GET' "$KIRO_BASE_URL""api/$path")
+            echo "OPTIONS $path / untrusted origin: HTTP $status"
             test "$status" = 403
             if grep -iq '^access-control-allow-origin:' /tmp/cors; then exit 1; fi
           done

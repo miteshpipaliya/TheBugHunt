@@ -34,3 +34,8 @@ jobs:
           export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
           npx lighthouse http://127.0.0.1:8765/ --only-categories=accessibility --output=json --output-path=/tmp/kiro-lighthouse.json --chrome-flags="--headless --no-sandbox" --quiet
           node -e 'const s=require("/tmp/kiro-lighthouse.json").categories.accessibility.score*100; console.log("Accessibility:",s);if(s<90)process.exit(1)'
+      - name: Lighthouse Android download accessibility
+        run: |
+          export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          npx lighthouse 'http://127.0.0.1:8765/#android' --only-categories=accessibility --output=json --output-path=/tmp/kiro-android-lighthouse.json --chrome-flags="--headless --no-sandbox" --quiet
+          node -e 'const s=require("/tmp/kiro-android-lighthouse.json").categories.accessibility.score*100;console.log("Android accessibility:",s);if(s<90)process.exit(1)'

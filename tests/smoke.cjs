@@ -206,5 +206,18 @@ location.hash='#overview';api.route();
 
 const oldPage=api.pages[api.page];api.pages[api.page]=()=>{throw Error('test render failure')};const oldConsole=console.error;console.error=()=>{};api.render();console.error=oldConsole;test('Render failure displays retry and home',root.innerHTML.includes('This page hit a problem')&&root.innerHTML.includes('retryPage'));api.pages[api.page]=oldPage;api.render();
 const raw='{broken json',cs={'the-bug-hunt-v1':raw},store={getItem:k=>cs[k]??null,setItem:(k,v)=>cs[k]=v};const recovered=run(document,window,store,{hash:'#overview'},FakeFormData,()=>true);test('Corrupt storage enters read-only mode',recovered.readOnly&&!!recovered.corruptCopyKey);test('Corrupt original and exact copy retained',cs['the-bug-hunt-v1']===raw&&cs[recovered.corruptCopyKey]===raw);test('Persist refuses to overwrite corrupt data',recovered.persist()===false&&cs['the-bug-hunt-v1']===raw);test('Explicit recovery preserves raw copy',recovered.resolveRecovery(recovered.state)&&!recovered.readOnly&&cs[recovered.corruptCopyKey]===raw);
+const {cors}=await import('../lib/cors.mjs');
+for(const origin of ['https://localhost','https://mitdev-weld.vercel.app','https://evil.example']){
+ for(const method of ['GET','HEAD','OPTIONS']){
+  const headers={};const res={setHeader(k,v){headers[k]=v},getHeader(k){return headers[k]},status(n){this.code=n;return this},end(){}};
+  const allowed=origin!=='https://evil.example';
+  const handled=cors({method,headers:{origin,'access-control-request-method':'GET'}},res);
+  assert.equal(headers['Access-Control-Allow-Origin'],allowed?origin:undefined);
+  assert.equal(headers.Vary,'Origin');assert.equal(handled,method==='OPTIONS');
+  if(method==='OPTIONS')assert.equal(res.code,allowed?204:403);
+ }
+}
+test('News CORS exact origins GET HEAD OPTIONS and rejection',true);
+
 console.log(passed+' smoke tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
