@@ -350,6 +350,125 @@
       "how": "The indictments reveal a multi-billion dollar scheme involving Nvidia's GPU sales to Megaspeed in China",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-09T13:53:27.525609+00:00"
+    },
+    "https://hyperknot.com/blog/github-sponsors-fee-bug/": {
+      "what": "GitHub Sponsors took a $1k fee on a $1k donation",
+      "why": "The $1k fee was applied without compensation to the actual donation amount.",
+      "how": "GitHub's processing fee was set at 6% for organization accounts, while personal donors received no fee.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:00:32.145714+00:00"
+    },
+    "https://blog.cloudflare.com/1111-withdrawal-from-belgium/": {
+      "what": "Cloudflare will withdraw 1.1.1.1 from Belgium",
+      "why": "Due to a court order aimed at online infringement, Cloudflare must remove its public DNS resolver 1.1.1.1 from Belgium starting January 2, 2027.",
+      "how": "Users in Belgium will receive a DNS error response instead of a valid answer when attempting to use 1.1.1.1, causing website and app failures. Some devices cannot be easily switched to alternative DNS resolvers.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:02:00.700921+00:00"
+    },
+    "https://maccus.fr/en/theta-danish-social-network/": {
+      "what": "Danish nonprofit social network Theta surpassed its two-year user goal in just two days.",
+      "why": "The network achieved this milestone due to strong community backing and unique features focusing on groups and privacy.",
+      "how": "Theta's success can be attributed to its focus on Danish culture, cooperation model, and commitment to user privacy.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:03:17.070814+00:00"
+    },
+    "https://github.com/tiann/iDroid": {
+      "what": "A new app called iDroid allows users to run an unmodified version of iOS on their Android devices.",
+      "why": "The app enables native performance and hardware acceleration, including full-screen touch and gesture support.",
+      "how": "Users download the APK, follow the setup guide, check their device, allow processes, get firmware, prepare the device, and then boot iOS.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:05:14.380520+00:00"
+    },
+    "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/": {
+      "what": "Oakland schools experienced significant reductions in bacterial levels after installing classroom air purifiers",
+      "why": "The installation led to improved indoor air quality and fewer instances of illness-related absences among students",
+      "how": "Air purifiers were placed in classrooms and common areas, reducing airborne bacteria and decreasing student absence rates",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:07:20.361799+00:00"
+    },
+    "https://soghoian.net/blog/internet-needs-new-locks/": {
+      "what": "The internet needs new locks due to vulnerabilities discovered in existing encryption.",
+      "why": "AI has exposed cracks in the encryption that protects the internet, leading to potential widespread compromise.",
+      "how": "Companies and governments must upgrade to stronger encryption, costing a fortune, and future upgrades will be more frequent.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:08:21.144610+00:00"
+    },
+    "https://olo-desktop.com/": {
+      "what": "Olo - A desktop environment inspired by BeOS",
+      "why": "Developed for coding agents and machine learning models, Olo offers features like built-in tools for remote hosts, multiple tiling layouts, and detailed control over window management.",
+      "how": "Olo uses a windowing model similar to BeOS but adds advanced features such as agent-driven operations, customizable look and feel options, and efficient performance optimizations.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:09:50.592783+00:00"
+    },
+    "https://www.fortiguard.com/psirt/FG-IR-26-290": {
+      "what": "A FortiManager auth bypass vulnerability",
+      "why": "The vulnerability allows unauthorized execution through crafted HTTP/HTTPS requests",
+      "how": "Exploited in the wild using specific IP addresses and a temporary file",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:10:22.273509+00:00"
+    },
+    "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/": {
+      "what": "A tracking pixel was found in Backblaze's B2 cloud storage service that sent user file names to LinkedIn.",
+      "why": "The tracking pixel was discovered by a Bluesky user who reported seeing multiple trackers loading on the file browsing page.",
+      "how": "Security researcher Simon Fondrie-Teitler shared screenshots showing the behavior when accessing B2's file browsing page; the pixel sends data to LinkedIn upon clicking a file name.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:12:19.251531+00:00"
+    },
+    "https://zed.dev/blog/gpui-own-repository": {
+      "what": "GPUI (Graphics Programming Interface) is moving into its own repository.",
+      "why": "The community desires a dedicated repository for GPUI to facilitate adoption, contribution, and collaboration.",
+      "how": "GPUI is being moved to a new repository hosted on crates.io, licensed under Apache 2.0, and updated on crates.io.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:16:19.310021+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/": {
+      "what": "Sunflower's AI-enhanced email app aims to make email a calming experience.",
+      "why": "The founder emphasizes the importance of reducing stress associated with email and creating a pleasant environment for daily communication.",
+      "how": "The app uses AI to personalize the inbox, display relevant content, and integrate features like Magic Reply and Sunny, an AI assistant.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:17:12.301316+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/tesla-supercharging-veterans-raise-20m-to-power-evs-robotaxis-and-ai/": {
+      "what": "Hubber, an EV charging startup founded by former Tesla engineers, has raised $20 million in a seed round led by Energy Impact Partners.",
+      "why": "The founders' experience in building Tesla's Superchargers in the UK provided valuable insights into creating efficient charging infrastructure for commercial vehicles.",
+      "how": "Hubber aims to purchase and operate depots for professional drivers and fleets, focusing initially on London but expanding to other European cities.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:19:31.218083+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/government-immigration-systems-around-the-world-exposed-millions-of-peoples-passports-and-travel-data/": {
+      "what": "Multiple governments' immigration systems exposed millions of people's passports and travel data through security flaws.",
+      "why": "The flaws allowed unauthorized access to the backend systems where sensitive traveler data was stored.",
+      "how": "Security researcher Eaton Zveare discovered the bugs by analyzing web search results and exploiting them to gain control over the borders of multiple countries.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:20:19.307531+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/": {
+      "what": "Conduct, a startup founded by former Palantir executives focusing on AI-driven software updates",
+      "why": "Raising $100 million in a new funding round valued at $1.35 billion, marking a significant growth from its pre-money valuation of $300 million",
+      "how": "Founded in 2024 by Philipp Höfer, Henry Thompson, and Jan Philipp Haas, aiming to address the challenge of updating outdated software in large enterprises",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:21:19.134803+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/uber-launches-ev-charging-feature-to-get-more-drivers-to-go-electric/": {
+      "what": "Uber launched a new feature in its Uber Driver app allowing drivers to find, compare, and charge electric vehicles.",
+      "why": "To encourage more drivers to switch to electric vehicles and align with its sustainability goals.",
+      "how": "The feature integrates charging options directly within the app, providing convenience and cost savings.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:21:57.994777+00:00"
+    },
+    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/": {
+      "what": "Five incidents affecting GitHub services in November 2026",
+      "why": "Degraded performance due to infrastructure limitations and operational challenges",
+      "how": "Moved six tightly coupled core databases to Azure Central US; implemented priority-based load shedding; added additional storage capacity",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:23:50.753637+00:00"
+    },
+    "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/": {
+      "what": "Nvidia issued 11 new risk factors in its Q3 2023 earnings report.",
+      "why": "The company acknowledged existing problems rather than outlining potential ones, indicating ongoing issues affecting its operations.",
+      "how": "Nvidia's disclosure includes specific examples like damaged reputation due to CEO Huang's scandals, weak financial controls, and difficulty meeting demand.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-10T16:24:44.897740+00:00"
     }
   }
 }
