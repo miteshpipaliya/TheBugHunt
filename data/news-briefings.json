@@ -469,6 +469,118 @@
       "how": "Nvidia's disclosure includes specific examples like damaged reputation due to CEO Huang's scandals, weak financial controls, and difficulty meeting demand.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-10T16:24:44.897740+00:00"
+    },
+    "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants": {
+      "what": "Representative Josh Gottheimer and Representative John Moolenaar introduce the TRACE Act",
+      "why": "To address concerns about Chinese hackers using AI and to require platform users of covered models and tools to register",
+      "how": "The TRACE Act aims to regulate the importation of definitions of foreign entities of concern and requires qualified foundation models to enter scope based on parameters or designation",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:10:22.340263+00:00"
+    },
+    "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/": {
+      "what": "The STOP CSAM Act is included in the FY2027 National Defense Authorization Act (NDAA), forcing providers to scan encrypted cloud media.",
+      "why": "Representatives used a loophole to bypass Fourth Amendment protections, making encryption optional but liable.",
+      "how": "Providers risk severe legal consequences if they fail to scan customer data; AI scans could be mandatory.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:10:51.189372+00:00"
+    },
+    "https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/": {
+      "what": "Microsoft repeatedly fails to deliver high-quality products while relying on outdated systems.",
+      "why": "Microsoft's reliance on legacy technologies leads to constant disappointment and frustration among users.",
+      "how": "Users experience frequent crashes, bugs, and lack of updates, leading to a loss of trust in the brand.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:11:30.874364+00:00"
+    },
+    "https://openface.co/": {
+      "what": "A permanent archive for open-source AI models",
+      "why": "To ensure accessibility and longevity of AI resources",
+      "how": "Through decentralized peer-to-peer networking and volunteer-driven replication",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:11:51.999162+00:00"
+    },
+    "https://eaton-works.com/2026/12/10/god-mode-at-the-border/": {
+      "what": "Multiple global passport, visa, and immigration systems compromised",
+      "why": "Hackers gained unauthorized access to critical systems including international passport databases, visa processing platforms, and immigration management software.",
+      "how": "Through targeted exploitation of known vulnerabilities in authentication mechanisms and backend services, hackers obtained extensive access to personal information and administrative controls.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:12:30.700640+00:00"
+    },
+    "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html": {
+      "what": "Peter, a son, downloaded an AI model illegally.",
+      "why": "He believed the model was safe and needed no parental approval.",
+      "how": "Parents noticed unusual activities like changing AI providers, using unfamiliar programs, asking for new hardware, and reading AI-related literature.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:13:05.176462+00:00"
+    },
+    "https://jetgirl.art/bring-back-netbooks-please/": {
+      "what": "The author expresses nostalgia for netbooks, which he believes offer a better balance between portability and functionality compared to tablets.",
+      "why": "He feels that netbooks were ideal for light browsing and note-taking, offering a smaller footprint than laptops and a proper keyboard.",
+      "how": "The author suggests bringing back netbooks, calling them 'blogbooks', emphasizing their ability to fit comfortably in a purse or bag and providing a full-size keyboard suitable for offline writing.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:15:15.263251+00:00"
+    },
+    "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html": {
+      "what": "The author discovers multiple HDCP 2.x receiver identities and private keys in public monitor firmware updates.",
+      "why": "The author's previous work revealed an HDCP 2.x receiver certificate and its private key, leading to the exposure of 12 receiver identities and private keys across 303 models from 31 monitor brands.",
+      "how": "The author leverages his knowledge of HDCP and exploits vulnerabilities in various devices to recover these secrets, including using a OnePlus 7 Pro and its TEE application to extract the keys.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:17:11.865426+00:00"
+    },
+    "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot": {
+      "what": "A user finds a tool called Atlas that visualizes code repositories.",
+      "why": "The user has difficulty understanding complex code through textual explanations due to its length and complexity.",
+      "how": "The user installs the Atlas plugin in Claude, navigates to their repository, and uses Atlas to create a visualization of the code structure.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:18:27.929945+00:00"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/": {
+      "what": "Gemini Transcribe Live 1 and Gemini Transcribe 1",
+      "why": "Announced to mark a new era of audio models with improved accuracy and customization options.",
+      "how": "The models were built for specific use cases such as real-time streaming and batch transcription, enhancing recognition and handling various accents and languages.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:19:00.709884+00:00"
+    },
+    "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/": {
+      "what": "Nvidia CEO Jensen Huang faced criticism during a classified hearing with US lawmakers.",
+      "why": "The hearing was held due to concerns about security measures for Nvidia's chips, which led to further investigations into export controls.",
+      "how": "Lawmakers expressed disappointment with Nvidia's response, leading to an expanded inquiry into export policies.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:19:59.056568+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/": {
+      "what": "Meta is removing AI agents from WhatsApp",
+      "why": "Regulatory pressure and concerns about antitrust issues",
+      "how": "Instinct's agent will be removed from WhatsApp on December 14, except in certain regions; alternative methods exist for reaching the agent",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:20:20.280904+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/it-shouldnt-be-this-easy-to-launch-an-online-smear-campaign/": {
+      "what": "Trolls used cryptocurrency-related misinformation to create a panic around Cloudflare's security measures.",
+      "why": "The spread of false information led to a significant drop in Cloudflare's stock price.",
+      "how": "Users with blue-checked accounts were targeted, leading to widespread distrust and fear among crypto communities.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:21:30.719293+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/": {
+      "what": "Rocket Money paid $27.5 million to settle FTC claims",
+      "why": "The FTC alleged deceptive advertising and difficulty cancelling subscriptions",
+      "how": "Rocket Money agreed to pay $27.5 million to resolve the issue",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:23:06.942373+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/": {
+      "what": "Jensen Huang plans to implement new policies at Nvidia to improve national security.",
+      "why": "The company aims to ensure full control over its AI infrastructure and monitor usage more closely.",
+      "how": "Nvidia will supply complete computer systems instead of individual components, requiring cloud providers to comply with U.S. regulations.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:23:28.327612+00:00"
+    },
+    "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/": {
+      "what": "A Google engineer, Jeff Klingner, resigned due to concerns about AI safety.",
+      "why": "He felt the company promised not to develop AI for autonomous weapons and was alarmed by the rapid pace of AI development.",
+      "how": "Klingner's resignation follows a trend among AI researchers leaving companies concerned about AI's potential dangers.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-11T17:23:50.180952+00:00"
     }
   }
 }
