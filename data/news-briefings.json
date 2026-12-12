@@ -581,6 +581,69 @@
       "how": "Klingner's resignation follows a trend among AI researchers leaving companies concerned about AI's potential dangers.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-11T17:23:50.180952+00:00"
+    },
+    "https://asteriskmag.com/issues/15/how-diplomats-see-the-world": {
+      "what": "Diplomats operate in a bureaucratic environment where accuracy is prioritized over sensationalism.",
+      "why": "Diplomats strive for precision and consistency in their reporting, aiming to maintain a neutral and reliable view of global affairs.",
+      "how": "Diplomats gather information through various channels, including interviews, observations, and interactions with experts and stakeholders within their respective fields.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:08:17.678379+00:00"
+    },
+    "https://moreisdifferent.blog/p/detecting-random-number-generator": {
+      "what": "A new study reveals that over 500 European PMC papers contain undisclosed random number generator usage.",
+      "why": "Researchers discovered patterns in vector graphics and other digital content that matched known random number generator algorithms.",
+      "how": "Using specialized software, researchers screened millions of papers and identified instances where random number generators were improperly documented.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:13:22.952888+00:00"
+    },
+    "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/": {
+      "what": "A researcher who disclosed 14 Windows zero days has died.",
+      "why": "His death led to questions about fabricated stories and accusations against him.",
+      "how": "Police raided him and confiscated his equipment and passwords.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:13:46.490317+00:00"
+    },
+    "https://statewatch.org/news/2026/november/uk-police-using-israeli-tools-to-scrape-devices-of-pro-palestine-activists/": {
+      "what": "Police in the UK are using advanced phone-extraction technology called Cellebrite to collect data from activists' phones.",
+      "why": "This practice raises concerns about surveillance and potential misuse of personal data, especially given the context of crackdowns on protest rights.",
+      "how": "Activists like Lena and Nara's phones were seized during raids, leading to the collection of sensitive communications and photos. The data was later used as evidence in criminal proceedings against them.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:15:50.879662+00:00"
+    },
+    "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny": {
+      "what": "Dafny is a verification-aware programming language developed by AWS, whereas Lean is primarily used for formal verification in mathematics.",
+      "why": "While both tools are gaining popularity due to their respective strengths in AI and formal verification, Dafny offers practical benefits such as real-time performance and ease of use for developers working with large-scale systems.",
+      "how": "Dafny allows developers to focus on writing code without worrying about correctness upfront, leveraging automated verification through Z3 to catch potential issues early in the development cycle.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:18:50.765770+00:00"
+    },
+    "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/": {
+      "what": "Roobot, a shape-shifting delivery robot developed by Hyprlabs",
+      "why": "To compete with other delivery robots like Serve Robotics, Starship, and DoorDash",
+      "how": "Designed with oversized tires, bright colors, and customizable shapes; equipped with advanced navigation systems and agile capabilities",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:19:35.386548+00:00"
+    },
+    "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/": {
+      "what": "SpaceX plans to build a 64-foot wall around its data center in Southaven, Mississippi.",
+      "why": "The wall is intended to reduce noise, despite previous complaints and legal challenges.",
+      "how": "The wall is expected to be operational by the end of January; neighbors have been complaining for years.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:20:11.614715+00:00"
+    },
+    "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/": {
+      "what": "Anthropic founder Tom Brown plans to give Anthropic stock to nearly 20 million American children",
+      "why": "To promote AI technology and address the wealth gap",
+      "how": "Brown's donation includes stocks from Anthropic's initial public offering (IPO) and future contributions from Anthropic and its co-founders",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:21:02.398686+00:00"
+    },
+    "https://techcrunch.com/2026/12/11/threads-gets-its-own-version-of-instagrams-close-friends/": {
+      "what": "Threads introduces 'Threads Friends' feature",
+      "why": "To allow users to share personal posts with a limited number of close friends",
+      "how": "Users can create posts visible only to those on their Friends list; posts have a green star and label 'Threads Friends'; maximum of 50 friends allowed",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-12T16:21:34.330930+00:00"
     }
   }
 }
