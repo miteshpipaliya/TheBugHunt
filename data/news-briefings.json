@@ -721,6 +721,62 @@
       "how": "Former employees Gavin Weinberg and Jasmine Wang are joining Encode, a nonprofit advocating for responsible AI development, to advise on AI policymaking.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-13T15:16:16.217060+00:00"
+    },
+    "https://github.com/google-antigravity/antigravity-cli/issues/1641": {
+      "what": "Antigravity CLI repeatedly rewrote a 25 MB background task log despite the command running for only 3.5 hours.",
+      "why": "The CLI process continuously appended new output to the existing log file, leading to a significant increase in disk writes over time.",
+      "how": "The CLI used a background task that updated its status block every second, causing the log file to be rewritten multiple times per second.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:26:31.872201+00:00"
+    },
+    "https://vurt.org/articles/leaving-canonical/": {
+      "what": "The author is leaving Canonical and planning to support open source software in Namibia.",
+      "why": "The author explains their journey at Canonical, highlighting the growth of the documentation team and the transformation of the company's approach to documentation. They mention the importance of open-source software and their dedication to supporting the African open-source movement.",
+      "how": "The author outlines their future plans to continue supporting open source in Namibia, emphasizing collaboration with various stakeholders and the potential for measurable results.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:27:16.413422+00:00"
+    },
+    "https://www.sid.ai/research/llm-output-vs-human-text": {
+      "what": "Artificial intelligence (AI) is generating more output tokens than humans",
+      "why": "The AI industry predicts significant growth in AI-generated content, especially compared to human-produced content",
+      "how": "The authors analyze multiple methodologies to estimate the amount of output tokens produced by AI models in 2026, concluding that AI could surpass human-generated content by mid-February of that year",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:28:42.912431+00:00"
+    },
+    "https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/": {
+      "what": "Google Fi introduces a new super network that automatically switches users between two of America's best 5G networks.",
+      "why": "The company aims to offer faster speeds and better coverage than competitors while providing seamless switching between networks.",
+      "how": "Users will benefit from automatic switching between two 5G networks, ensuring they always have a stable connection regardless of their location.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:29:46.093081+00:00"
+    },
+    "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/": {
+      "what": "Apple is planning major product launches in 2027",
+      "why": "To celebrate the 20th anniversary of the iPhone and introduce new technologies like smart glasses",
+      "how": "Scheduled for release are multiple iPhone models, including budget versions, a new MacBook series, and updates to existing devices",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:30:26.062892+00:00"
+    },
+    "https://techcrunch.com/2026/12/13/as-people-look-for-ways-to-make-new-friends-here-are-the-apps-promising-to-help/": {
+      "what": "Apps aimed at fostering meaningful friendships",
+      "why": "Increased awareness of loneliness and social isolation leading to growth in remote work and younger generations forming adult social circles.",
+      "how": "Apps like 222, Bumble BFF, Clyx, Crowdier, Gloam, Les Amís, Meetup, Meet5, Pie, Timeleft, Washed Up, and Wyzr Friends offer various methods to connect with others based on common interests.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:31:16.051289+00:00"
+    },
+    "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/": {
+      "what": "C4ADS, a global security nonprofit based in Washington, D.C., played a crucial role in uncovering the complex network of illicit trade involving Nvidia chips.",
+      "why": "C4ADS's expertise in tracing illicit trade routes allowed them to identify multiple paths for restricted Nvidia chips, revealing the intricate web of corporate connections and ownership structures involved.",
+      "how": "C4ADS employed a combination of online and offline methods, including tracking data, speaking to insiders, and analyzing legal records, to piece together the full extent of the chip diversion.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:32:30.852116+00:00"
+    },
+    "https://techcrunch.com/2026/12/13/techcrunch-mobility-rivians-big-autonomy-bet-is-starting-to-pay-off/": {
+      "what": "Rivian's Point-to-Point feature is being rolled out to early-access customers.",
+      "why": "This represents significant progress towards full autonomy, aligning with Rivian's strategy of transitioning from driver assistance systems to fully autonomous vehicles.",
+      "how": "The rollout follows successful testing of the feature, leading to a $250 million investment from Uber.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-14T16:33:15.622104+00:00"
     }
   }
 }
