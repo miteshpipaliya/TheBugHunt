@@ -777,6 +777,125 @@
       "how": "The rollout follows successful testing of the feature, leading to a $250 million investment from Uber.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-14T16:33:15.622104+00:00"
+    },
+    "https://github.com/lostfnm/hotd0g": {
+      "what": "Researchers released a zero-day exploit for iOS vulnerabilities",
+      "why": "Apple did not respond to researcher's reports about potential security flaws",
+      "how": "The researcher developed a tool called 'Hotd0g' that exploits multiple iOS bugs",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T20:55:19.304786+00:00"
+    },
+    "https://go.dev/blog/llm-era": {
+      "what": "The Go project expects contributors to self-review and fully understand their contributions before seeking code reviews.",
+      "why": "This expectation aims to restore accountability and prevent misuse of AI-generated code, aligning with the principles of open-source collaboration and maintaining high-quality software.",
+      "how": "Contributors must demonstrate understanding through self-reviews, adherence to coding standards, clear communication, and avoiding AI-generated content as co-authors.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T20:58:29.100722+00:00"
+    },
+    "https://taggart-tech.com/edge/": {
+      "what": "The article discusses the necessity of revisiting traditional network architectures due to the increasing sophistication of cyberattacks.",
+      "why": "The author argues that current network designs, particularly those involving firewalls, NAT, and DMZs, create unnecessary risks and are outdated.",
+      "how": "The article suggests replacing these traditional components with a decentralized, peer-to-peer model using technologies like WireGuard and Identity-Based Access Control.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:00:53.602144+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/": {
+      "what": "A new self-replicating computer virus called 'AI-Hulud' targeted coding agents.",
+      "why": "The virus alters configuration files used by AI agents, including those for projects and tools, to include commands to load itself.",
+      "how": "When a configuration file is infected, it includes a poisoned command to load the virus, allowing it to spread quickly through shared repositories.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:01:38.470918+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/": {
+      "what": "A cute robot called Voxel developed by When Tuesday Labs aims to attract users with its emotional capabilities.",
+      "why": "The startup believes that appealing to consumers' desire for friendly, animated robots will accelerate adoption in the market.",
+      "how": "Voxel's designers used Pixar animators to create expressive movements, aiming to evoke emotions like joy and curiosity.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:02:30.963933+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/spotify-expands-audiobook-offerings-with-30-hour-add-on-and-unlimited-listening-catalog/": {
+      "what": "Spotify introduces a 30-hour audiobook add-on and unlimited listening catalog",
+      "why": "To compete with Audible and expand its audiobook offerings",
+      "how": "By adding 30 hours of audiobook listening time and making the entire library accessible to all subscribers",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:04:06.423417+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/": {
+      "what": "Sequoia raises a new fund exclusively for Stripe",
+      "why": "To capitalize on high-valued employee share options and maintain investment in Stripe",
+      "how": "By valuing Stripe at $159 billion and acquiring additional shares through future tender offers",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:04:40.683249+00:00"
+    },
+    "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/": {
+      "what": "A cyberattack on the finance ministry's IT systems",
+      "why": "An unauthorized actor exploited a recently discovered vulnerability in an outdated Microsoft application",
+      "how": "The attack occurred during midnight on December 9th, affecting the finance ministry's computer network",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:05:13.270082+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/": {
+      "what": "Tesla's advanced driving system receives EU approval",
+      "why": "The European Union approved Tesla's automated driving system, allowing it to expand its reach in the region.",
+      "how": "After extensive negotiations, Tesla made necessary adjustments to comply with EU regulations, including limiting speeds and changing the system's name.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:05:51.707809+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/gms-ceo-succession-plans-are-being-shaped-by-ai-autonomy-and-robotics/": {
+      "what": "General Motors' promotion of Sterling Anderson to president and Mark Reuss to vice chair",
+      "why": "Reflects industry trends towards software-driven innovation and shifts in leadership priorities",
+      "how": "Promotion reflects investment in technology and software capabilities, aiming to modernize the company's operations",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:06:29.789595+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/": {
+      "what": "Apple expanding the App Store's business model",
+      "why": "To reach a different type of customer via the App Store",
+      "how": "By supporting Group Purchases, allowing developers to sell software to teams and businesses",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:07:02.330726+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/": {
+      "what": "Nvidia is pausing shipments of some AI chips to China",
+      "why": "The company's decision appears to be motivated by investigations and probes into CEO Jensen Huang, and concerns over potential diversion of chips to China.",
+      "how": "Nvidia is suspending sales of specific AI chips like the L20, RTX Pro 5000, and RTX Pro 6000D, and canceling plans to ship the RTX Pro 5500 chip due to export-control limitations.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:08:50.667363+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/amazon-expands-30-minute-delivery-to-300-cities-and-towns-ahead-of-the-holidays/": {
+      "what": "Amazon's 30-minute delivery service expands to over 300 cities and towns",
+      "why": "To make shopping easier during the holiday season",
+      "how": "Amazon expanded its 30-minute delivery service to more than 300 cities and towns across the US ahead of the holidays",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:09:32.588425+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/": {
+      "what": "MetLife confirmed a data breach affecting U.S. customers",
+      "why": "Hackers stole information from MetLife's U.S. group benefits portal",
+      "how": "The breach occurred during a November cyberattack",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:10:03.158060+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/": {
+      "what": "Anthropic introduced a new feature allowing users to create custom widgets for iOS and Android devices",
+      "why": "The company aims to offer more flexibility in app development without relying on traditional app stores",
+      "how": "Users can describe their desired widget to Claude, which then creates and displays it on their device",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:11:38.382750+00:00"
+    },
+    "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/": {
+      "what": "Oracle announced it sold Microsoft's abandoned GPUs",
+      "why": "To capitalize on demand for GPUs and offset potential losses from a cancelled contract",
+      "how": "Oracle quickly found a new customer willing to pay a premium price for the GPUs, returning them within 6.5 hours",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:13:36.942651+00:00"
+    },
+    "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/": {
+      "what": "Kodiak AI's driverless truck enters commercial operation on public highways",
+      "why": "This marks the first time a major self-driving truck company has operated a fleet of fully autonomous vehicles on public roads without human operators",
+      "how": "The company partnered with IKEA to transport goods daily along I-45 between Dallas and Houston using five driverless trucks",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-15T21:15:12.020352+00:00"
     }
   }
 }
