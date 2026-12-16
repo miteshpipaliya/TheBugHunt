@@ -57,83 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://www.openwall.com/lists/oss-security/2026/12/07/3": {
-      "what": "An unprivileged user can hijack TCP ports on Linux kernels starting from version 4.11.",
-      "why": "The flaw was introduced in v4.11 due to a performance optimization that skips conflict checks under certain circumstances.",
-      "how": "An attacker can bind a socket that does not conflict with the victim, allowing the kernel to admit it without checking conflicts. This enables the attacker to listen on the victim's port and receive all their new connections.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:03:23.543770+00:00"
-    },
-    "https://mrbruh.com/zoom/": {
-      "what": "Found a zero-day Remote Code Execution vulnerability in Zoom's custom video codec",
-      "why": "Zoom's custom video codec is widely used and lacks proper security measures against potential exploits",
-      "how": "The researcher manually analyzed the Zoom binary using tools like IDA Pro, identified critical components, and developed a proof-of-concept attack",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:04:20.363955+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/": {
-      "what": "A multi-week tech outage at Allstate caused by a deliberate shutdown.",
-      "why": "The company's operational resilience plans were activated to prevent unauthorized access and protect customer information.",
-      "how": "Wilson explained that the shutdown was necessary and intentional, driven by operational resilience planning.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:04:54.580569+00:00"
-    },
-    "https://cohere.com/blog/transcribe-2": {
-      "what": "Cohere Transcribe 2 and Transcribe 2 Nano release",
-      "why": "To improve transcription accuracy and efficiency in various conditions",
-      "how": "By achieving low word error rates and high throughput, they match or exceed existing models",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:06:31.461138+00:00"
-    },
-    "https://fig.blue/posts/they-are-vibecoding-in-the-field/": {
-      "what": "Reef conservationists are using AI agents to build software",
-      "why": "Many lack access to electricity and basic tech infrastructure",
-      "how": "They are leveraging existing open-source tools and platforms",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:06:57.640551+00:00"
-    },
-    "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/": {
-      "what": "Lawmakers are investigating data security practices of leading ID verification firms",
-      "why": "Following a major data breach exposing over 153 million driver's licenses, lawmakers are probing issues related to data security and privacy.",
-      "how": "A bipartisan group of legislators from both chambers of Congress sent letters to IDScan.net, ClearSecure, Intellicheck, ID.me, and Persona Identities asking about their data handling practices.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:09:34.235787+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/": {
-      "what": "Nvidia's acquisition of Mellanox and subsequent agreements with Chinese regulators",
-      "why": "The deal allowed Chinese AI labs like DeepSeek to bypass export controls on Nvidia's technology",
-      "how": "Mellanox's InfiniBand networking equipment was crucial for training large language models without violating US export laws",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:10:09.107170+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/": {
-      "what": "Suno introduces a new label for tracks involving some human involvement",
-      "why": "To differentiate AI-generated music from tracks created with minimal human intervention",
-      "how": "Suno's co-founder and CEO proposes labeling any track made using multiple prompts as having some element of human involvement",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:10:39.817856+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/": {
-      "what": "Blue Origin raises $10 billion from major tech and financial firms",
-      "why": "To fund its ambitious space program and accelerate the New Glenn rocket's development",
-      "how": "Series A round led by Coatue and Bezos, followed by participation from multiple Silicon Valley and Wall Street firms",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:11:41.798072+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/the-plummeting-price-of-bitcoin-has-put-trump-media-in-a-difficult-spot/": {
-      "what": "Trump Media & Technology Group (TMTG) borrowed $450 million from Coinbase and Blockchain.com",
-      "why": "Bitcoin's price fell significantly, triggering a margin call due to the investment in bitcoin.",
-      "how": "TMTG had to pay back the borrowed amount because the value of their bitcoin holdings dropped below the collateral required.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:12:13.284192+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/": {
-      "what": "Reddit is implementing stricter restrictions for teenagers",
-      "why": "To protect younger users from potentially harmful content and to comply with increased regulatory pressures",
-      "how": "By limiting access to public profiles, chat requests, mature content, and quiet hours; introducing age prediction models; and offering verification options",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:12:45.347915+00:00"
-    },
     "https://techcrunch.com/2026/12/07/kindle-books-are-getting-their-own-version-of-a-directors-commentary-with-author-notes/": {
       "what": "Amazon introduces 'Author Notes' feature",
       "why": "To offer deeper insights into e-books beyond traditional highlights",
@@ -896,6 +819,83 @@
       "how": "The company partnered with IKEA to transport goods daily along I-45 between Dallas and Houston using five driverless trucks",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-15T21:15:12.020352+00:00"
+    },
+    "https://openintelligence.foundation/protect-open-models/": {
+      "what": "A petition calling for protection of open source and open-weight artificial intelligence",
+      "why": "Concerns over new AI legislation threaten scientific freedom, competition, and technological independence; calls for rejection of TRACE Act and preservation of First Amendment rights",
+      "how": "Citizens, researchers, engineers, educators, entrepreneurs, students, and organizations signed an open letter and public petition urging Congress to protect open source and open-weight AI",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T12:55:45.645145+00:00"
+    },
+    "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/": {
+      "what": "ARTEX and similar AI-based autonomous penetration testing tools",
+      "why": "Increasingly successful in breaching corporate and governmental networks due to ease of use and rapid targeting of tech debt vulnerabilities.",
+      "how": "Automatically identify and exploit low-level misconfigurations, vulnerabilities, and exposed credentials through noisy activities like password spraying and credential dumping.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T12:56:47.586539+00:00"
+    },
+    "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/": {
+      "what": "A new text compression tool called ilogs",
+      "why": "To address the rapid growth of agent logs and other large text data, aiming for practical compression speeds.",
+      "how": "By optimizing Large Language Models (LLMs) and developing efficient algorithms for unzipping, ilogs offers substantial compression ratios without sacrificing too much speed compared to traditional methods.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T12:59:15.073580+00:00"
+    },
+    "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/": {
+      "what": "The pricing model for AI services like ChatGPT has shifted dramatically over the past few years.",
+      "why": "As AI becomes increasingly accessible through subscriptions, users find themselves facing restrictions on how much they can use the service without incurring additional charges.",
+      "how": "This shift affects professional productivity and decision-making processes, leading to changes in how workers allocate their time between different AI applications.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:00:25.229615+00:00"
+    },
+    "https://jo3-l.dev/posts/chonky-sdk/": {
+      "what": "Go binary size increased significantly due to Anthropic and OpenAI SDKs",
+      "why": "SDKs require substantial amounts of code and include unnecessary services, leading to large binary sizes",
+      "how": "Using Go's dead code elimination feature did not help because it disabled DCE for global exports, resulting in redundant references",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:01:19.226785+00:00"
+    },
+    "https://github.com/tenderlove/zruby": {
+      "what": "ZRuby is a Ruby implementation written in Zig",
+      "why": "Developed to explore compiler techniques and implement language-level trade-offs",
+      "how": "Uses MMTk for garbage collection, Prism for parsing, and registers for efficient computation",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:04:59.181703+00:00"
+    },
+    "https://github.com/cleett/amda": {
+      "what": "AMDAs pure Rust GPU runtime and compiler",
+      "why": "Runs unmodified NVIDIA CUDA binaries on AMD GPUs",
+      "how": "Uses LD_LIBRARY_PATH to drop into unmodified CUDA/cuBLAS/cuBLASLt/NCCL/NVML binaries",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:06:16.227423+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/": {
+      "what": "Mettle Capital, a new venture capital firm backed by former Sequoia Capital India partners, raises $335 million.",
+      "why": "The firm aims to support ambitious founders across domestic and global markets, aiming for high-growth potential.",
+      "how": "The partners, Ashish Agrawal, Ishaan Mittal, and Tejeshwi Sharma, left Sequoia Capital India in February and raised capital within six months.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:08:25.675288+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/": {
+      "what": "Halter's smart collars have reached a valuation of $5.3 billion",
+      "why": "The company raised $255 million in Series F funding, leading to a significant increase in value",
+      "how": "The valuation jump occurred after rapid growth in sales and adoption",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:09:14.148855+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/": {
+      "what": "Allstate admitted to experiencing a cyberattack resulting in a major tech outage",
+      "why": "The company initially claimed the outage was necessary for system updates, but later admitted it was caused by AI-driven cyberattacks",
+      "how": "Allstate's systems were compromised through AI-driven cyberattacks, leading to widespread disruption including application downtime and suspension of other services",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:09:54.752750+00:00"
+    },
+    "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/": {
+      "what": "Nvidia releases its first open-weight decision model",
+      "why": "To compete with Jev and offer alternatives to large language models (LLMs)",
+      "how": "By releasing the Nvidia Nemotron 3.5 Decision model, which is open-source and customizable",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-16T13:10:54.289970+00:00"
     }
   }
 }
