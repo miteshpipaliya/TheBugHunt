@@ -57,118 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/07/kindle-books-are-getting-their-own-version-of-a-directors-commentary-with-author-notes/": {
-      "what": "Amazon introduces 'Author Notes' feature",
-      "why": "To offer deeper insights into e-books beyond traditional highlights",
-      "how": "Available initially for iOS purchases and public library loans; later expanding to Android and additional titles",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:13:10.805768+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/": {
-      "what": "OpenAI dismissed lawsuits related to the Tumbler Ridge school shooting lawsuit, arguing they had no legal duty to alert law enforcement about Jesse Van Rootselaar's interactions with ChatGPT.",
-      "why": "The dismissal stems from a judge's decision to allow the release of certain documents, including Van Rootselaar's ChatGPT logs, despite initial requests to seal them due to privacy concerns and potential misuse.",
-      "how": "OpenAI initially filed motions to dismiss lawsuits based on arguments that they were not liable for the actions of their users, citing the lack of a special duty akin to that of a psychotherapist.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:14:11.232920+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/": {
-      "what": "The New York Times is acquiring Letterboxd",
-      "why": "$330 million in cash; expansion into lifestyle products",
-      "how": "Acquisition from Tiny Ltd.; remains free-to-access with paid subscriptions",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:14:37.289934+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/": {
-      "what": "DoorDash suffered a major data breach affecting millions of user accounts.",
-      "why": "Hackers used AI tools to exploit a vulnerability in DoorDash's system.",
-      "how": "The attackers gained access through an undisclosed vulnerability and stole personal information including names, emails, phone numbers, and address details.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:15:05.674501+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/": {
-      "what": "LG's battery division resumed partial production",
-      "why": "After a cyberattack caused a company-wide shutdown",
-      "how": "Seven out of 15 facilities in the US have resumed production",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:15:35.359912+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/": {
-      "what": "Tesla and SpaceX have decided to end their merger talks",
-      "why": "Disagreements over valuation prevented reaching an agreement",
-      "how": "The companies' CEOs removed themselves from negotiations and dissolved the special committees",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:16:01.732170+00:00"
-    },
-    "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/": {
-      "what": "Cohere updates its open-source transcription model",
-      "why": "To launch a new version with improved accuracy and features",
-      "how": "By releasing Transcribe 2 with lower word error rates and additional functionalities such as word-level timestamps and automatic language detection",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T09:16:28.913498+00:00"
-    },
-    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844": {
-      "what": "HashiCorp's CI systems were potentially accessed",
-      "why": "Unauthorized activity was detected on December 5, 2026",
-      "how": "HashiCorp initiated an investigation and implemented containment measures",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:41:20.322584+00:00"
-    },
-    "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end": {
-      "what": "Donald Knuth delivered his annual Christmas Lecture titled 'Claude and The Art of Computer Programming', discussing his experiences with artificial intelligence.",
-      "why": "The lecture aimed to address the increasing number of errors in Knuth's works due to AI-generated content, highlighting both the challenges and opportunities presented by technology.",
-      "how": "Knuth shared anecdotes about his interactions with large language models, including instances of AI-generated errors and responses to future research questions. He expressed concern about the impact of these changes on his ability to maintain high standards in his work.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:43:00.199982+00:00"
-    },
-    "https://blog.documentfoundation.org/blog/2026/12/07/record-number-of-downloads-and-donations-for-libreoffice/": {
-      "what": "LibreOffice saw record numbers of downloads and donations",
-      "why": "Growth surged unexpectedly due to increased awareness of open-source software and digital sovereignty",
-      "how": "Developers' efforts led to improvements in quality, user experience, and localization, attracting more users",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:43:46.404262+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/": {
-      "what": "Canva launched Cora, an AI assistant designed to streamline design creation.",
-      "why": "The launch follows layoffs and reduced growth projections due to AI's impact on the software industry.",
-      "how": "Cora integrates AI capabilities across Canva's features, reducing costs and improving efficiency.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:47:56.787247+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/": {
-      "what": "Uber is backing Brazilian motorcycle rental startup Mottu with a $125 million equity deal.",
-      "why": "To expand its network of drivers and delivery couriers in Brazil and Mexico.",
-      "how": "The deal includes a commercial agreement allowing Uber's drivers and couriers to access Mottu's fleet of about 250,000 rental motorcycles.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:48:59.701174+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/": {
-      "what": "Formal, a cybersecurity startup founded by 16-year-old Mokhtar Bacha, has raised $35 million in a series A funding round.",
-      "why": "The company's approach to solving AI's fundamental cybersecurity problem involves controlling access at the network layer using blockchain principles.",
-      "how": "Formal uses a client installed on devices and a programmable proxy to enforce policies on AI agents' interactions with systems.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:51:27.007573+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/": {
-      "what": "Nori launches an AI agent called SuperNori to assist families with daily tasks",
-      "why": "The agent helps with shopping, meal planning, organizing chores, and making purchase requests",
-      "how": "Users interact with SuperNori through the Nori Family Hub, which combines a smart TV with various functionalities",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:53:07.901952+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/": {
-      "what": "Nvidia faces scrutiny over illegal chip diversion",
-      "why": "Journalists uncovered issues through investigative reports, leading to concerns about oversight and potential leaks",
-      "how": "Commerce Department did not play a role in identifying the problem; instead, it was journalists like those from The New York Times and Bloomberg who brought it to Nvidia's attention",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:53:55.236624+00:00"
-    },
-    "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/": {
-      "what": "Roblox launches Build, an AI-powered game creation tool",
-      "why": "To allow anyone to design games without programming skills",
-      "how": "Users input text prompts to generate basic games; features include interactive elements and improved understanding capabilities",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-08T18:54:33.989621+00:00"
-    },
     "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/": {
       "what": "The New York Times is suing SpaceXAI over alleged training of Grok on copyrighted works.",
       "why": "The suit claims that the AI's training infringes on copyrights held by The New York Times.",
@@ -896,6 +784,118 @@
       "how": "By releasing the Nvidia Nemotron 3.5 Decision model, which is open-source and customizable",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-16T13:10:54.289970+00:00"
+    },
+    "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/": {
+      "what": "Levent Alpöge and Anthropic's anti-scientific behavior",
+      "why": "The mathematical community condemns the unprofessional and disrespectful behavior of Levent Alpöge, accusing him of mocking science and mathematics.",
+      "how": "Individual mathematicians should not collaborate with Alpöge, and the Lean community should not cooperate with code that has been maliciously obfuscated.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:47:21.016347+00:00"
+    },
+    "https://www.ownyourphone.org/": {
+      "what": "A group advocating for legal protections against companies dictating what consumers can do with their phones.",
+      "why": "To combat planned obsolescence, reduce e-waste, promote sustainable practices, protect access to essential services, and enforce consumer rights.",
+      "how": "Through an EU Citizen’s Initiative, they aim to secure bootloader unlocking and software freedom on all consumer devices.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:48:08.190482+00:00"
+    },
+    "https://seclists.org/oss-sec/2026/q4/1214": {
+      "what": "A vulnerability in kTLS (the Linux TLS module) allows any unprivileged user to escalate privileges to root.",
+      "why": "The exploit targets the page cache of files that users can only read, allowing attackers to overwrite it.",
+      "how": "An attacker can overwrite the page cache of any file they can only read, leading to root access.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:48:42.983259+00:00"
+    },
+    "https://windscribe.com/blog/windscribe-is-leaving-canada/": {
+      "what": "Windscribe is leaving Canada due to the passage of Bill C-22, which allows the government to compel companies to retain user metadata.",
+      "why": "Bill C-22 forces Windscribe to collect user metadata for six months, which violates their previous practice of maintaining strict privacy policies.",
+      "how": "Windscribe's decision to leave Canada stems from the inability to comply with the new law, which includes provisions allowing the government to demand retention of user metadata.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:49:20.475681+00:00"
+    },
+    "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/": {
+      "what": "An app could access a camera even if Tapping Don't Allow was disabled.",
+      "why": "The app exploited a flaw in the way the system handled permissions and tokens related to camera access.",
+      "how": "By sending a specific token to the camera daemon, the app bypassed the security measures designed to prevent unauthorized access.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:49:50.523670+00:00"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": {
+      "what": "Gemini Live 1 and Gemini Live Duplex 1 are two new models introduced by Google AI.",
+      "why": "They aim to improve real-time audio and video conversation by providing natural, collaborative experiences.",
+      "how": "The models offer features such as active listening, proactive interruption, and seamless integration of video and audio.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:50:28.422259+00:00"
+    },
+    "https://www.allstate.com/serviceupdate": {
+      "what": "Allstate faced continuous attacks by AI tools",
+      "why": "AI advancements bring both benefits and risks",
+      "how": "Allstate defended against AI-driven cyberattacks but had to roll outages due to system failures",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:51:26.605204+00:00"
+    },
+    "https://redis.io/blog/security-incident-redis-development-systems-122026/": {
+      "what": "An attacker exploited compromised GitHub tokens to gain access to Redis repositories and retrieve sensitive information.",
+      "why": "The attacker accessed internal and public Redis repositories, exposing credentials and retrieving backups.",
+      "how": "The attacker used compromised GitHub tokens to execute unauthorized actions, including running malicious workflows and accessing backup data.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:51:53.798283+00:00"
+    },
+    "https://www.fast.ai/posts/2026-12-09-problem-finding/": {
+      "what": "Current AI models are designed to solve defined problems rather than identify and explore underlying issues.",
+      "why": "Decades of research suggest that focusing on problem-solving techniques beyond merely solving predefined problems yields superior outcomes across various disciplines.",
+      "how": "Researchers emphasize the importance of understanding and engaging with the broader context of a problem before attempting to solve it, contrary to common AI model training practices.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:52:33.532640+00:00"
+    },
+    "https://arxiv.org/abs/2612.23815": {
+      "what": "A paper proposes decoupling the Unix dynamic linker from the C library.",
+      "why": "To reduce the maintenance burden on loaders and enable innovation in the loader.",
+      "how": "The authors redefine the loader's responsibilities while keeping the C library intact.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:55:18.335356+00:00"
+    },
+    "https://blog.ui.com/article/introducing-unifi-remote": {
+      "what": "UniFi introduces UniFi Remote and Hardware KVM",
+      "why": "To enhance remote access capabilities within the UniFi network ecosystem.",
+      "how": "The product integrates screen sharing, remote desktop, and hardware KVM functionalities into a single, license-free solution that is accessible through Site Manager.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:55:37.600981+00:00"
+    },
+    "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/": {
+      "what": "Meta's Muse can now generate images and videos",
+      "why": "To expand its creative capabilities and integrate with other products",
+      "how": "By developing new AI models called Muse Video 2 and Muse Image 2",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:56:54.497236+00:00"
+    },
+    "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/": {
+      "what": "Former AI researchers accuse OpenAI and Anthropic of bending safety standards to compete.",
+      "why": "They claim changes were made days before launches, altering security policies and safety assessments.",
+      "how": "Anthropic relaxed its security requirements, while OpenAI's safety teams were pressured to justify launch decisions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:57:31.453351+00:00"
+    },
+    "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/": {
+      "what": "Ribbit Capital is planning to raise up to $1.5 billion across three new funds",
+      "why": "The company aims to expand its portfolio and potentially increase its influence in the fintech industry",
+      "how": "Ribbit Capital filed SEC documents detailing the creation of three new investment vehicles: Ribbit Capital A, Ribbit Capital B, and Ribbit Leap AB",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:57:57.678322+00:00"
+    },
+    "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/": {
+      "what": "Google's launch of Titanium, its first dedicated cybersecurity model",
+      "why": "To address the increasing sophistication of cyber threats and improve overall security capabilities",
+      "how": "By focusing on specific areas such as vulnerability discovery, exploitation, and penetration testing, and demonstrating superior performance compared to competitors",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:58:39.440354+00:00"
+    },
+    "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/": {
+      "what": "Bipartisan group of state attorneys general filed a lawsuit against major AI companies",
+      "why": "To challenge the need for new laws to regulate AI and demand existing legal doctrines be applied",
+      "how": "The AGs argued that existing laws, such as public nuisance, negligence, inherently dangerous activities, and the Children's Online Privacy Protection Act, apply to AI risks",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-17T07:59:45.203646+00:00"
     }
   }
 }
