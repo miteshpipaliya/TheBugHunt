@@ -57,153 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://www.fortiguard.com/psirt/FG-IR-26-290": {
-      "what": "A FortiManager auth bypass vulnerability",
-      "why": "The vulnerability allows unauthorized execution through crafted HTTP/HTTPS requests",
-      "how": "Exploited in the wild using specific IP addresses and a temporary file",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:10:22.273509+00:00"
-    },
-    "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/": {
-      "what": "A tracking pixel was found in Backblaze's B2 cloud storage service that sent user file names to LinkedIn.",
-      "why": "The tracking pixel was discovered by a Bluesky user who reported seeing multiple trackers loading on the file browsing page.",
-      "how": "Security researcher Simon Fondrie-Teitler shared screenshots showing the behavior when accessing B2's file browsing page; the pixel sends data to LinkedIn upon clicking a file name.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:12:19.251531+00:00"
-    },
-    "https://zed.dev/blog/gpui-own-repository": {
-      "what": "GPUI (Graphics Programming Interface) is moving into its own repository.",
-      "why": "The community desires a dedicated repository for GPUI to facilitate adoption, contribution, and collaboration.",
-      "how": "GPUI is being moved to a new repository hosted on crates.io, licensed under Apache 2.0, and updated on crates.io.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:16:19.310021+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/": {
-      "what": "Sunflower's AI-enhanced email app aims to make email a calming experience.",
-      "why": "The founder emphasizes the importance of reducing stress associated with email and creating a pleasant environment for daily communication.",
-      "how": "The app uses AI to personalize the inbox, display relevant content, and integrate features like Magic Reply and Sunny, an AI assistant.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:17:12.301316+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/tesla-supercharging-veterans-raise-20m-to-power-evs-robotaxis-and-ai/": {
-      "what": "Hubber, an EV charging startup founded by former Tesla engineers, has raised $20 million in a seed round led by Energy Impact Partners.",
-      "why": "The founders' experience in building Tesla's Superchargers in the UK provided valuable insights into creating efficient charging infrastructure for commercial vehicles.",
-      "how": "Hubber aims to purchase and operate depots for professional drivers and fleets, focusing initially on London but expanding to other European cities.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:19:31.218083+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/government-immigration-systems-around-the-world-exposed-millions-of-peoples-passports-and-travel-data/": {
-      "what": "Multiple governments' immigration systems exposed millions of people's passports and travel data through security flaws.",
-      "why": "The flaws allowed unauthorized access to the backend systems where sensitive traveler data was stored.",
-      "how": "Security researcher Eaton Zveare discovered the bugs by analyzing web search results and exploiting them to gain control over the borders of multiple countries.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:20:19.307531+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/": {
-      "what": "Conduct, a startup founded by former Palantir executives focusing on AI-driven software updates",
-      "why": "Raising $100 million in a new funding round valued at $1.35 billion, marking a significant growth from its pre-money valuation of $300 million",
-      "how": "Founded in 2024 by Philipp Höfer, Henry Thompson, and Jan Philipp Haas, aiming to address the challenge of updating outdated software in large enterprises",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:21:19.134803+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/uber-launches-ev-charging-feature-to-get-more-drivers-to-go-electric/": {
-      "what": "Uber launched a new feature in its Uber Driver app allowing drivers to find, compare, and charge electric vehicles.",
-      "why": "To encourage more drivers to switch to electric vehicles and align with its sustainability goals.",
-      "how": "The feature integrates charging options directly within the app, providing convenience and cost savings.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:21:57.994777+00:00"
-    },
-    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/": {
-      "what": "Five incidents affecting GitHub services in November 2026",
-      "why": "Degraded performance due to infrastructure limitations and operational challenges",
-      "how": "Moved six tightly coupled core databases to Azure Central US; implemented priority-based load shedding; added additional storage capacity",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:23:50.753637+00:00"
-    },
-    "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/": {
-      "what": "Nvidia issued 11 new risk factors in its Q3 2023 earnings report.",
-      "why": "The company acknowledged existing problems rather than outlining potential ones, indicating ongoing issues affecting its operations.",
-      "how": "Nvidia's disclosure includes specific examples like damaged reputation due to CEO Huang's scandals, weak financial controls, and difficulty meeting demand.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-10T16:24:44.897740+00:00"
-    },
-    "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants": {
-      "what": "Representative Josh Gottheimer and Representative John Moolenaar introduce the TRACE Act",
-      "why": "To address concerns about Chinese hackers using AI and to require platform users of covered models and tools to register",
-      "how": "The TRACE Act aims to regulate the importation of definitions of foreign entities of concern and requires qualified foundation models to enter scope based on parameters or designation",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:10:22.340263+00:00"
-    },
-    "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/": {
-      "what": "The STOP CSAM Act is included in the FY2027 National Defense Authorization Act (NDAA), forcing providers to scan encrypted cloud media.",
-      "why": "Representatives used a loophole to bypass Fourth Amendment protections, making encryption optional but liable.",
-      "how": "Providers risk severe legal consequences if they fail to scan customer data; AI scans could be mandatory.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:10:51.189372+00:00"
-    },
-    "https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/": {
-      "what": "Microsoft repeatedly fails to deliver high-quality products while relying on outdated systems.",
-      "why": "Microsoft's reliance on legacy technologies leads to constant disappointment and frustration among users.",
-      "how": "Users experience frequent crashes, bugs, and lack of updates, leading to a loss of trust in the brand.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:11:30.874364+00:00"
-    },
-    "https://openface.co/": {
-      "what": "A permanent archive for open-source AI models",
-      "why": "To ensure accessibility and longevity of AI resources",
-      "how": "Through decentralized peer-to-peer networking and volunteer-driven replication",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:11:51.999162+00:00"
-    },
-    "https://eaton-works.com/2026/12/10/god-mode-at-the-border/": {
-      "what": "Multiple global passport, visa, and immigration systems compromised",
-      "why": "Hackers gained unauthorized access to critical systems including international passport databases, visa processing platforms, and immigration management software.",
-      "how": "Through targeted exploitation of known vulnerabilities in authentication mechanisms and backend services, hackers obtained extensive access to personal information and administrative controls.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:12:30.700640+00:00"
-    },
-    "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html": {
-      "what": "Peter, a son, downloaded an AI model illegally.",
-      "why": "He believed the model was safe and needed no parental approval.",
-      "how": "Parents noticed unusual activities like changing AI providers, using unfamiliar programs, asking for new hardware, and reading AI-related literature.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:13:05.176462+00:00"
-    },
-    "https://jetgirl.art/bring-back-netbooks-please/": {
-      "what": "The author expresses nostalgia for netbooks, which he believes offer a better balance between portability and functionality compared to tablets.",
-      "why": "He feels that netbooks were ideal for light browsing and note-taking, offering a smaller footprint than laptops and a proper keyboard.",
-      "how": "The author suggests bringing back netbooks, calling them 'blogbooks', emphasizing their ability to fit comfortably in a purse or bag and providing a full-size keyboard suitable for offline writing.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:15:15.263251+00:00"
-    },
-    "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html": {
-      "what": "The author discovers multiple HDCP 2.x receiver identities and private keys in public monitor firmware updates.",
-      "why": "The author's previous work revealed an HDCP 2.x receiver certificate and its private key, leading to the exposure of 12 receiver identities and private keys across 303 models from 31 monitor brands.",
-      "how": "The author leverages his knowledge of HDCP and exploits vulnerabilities in various devices to recover these secrets, including using a OnePlus 7 Pro and its TEE application to extract the keys.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:17:11.865426+00:00"
-    },
-    "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot": {
-      "what": "A user finds a tool called Atlas that visualizes code repositories.",
-      "why": "The user has difficulty understanding complex code through textual explanations due to its length and complexity.",
-      "how": "The user installs the Atlas plugin in Claude, navigates to their repository, and uses Atlas to create a visualization of the code structure.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:18:27.929945+00:00"
-    },
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/": {
-      "what": "Gemini Transcribe Live 1 and Gemini Transcribe 1",
-      "why": "Announced to mark a new era of audio models with improved accuracy and customization options.",
-      "how": "The models were built for specific use cases such as real-time streaming and batch transcription, enhancing recognition and handling various accents and languages.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:19:00.709884+00:00"
-    },
-    "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/": {
-      "what": "Nvidia CEO Jensen Huang faced criticism during a classified hearing with US lawmakers.",
-      "why": "The hearing was held due to concerns about security measures for Nvidia's chips, which led to further investigations into export controls.",
-      "how": "Lawmakers expressed disappointment with Nvidia's response, leading to an expanded inquiry into export policies.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:19:59.056568+00:00"
-    },
     "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/": {
       "what": "Meta is removing AI agents from WhatsApp",
       "why": "Regulatory pressure and concerns about antitrust issues",
@@ -896,6 +749,153 @@
       "how": "Marathon Fusion raises $25 million in a Series A round, attracting investors like Collaborative Fund and Breakthrough Energy Discovery, aiming to capitalize on the potential growth of the actinium-225 market.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-18T07:35:17.273144+00:00"
+    },
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research": {
+      "what": "Claude's AI research capabilities are being restricted",
+      "why": "To prevent the spread of powerful AI models and maintain control over their development",
+      "how": "Claude will no longer allow pretraining data, tokenizers, model architectures, optimizers, and scaling work, while also limiting how quickly new models improve in these areas",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T06:59:42.448421+00:00"
+    },
+    "https://modulovalue.com/blog/bugs-in-a-verified-parser/": {
+      "what": "Three bugs were discovered in Anthropic's verified Rattle parser.",
+      "why": "The bugs occurred because the specifications used in the formal verification process did not accurately reflect the intended meaning of certain constructs in the language.",
+      "how": "The first bug involves a hint before a character literal being incorrectly interpreted as breaking a match due to a stray token check. The second bug arises when a trait named 'spec' is mistakenly treated as a contract keyword, leading to incorrect parsing. The third bug occurs when a target clause following bounds is misinterpreted as part of a higher-ranked bound, causing the parser to fail.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:00:47.613005+00:00"
+    },
+    "https://www.cockroachlabs.com/blog/source-code-protection/": {
+      "what": "CockroachDB plans to stop publishing its source code",
+      "why": "Security vulnerabilities and legal uncertainties surrounding open-source licenses",
+      "how": "New versions of CockroachDB's source code will no longer be publicly visible",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:02:20.671394+00:00"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": {
+      "what": "Gemini Helium introduces improved performance, reliability, and versatility.",
+      "why": "It offers stronger performance, lower latency, and cost savings compared to Gemini Hydrogen.",
+      "how": "Helium uses fewer output tokens and estimates lower costs, improving coding quality and agent discipline.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:03:21.370842+00:00"
+    },
+    "https://github.com/anthropics/rattle": {
+      "what": "Rattle is a Rust-like, dependently typed language designed for verifying general-purpose programs.",
+      "why": "It aims to ensure correctness throughout the entire program lifecycle, including execution on the target processor.",
+      "how": "Rattle achieves this by leveraging AnTT annotations, ensuring contracts between different parts of the program, and compiling to a fully verified x86 Linux executable.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:04:31.423916+00:00"
+    },
+    "https://github.com/V3sr/chonk.cpp": {
+      "what": "A new version of Chonk.cpp improves inference performance on a single RTX 3090 GPU.",
+      "why": "The update allows running large, complex models like NemoChonk-Nano-95B-A7B at high speeds.",
+      "how": "It leverages advanced techniques such as selective expert prefill streaming and optimized prefetching.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:05:43.515151+00:00"
+    },
+    "https://therecord.media/british-tax-agency-hacked-and-never-told-victims": {
+      "what": "A major data breach involving 8. 5 million individuals' personal information",
+      "why": "Due to a six-year-old vulnerability in HMRC's servers, the agency failed to inform users despite knowing about the issue for five months",
+      "how": "Hackers exploited the vulnerability in March 2023, stealing names, addresses, and contact information; HMRC only notified users in January 2024",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:06:44.272897+00:00"
+    },
+    "https://murugappan.com/long-live-annas-archive/": {
+      "what": "The website Anna's Archive, the largest public library in recorded human history, was taken down indefinitely.",
+      "why": "The website was shut down due to alleged anti-piracy measures that prevented creators from accessing their own servers.",
+      "how": "The shutdown sparked outrage among users who had relied on the site for decades, particularly those involved in creative fields like writing, filmmaking, music, and art.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:07:34.201659+00:00"
+    },
+    "https://enshittification.peng.ly/": {
+      "what": "Various tech companies have announced changes or shutdowns related to their services.",
+      "why": "These actions are likely due to financial pressures or strategic decisions aimed at increasing revenue or reducing costs.",
+      "how": "Companies like Goodreads, Reddit, PlayStation, and others have either ended certain functionalities or closed their platforms entirely.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:08:34.866833+00:00"
+    },
+    "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328": {
+      "what": "Germany's parliament has approved a law requiring internet service providers to retain IP addresses for three months.",
+      "why": "The move aims to improve police investigations into crimes such as child sexual abuse and cyberbullying.",
+      "how": "The bill passed after a coalition government majority, with opposition parties abstaining from voting.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:10:58.390282+00:00"
+    },
+    "https://chalmovsky.com/posts/contabo": {
+      "what": "Contabo experienced a significant security breach involving unauthorized access to their servers.",
+      "why": "The breach occurred during the holiday season, causing delays in service and affecting multiple users.",
+      "how": "Contabo initially claimed no evidence of data alteration, but later admitted to detecting unauthorized access and taking immediate action.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:12:02.367261+00:00"
+    },
+    "https://hamel.dev/blog/posts/benchmarks/": {
+      "what": "Public AI benchmarks are widely used for making business decisions.",
+      "why": "They are consumed at face value by the general public and can lead to misleading conclusions.",
+      "how": "Benchmark creators often fail to disclose limitations, resulting in unreliable results.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:13:27.361694+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/": {
+      "what": "AI-powered cyberattacks are becoming more frequent and severe.",
+      "why": "There's a perfect storm of issues including increased use of outdated technology, corporate indifference towards cybersecurity, and the proliferation of advanced AI-driven hacking tools.",
+      "how": "Companies are experiencing exhaustion, mental strain, and burnout due to the overwhelming number of cyberattacks and the lack of resources to defend against them.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:14:31.952861+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves/": {
+      "what": "Colossal Biosciences' claims about resurrected 'dire wolves' have been called into question due to discrepancies in their research.",
+      "why": "The company's use of dog-derived edits instead of dire wolf DNA raises doubts about the authenticity of the creatures.",
+      "how": "Patent filings reveal that two out of three 'dire wolves' received edits primarily from dog genetics, while one was cloned from a male cell.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:15:18.785685+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/": {
+      "what": "Andreessen Horowitz's star AI investor Martin Casado believes cybersecurity is a low-risk area due to the ability of both attackers and defenders.",
+      "why": "Casado attributes this perception to his extensive experience in cybersecurity from his past career in distributed computing systems and his involvement in developing AI startups.",
+      "how": "Casado suggests that while cyberattacks using AI could pose significant threats, the technology exists to defend against them effectively.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:16:10.922654+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/": {
+      "what": "University of California's private equity portfolio",
+      "why": "UC's performance compared to other funds",
+      "how": "Data showing Sequoia's returns and comparison to other funds",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:16:57.956254+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/": {
+      "what": "The Electronic Frontier Foundation (EFF) is calling on Google to remove AI features from its Search service.",
+      "why": "The EFF argues that Google's integration of AI into Search is self-serving and locks users into its ecosystem.",
+      "how": "The EFF launched Just the Links extension, a browser tool that allows users to turn off AI summaries on both Google and Bing searches.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:17:38.926509+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/": {
+      "what": "Wall Street is betting heavily on Anthropic's rapid AI development, while safety researchers and policymakers push for regulatory controls.",
+      "why": "The analysts predict Anthropic will generate $1 trillion in annual revenue by 2031, but safety concerns raise doubts about the feasibility of such rapid advancement.",
+      "how": "JPMorgan and Wells Fargo project Anthropic will invest $400 billion annually in compute for training and R&D by 2031, focusing on accelerating innovation through AI.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:18:45.893885+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/": {
+      "what": "AdvancedMD's EHR system went offline due to a 'security concern'.",
+      "why": "The company temporarily shut down its platforms to investigate potential vulnerabilities.",
+      "how": "AdvancedMD's systems remained offline for several days, impacting approximately 65,000 healthcare providers nationwide.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:20:12.889195+00:00"
+    },
+    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/": {
+      "what": "OpenAI launches GPT-Live-1.2, a new version of its full-duplex model that understands video.",
+      "why": "Users can interact with ChatGPT using both text and video inputs, enhancing functionality for tasks such as translation and assembly guidance.",
+      "how": "The launch includes improvements in intelligence, audio perception, and instruction-following capabilities compared to previous versions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:20:49.806424+00:00"
+    },
+    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/": {
+      "what": "GitHub introduced Code Scanning with CodeQL, allowing users to enhance vulnerability detection.",
+      "why": "Users can now configure Code Scanning with CodeQL in different setups, including default and advanced options, to tailor vulnerability checks according to their needs.",
+      "how": "To enable Code Scanning with CodeQL, users must first select the appropriate setup option; the default setup is suitable for most scenarios, while the advanced setup allows customization of the CodeQL workflow.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-19T07:22:05.080392+00:00"
     }
   }
 }
