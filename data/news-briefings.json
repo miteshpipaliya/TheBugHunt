@@ -57,62 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/": {
-      "what": "Meta is removing AI agents from WhatsApp",
-      "why": "Regulatory pressure and concerns about antitrust issues",
-      "how": "Instinct's agent will be removed from WhatsApp on December 14, except in certain regions; alternative methods exist for reaching the agent",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:20:20.280904+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/it-shouldnt-be-this-easy-to-launch-an-online-smear-campaign/": {
-      "what": "Trolls used cryptocurrency-related misinformation to create a panic around Cloudflare's security measures.",
-      "why": "The spread of false information led to a significant drop in Cloudflare's stock price.",
-      "how": "Users with blue-checked accounts were targeted, leading to widespread distrust and fear among crypto communities.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:21:30.719293+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/": {
-      "what": "Rocket Money paid $27.5 million to settle FTC claims",
-      "why": "The FTC alleged deceptive advertising and difficulty cancelling subscriptions",
-      "how": "Rocket Money agreed to pay $27.5 million to resolve the issue",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:23:06.942373+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/": {
-      "what": "Jensen Huang plans to implement new policies at Nvidia to improve national security.",
-      "why": "The company aims to ensure full control over its AI infrastructure and monitor usage more closely.",
-      "how": "Nvidia will supply complete computer systems instead of individual components, requiring cloud providers to comply with U.S. regulations.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:23:28.327612+00:00"
-    },
-    "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/": {
-      "what": "A Google engineer, Jeff Klingner, resigned due to concerns about AI safety.",
-      "why": "He felt the company promised not to develop AI for autonomous weapons and was alarmed by the rapid pace of AI development.",
-      "how": "Klingner's resignation follows a trend among AI researchers leaving companies concerned about AI's potential dangers.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-11T17:23:50.180952+00:00"
-    },
-    "https://asteriskmag.com/issues/15/how-diplomats-see-the-world": {
-      "what": "Diplomats operate in a bureaucratic environment where accuracy is prioritized over sensationalism.",
-      "why": "Diplomats strive for precision and consistency in their reporting, aiming to maintain a neutral and reliable view of global affairs.",
-      "how": "Diplomats gather information through various channels, including interviews, observations, and interactions with experts and stakeholders within their respective fields.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-12T16:08:17.678379+00:00"
-    },
-    "https://moreisdifferent.blog/p/detecting-random-number-generator": {
-      "what": "A new study reveals that over 500 European PMC papers contain undisclosed random number generator usage.",
-      "why": "Researchers discovered patterns in vector graphics and other digital content that matched known random number generator algorithms.",
-      "how": "Using specialized software, researchers screened millions of papers and identified instances where random number generators were improperly documented.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-12T16:13:22.952888+00:00"
-    },
-    "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/": {
-      "what": "A researcher who disclosed 14 Windows zero days has died.",
-      "why": "His death led to questions about fabricated stories and accusations against him.",
-      "how": "Police raided him and confiscated his equipment and passwords.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-12T16:13:46.490317+00:00"
-    },
     "https://statewatch.org/news/2026/november/uk-police-using-israeli-tools-to-scrape-devices-of-pro-palestine-activists/": {
       "what": "Police in the UK are using advanced phone-extraction technology called Cellebrite to collect data from activists' phones.",
       "why": "This practice raises concerns about surveillance and potential misuse of personal data, especially given the context of crackdowns on protest rights.",
@@ -896,6 +840,62 @@
       "how": "To enable Code Scanning with CodeQL, users must first select the appropriate setup option; the default setup is suitable for most scenarios, while the advanced setup allows customization of the CodeQL workflow.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-19T07:22:05.080392+00:00"
+    },
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html": {
+      "what": "Claude's API rates are considered too expensive compared to alternative models.",
+      "why": "The Intelligence Index shows that Claude's models are significantly more expensive than their competitors, especially when considering cost per task.",
+      "how": "The Intelligence Index provides a comparison of costs and indices for various models, highlighting that Claude's models are often priced higher than their alternatives.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:07:13.624548+00:00"
+    },
+    "https://github.com/the-shop/mitnc": {
+      "what": "A new MIT-style license called MITNC-1.0 was introduced.",
+      "why": "Anthropic decided to exclude certain entities from using the MIT license due to concerns about potential misuse.",
+      "how": "The license grants MIT-style permissions but excludes Anthropic, PBC, and their affiliates from any rights, including text-and-data mining.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:09:04.316074+00:00"
+    },
+    "https://dumpclaude.com/": {
+      "what": "Anthropic's decision to restrict Claude's model development",
+      "why": "To prevent unauthorized access to Claude's model weights",
+      "how": "By keeping Claude's model weights private",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:09:26.550383+00:00"
+    },
+    "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/": {
+      "what": "YouTube considers self-hosting one’s own media library harmful",
+      "why": "The video demonstrates methods to self-host media libraries, which YouTube deems dangerous or harmful due to potential illegal content.",
+      "how": "YouTube revoked the video due to its promotion of self-hosting media libraries, despite the demonstration being harmless.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:10:11.401175+00:00"
+    },
+    "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/": {
+      "what": "A person owns an outdated iPhone 8 despite its flaws.",
+      "why": "They feel it's unnecessary to replace a working device, especially considering the high price point compared to laptops.",
+      "how": "The individual holds onto their iPhone 8 because they believe it's more practical and less wasteful than upgrading frequently.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:10:52.570681+00:00"
+    },
+    "https://quin.fyi/posts/what-code-looks-like.html": {
+      "what": "The author describes his experience of hearing code using a screen reader and visualizing it in braille.",
+      "why": "He wants to share his thoughts on how he perceives code visually and explains his preferred methods for understanding it.",
+      "how": "He uses NVDA with Eloquence on Windows and VoiceOver with Alex on the Mac, adjusting settings for readability and pitch levels.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:12:11.858215+00:00"
+    },
+    "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/": {
+      "what": "Kathy Hochul's veto of a bill banning surveillance pricing",
+      "why": "Hochul argues it protects consumers against exploitative practices while allowing honest businesses to offer savings.",
+      "how": "The state ban is preempted by the city ban, which should proceed without changes.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:12:40.275190+00:00"
+    },
+    "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/": {
+      "what": "Michael Rejent, an air traffic controller with the FAA, claims the hasty implementation of the SMART system has caused confusion and frustration among colleagues.",
+      "why": "The SMART system, designed to assist air traffic controllers, reportedly contradicts expert recommendations, leading to increased workload and potential risks.",
+      "how": "Rejent's concerns are detailed in a whistleblower disclosure to Congress, highlighting instances of conflicting advice between the system and human experts.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-20T07:13:18.017861+00:00"
     }
   }
 }
