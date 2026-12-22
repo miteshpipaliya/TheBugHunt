@@ -57,76 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party/": {
-      "what": "Pioneer Works hosted a party for Palantir",
-      "why": "Hosting a party for a defense tech company led to legal issues and financial losses",
-      "how": "Pioneer Works apologized and donated the rental fee to nonprofits",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-13T15:12:52.219776+00:00"
-    },
-    "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/": {
-      "what": "Google has suspended its work with Mercor, an AI data labeling startup.",
-      "why": "The suspension appears to be unrelated to Mercor's operations in China but stems from accusations of aiding Chinese AI companies.",
-      "how": "Google's decision was based on internal investigations into Mercor's practices.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-13T15:13:27.084374+00:00"
-    },
-    "https://techcrunch.com/2026/12/12/done-obsessing-over-spotify-wrapped-meet-the-copycats/": {
-      "what": "Several major tech companies and platforms have released their own annual music and media consumption reports.",
-      "why": "The popularity of Spotify's 'Wrapped' experience has led to a surge in imitators across various sectors.",
-      "how": "Companies like Amazon, Apple, Google, Duolingo, and others have adapted existing tools or developed new ones to offer similar insights into consumer behavior.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-13T15:14:31.250918+00:00"
-    },
-    "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/": {
-      "what": "Two former safety employees from Anthropic and OpenAI plan to advocate for legislation to regulate AI development.",
-      "why": "The companies developing AI systems cannot be trusted to police themselves, and legislation is necessary to enforce safety measures.",
-      "how": "Former employees Gavin Weinberg and Jasmine Wang are joining Encode, a nonprofit advocating for responsible AI development, to advise on AI policymaking.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-13T15:16:16.217060+00:00"
-    },
-    "https://github.com/google-antigravity/antigravity-cli/issues/1641": {
-      "what": "Antigravity CLI repeatedly rewrote a 25 MB background task log despite the command running for only 3.5 hours.",
-      "why": "The CLI process continuously appended new output to the existing log file, leading to a significant increase in disk writes over time.",
-      "how": "The CLI used a background task that updated its status block every second, causing the log file to be rewritten multiple times per second.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:26:31.872201+00:00"
-    },
-    "https://vurt.org/articles/leaving-canonical/": {
-      "what": "The author is leaving Canonical and planning to support open source software in Namibia.",
-      "why": "The author explains their journey at Canonical, highlighting the growth of the documentation team and the transformation of the company's approach to documentation. They mention the importance of open-source software and their dedication to supporting the African open-source movement.",
-      "how": "The author outlines their future plans to continue supporting open source in Namibia, emphasizing collaboration with various stakeholders and the potential for measurable results.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:27:16.413422+00:00"
-    },
-    "https://www.sid.ai/research/llm-output-vs-human-text": {
-      "what": "Artificial intelligence (AI) is generating more output tokens than humans",
-      "why": "The AI industry predicts significant growth in AI-generated content, especially compared to human-produced content",
-      "how": "The authors analyze multiple methodologies to estimate the amount of output tokens produced by AI models in 2026, concluding that AI could surpass human-generated content by mid-February of that year",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:28:42.912431+00:00"
-    },
-    "https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/": {
-      "what": "Google Fi introduces a new super network that automatically switches users between two of America's best 5G networks.",
-      "why": "The company aims to offer faster speeds and better coverage than competitors while providing seamless switching between networks.",
-      "how": "Users will benefit from automatic switching between two 5G networks, ensuring they always have a stable connection regardless of their location.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:29:46.093081+00:00"
-    },
-    "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/": {
-      "what": "Apple is planning major product launches in 2027",
-      "why": "To celebrate the 20th anniversary of the iPhone and introduce new technologies like smart glasses",
-      "how": "Scheduled for release are multiple iPhone models, including budget versions, a new MacBook series, and updates to existing devices",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:30:26.062892+00:00"
-    },
-    "https://techcrunch.com/2026/12/13/as-people-look-for-ways-to-make-new-friends-here-are-the-apps-promising-to-help/": {
-      "what": "Apps aimed at fostering meaningful friendships",
-      "why": "Increased awareness of loneliness and social isolation leading to growth in remote work and younger generations forming adult social circles.",
-      "how": "Apps like 222, Bumble BFF, Clyx, Crowdier, Gloam, Les Amís, Meetup, Meet5, Pie, Timeleft, Washed Up, and Wyzr Friends offer various methods to connect with others based on common interests.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:31:16.051289+00:00"
-    },
     "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/": {
       "what": "C4ADS, a global security nonprofit based in Washington, D.C., played a crucial role in uncovering the complex network of illicit trade involving Nvidia chips.",
       "why": "C4ADS's expertise in tracing illicit trade routes allowed them to identify multiple paths for restricted Nvidia chips, revealing the intricate web of corporate connections and ownership structures involved.",
@@ -896,6 +826,76 @@
       "how": "Casado plans to build a persistent virtual world where AI characters simulate life without human intervention and aims to create benchmarks for AI performance.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-21T08:11:22.848591+00:00"
+    },
+    "https://mutable.cc/blog/deepseek-is-crushing-anthropic/": {
+      "what": "Anthropic is lobbying for 'frontier' control of the AI market due to DeepSeek's low pricing.",
+      "why": "DeepSeek's low prices are making Anthropic's Claude Sonnet 5.5 seem more attractive compared to Anthropic's Claude Pro.",
+      "how": "Anthropic is using lobbying and government regulations to capture the market and limit competition.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T07:58:18.951415+00:00"
+    },
+    "https://simonwillison.net/2026/Dec/21/claude-5-6/": {
+      "what": "Two new models, Claude Sonnet 5.6 and Claude Opus 5.6, were released by Anthropic.",
+      "why": "The models come with a 2x usage limit and a free reset for Anthropic subscribers during the holiday period.",
+      "how": "Anthropic announced new restrictions on how their models can be used, particularly focusing on preventing the discovery of compute multipliers.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:00:16.536993+00:00"
+    },
+    "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html": {
+      "what": "Meta introduces 'Interests' feature allowing sharing of user's conversations with AI model Muse",
+      "why": "To personalize experiences and improve targeting of advertisements based on user's interests",
+      "how": "Users can opt-in to the feature through Muse's settings, where they can choose whether to share their interests with Meta's other apps like Instagram and Facebook",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:04:55.255996+00:00"
+    },
+    "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/": {
+      "what": "Mohammed AlQuraishi, a protein-folding expert, expresses concerns about the impact of AI-driven advancements on scientific research.",
+      "why": "The rise of AI systems like AlphaFold has led to significant changes in the field of structural biology, making it easier to predict protein shapes and potentially rendering traditional methods obsolete.",
+      "how": "AlQuraishi believes that while AI can revolutionize scientific approaches, it also poses challenges related to interpretability and the generation of new questions in research.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:05:44.175855+00:00"
+    },
+    "https://www.math.columbia.edu/~woit/wordpress/?p=16057": {
+      "what": "OpenAI's AI model produced results in both mathematics and theoretical physics.",
+      "why": "These findings suggest the potential for significant advancements in these fields.",
+      "how": "The model achieved breakthroughs in both areas, indicating rapid progress.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:06:39.441243+00:00"
+    },
+    "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds": {
+      "what": "The brain adapts to a robotic 'Third Thumb' within a week of training.",
+      "why": "Participants wore a 3D-printed robotic thumb without touch sensors, yet the brain integrated sensory information from it.",
+      "how": "Functional MRI scans revealed the brain treated the robotic thumb as if it were a real finger after a week of training.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:07:10.675808+00:00"
+    },
+    "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/": {
+      "what": "A fix to the HTML spec regarding the `focus()` method",
+      "why": "To reduce performance overhead in Servo and ensure consistency across different web engines",
+      "how": "Identified an issue with Servo's handling of the `focus()` method, leading to excessive focus() calls; fixed the spec to reflect actual browser behavior; implemented changes in Servo and proposed updates to the HTML spec",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:08:27.085110+00:00"
+    },
+    "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/": {
+      "what": "Satya Nadella, Microsoft CEO, criticizes AI labs for creating cybersecurity crises and demanding higher payments for improved defenses.",
+      "why": "Nadella believes AI advancements pose greater threats than benefits, advocating for defensive measures over exploitative ones.",
+      "how": "Nadella suggests reducing reliance on AI labs' offensive capabilities, promoting foundational development efforts, and urging collaboration among infrastructure providers.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:08:57.444311+00:00"
+    },
+    "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/": {
+      "what": "OpenAI's release of a new cybersecurity-focused model",
+      "why": "To address concerns among cybersecurity professionals about the rising costs associated with using AI-based tools",
+      "how": "By releasing GPT-6.2 Cyber, OpenAI aims to make its models more accessible and effective for security professionals",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:10:04.937378+00:00"
+    },
+    "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/": {
+      "what": "Google's blog post on AI search and traffic issues",
+      "why": "The post was removed due to an 'editorial lapse', despite acknowledging lower click-through rates.",
+      "how": "Google stated they removed the post to avoid confusion over whether AI search impacts traffic negatively.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-22T08:10:54.533701+00:00"
     }
   }
 }
