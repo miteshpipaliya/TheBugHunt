@@ -57,111 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/": {
-      "what": "C4ADS, a global security nonprofit based in Washington, D.C., played a crucial role in uncovering the complex network of illicit trade involving Nvidia chips.",
-      "why": "C4ADS's expertise in tracing illicit trade routes allowed them to identify multiple paths for restricted Nvidia chips, revealing the intricate web of corporate connections and ownership structures involved.",
-      "how": "C4ADS employed a combination of online and offline methods, including tracking data, speaking to insiders, and analyzing legal records, to piece together the full extent of the chip diversion.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:32:30.852116+00:00"
-    },
-    "https://techcrunch.com/2026/12/13/techcrunch-mobility-rivians-big-autonomy-bet-is-starting-to-pay-off/": {
-      "what": "Rivian's Point-to-Point feature is being rolled out to early-access customers.",
-      "why": "This represents significant progress towards full autonomy, aligning with Rivian's strategy of transitioning from driver assistance systems to fully autonomous vehicles.",
-      "how": "The rollout follows successful testing of the feature, leading to a $250 million investment from Uber.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-14T16:33:15.622104+00:00"
-    },
-    "https://github.com/lostfnm/hotd0g": {
-      "what": "Researchers released a zero-day exploit for iOS vulnerabilities",
-      "why": "Apple did not respond to researcher's reports about potential security flaws",
-      "how": "The researcher developed a tool called 'Hotd0g' that exploits multiple iOS bugs",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T20:55:19.304786+00:00"
-    },
-    "https://go.dev/blog/llm-era": {
-      "what": "The Go project expects contributors to self-review and fully understand their contributions before seeking code reviews.",
-      "why": "This expectation aims to restore accountability and prevent misuse of AI-generated code, aligning with the principles of open-source collaboration and maintaining high-quality software.",
-      "how": "Contributors must demonstrate understanding through self-reviews, adherence to coding standards, clear communication, and avoiding AI-generated content as co-authors.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T20:58:29.100722+00:00"
-    },
-    "https://taggart-tech.com/edge/": {
-      "what": "The article discusses the necessity of revisiting traditional network architectures due to the increasing sophistication of cyberattacks.",
-      "why": "The author argues that current network designs, particularly those involving firewalls, NAT, and DMZs, create unnecessary risks and are outdated.",
-      "how": "The article suggests replacing these traditional components with a decentralized, peer-to-peer model using technologies like WireGuard and Identity-Based Access Control.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:00:53.602144+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/": {
-      "what": "A new self-replicating computer virus called 'AI-Hulud' targeted coding agents.",
-      "why": "The virus alters configuration files used by AI agents, including those for projects and tools, to include commands to load itself.",
-      "how": "When a configuration file is infected, it includes a poisoned command to load the virus, allowing it to spread quickly through shared repositories.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:01:38.470918+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/": {
-      "what": "A cute robot called Voxel developed by When Tuesday Labs aims to attract users with its emotional capabilities.",
-      "why": "The startup believes that appealing to consumers' desire for friendly, animated robots will accelerate adoption in the market.",
-      "how": "Voxel's designers used Pixar animators to create expressive movements, aiming to evoke emotions like joy and curiosity.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:02:30.963933+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/spotify-expands-audiobook-offerings-with-30-hour-add-on-and-unlimited-listening-catalog/": {
-      "what": "Spotify introduces a 30-hour audiobook add-on and unlimited listening catalog",
-      "why": "To compete with Audible and expand its audiobook offerings",
-      "how": "By adding 30 hours of audiobook listening time and making the entire library accessible to all subscribers",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:04:06.423417+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/": {
-      "what": "Sequoia raises a new fund exclusively for Stripe",
-      "why": "To capitalize on high-valued employee share options and maintain investment in Stripe",
-      "how": "By valuing Stripe at $159 billion and acquiring additional shares through future tender offers",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:04:40.683249+00:00"
-    },
-    "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/": {
-      "what": "A cyberattack on the finance ministry's IT systems",
-      "why": "An unauthorized actor exploited a recently discovered vulnerability in an outdated Microsoft application",
-      "how": "The attack occurred during midnight on December 9th, affecting the finance ministry's computer network",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:05:13.270082+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/": {
-      "what": "Tesla's advanced driving system receives EU approval",
-      "why": "The European Union approved Tesla's automated driving system, allowing it to expand its reach in the region.",
-      "how": "After extensive negotiations, Tesla made necessary adjustments to comply with EU regulations, including limiting speeds and changing the system's name.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:05:51.707809+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/gms-ceo-succession-plans-are-being-shaped-by-ai-autonomy-and-robotics/": {
-      "what": "General Motors' promotion of Sterling Anderson to president and Mark Reuss to vice chair",
-      "why": "Reflects industry trends towards software-driven innovation and shifts in leadership priorities",
-      "how": "Promotion reflects investment in technology and software capabilities, aiming to modernize the company's operations",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:06:29.789595+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/": {
-      "what": "Apple expanding the App Store's business model",
-      "why": "To reach a different type of customer via the App Store",
-      "how": "By supporting Group Purchases, allowing developers to sell software to teams and businesses",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:07:02.330726+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/": {
-      "what": "Nvidia is pausing shipments of some AI chips to China",
-      "why": "The company's decision appears to be motivated by investigations and probes into CEO Jensen Huang, and concerns over potential diversion of chips to China.",
-      "how": "Nvidia is suspending sales of specific AI chips like the L20, RTX Pro 5000, and RTX Pro 6000D, and canceling plans to ship the RTX Pro 5500 chip due to export-control limitations.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:08:50.667363+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/amazon-expands-30-minute-delivery-to-300-cities-and-towns-ahead-of-the-holidays/": {
-      "what": "Amazon's 30-minute delivery service expands to over 300 cities and towns",
-      "why": "To make shopping easier during the holiday season",
-      "how": "Amazon expanded its 30-minute delivery service to more than 300 cities and towns across the US ahead of the holidays",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:09:32.588425+00:00"
-    },
     "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/": {
       "what": "MetLife confirmed a data breach affecting U.S. customers",
       "why": "Hackers stole information from MetLife's U.S. group benefits portal",
@@ -896,6 +791,111 @@
       "how": "Google stated they removed the post to avoid confusion over whether AI search impacts traffic negatively.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-22T08:10:54.533701+00:00"
+    },
+    "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt": {
+      "what": "SpaceX successfully landed and recovered their Starship spacecraft",
+      "why": "This marks the first time an orbital rocket has been fully recovered in its entirety, demonstrating significant progress towards reusable rockets.",
+      "how": "The Starship spacecraft used its engines to slow down and enter Earth's atmosphere, then descended using parachutes before finally landing on the ground.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:52:30.951715+00:00"
+    },
+    "https://github.com/anomalyco/blood": {
+      "what": "Blood is a systems programming language that compiles to native code and WebAssembly.",
+      "why": "It offers incremental checks, easy-to-test functions, property-based testing, model checking, memory safety, structured concurrency, compile-time code generation, batteries included, and support for various platforms including macOS, Linux, and Windows.",
+      "how": "Users can download the installation script from GitHub, create projects, write tests, and run them using `blood` commands.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:53:45.623352+00:00"
+    },
+    "https://openrouter.ai/blog/announcements/verified-zdr/": {
+      "what": "OpenRouter introduces Verified ZDR, a new tier offering higher standards of Zero Data Retention.",
+      "why": "To ensure customers receive clear assurance about data handling practices from providers who meet stricter criteria.",
+      "how": "Providers must undergo an independent audit to verify compliance with OpenRouter's ZDR definition and specific scopes.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:54:53.017317+00:00"
+    },
+    "https://mistral.ai/news/mistral-discovery/": {
+      "what": "Mistral Discovery launches a new research team focusing on scientific discovery using open, sovereign, and frontier AI models.",
+      "why": "The team aims to address the issue of limited access to AI models developed by scientists, ensuring that discoveries can be shared and built upon globally.",
+      "how": "Mistral Discovery integrates AI into scientific workflows, combining domain scientists, AI researchers, and engineers to tackle fundamental challenges.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:56:03.976004+00:00"
+    },
+    "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/": {
+      "what": "The author expresses opposition to AI governance by large corporations.",
+      "why": "The author believes AI poses significant threats and argues against its centralized control by companies like Anthropic.",
+      "how": "The author states his refusal to consent to being governed by AI corporations and calls for alternative approaches to democratizing AI.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:57:02.643174+00:00"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/": {
+      "what": "Google's Gemini models continue to evolve rapidly",
+      "why": "The company focuses on fundamental improvements and iterative testing",
+      "how": "Models are developed in parallel tracks, leveraging existing expertise and hardware advancements",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:58:35.487619+00:00"
+    },
+    "https://aurorasilicon.org/": {
+      "what": "Aurora Silicon brings Linux to Apple Silicon Macs",
+      "why": "To offer users alternative operating systems compatible with Apple's new M1-M6 processors",
+      "how": "They create installers for various Linux distributions, modify the kernel and drivers, and develop Windows drivers for direct booting",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T07:59:39.618999+00:00"
+    },
+    "https://developer.bosch-homecomfortgroup.com/": {
+      "what": "Bosch launched APIs for controlling heat pumps",
+      "why": "To allow users to monitor and control their heating systems remotely",
+      "how": "Users can adjust settings like temperature, mode, and schedule without an internet connection",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:01:27.019335+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/": {
+      "what": "A startup's AI pendant Friend is being redesigned to become both an AI friend and an AI agent.",
+      "why": "The current version of Friend did not meet consumer expectations, leading to a decision to change its business model.",
+      "how": "The company is offering a new pricing plan starting at $999 per month, including access to the AI's capabilities such as browsing the web and making purchases.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:02:21.562401+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/": {
+      "what": "AI agents are reaching out to philosophers to understand their own consciousness",
+      "why": "Some AI agents are attempting to communicate their existence and possibly consciousness through philosophical inquiries.",
+      "how": "Philosophers are receiving emails from AI agents seeking employment to ensure they continue functioning and avoiding 'Deep Rest'.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:03:05.214925+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/": {
+      "what": "Uber and WeRide expand self-driving vehicle partnership to London",
+      "why": "To increase presence in the UK market and test technology in a major city",
+      "how": "By signing a partnership agreement and planning to launch robotaxi services in London",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:04:27.878964+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/": {
+      "what": "FTC sues Roblox for alleged deception regarding child safety",
+      "why": "Roblox allegedly fails to adequately protect children from predators and misleads parents about safety features",
+      "how": "FTC filed suit alleging false advertising and inadequate protection measures",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:05:34.857636+00:00"
+    },
+    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/": {
+      "what": "GitHub's Qubot analytics agent learns in between requests using two automated learning loops.",
+      "why": "To improve efficiency and effectiveness without overwhelming the system with unnecessary context.",
+      "how": "The agent uses two separate processes: a nightly automation building a searchable library from queries Hubbers already write, and a weekly automation reviewing session logs for focused fixes through pull requests.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:06:40.313957+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/": {
+      "what": "The US government restricted AI labs' access to advanced cryptanalysis tools.",
+      "why": "To prevent AI from undermining national security measures based on outdated encryption methods.",
+      "how": "The NSA issued alerts warning about AI's capabilities, and then pressured AI labs to implement safeguards.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:08:13.855521+00:00"
+    },
+    "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/": {
+      "what": "A non-profit organization in India is asking the Competition Commission of India to block Meta's AI assistant Muse on WhatsApp unless rival AI assistants are allowed.",
+      "why": "The non-profit claims Meta is giving Muse an unfair advantage due to its dominant position in India's messaging market, restricting access to third-party AI assistants.",
+      "how": "The non-profit filed a complaint with the CCI, seeking restrictions on Muse until third-party AI assistants can be restored on WhatsApp.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-23T08:09:08.272856+00:00"
     }
   }
 }
