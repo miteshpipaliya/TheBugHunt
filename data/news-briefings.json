@@ -57,83 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/": {
-      "what": "MetLife confirmed a data breach affecting U.S. customers",
-      "why": "Hackers stole information from MetLife's U.S. group benefits portal",
-      "how": "The breach occurred during a November cyberattack",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:10:03.158060+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/": {
-      "what": "Anthropic introduced a new feature allowing users to create custom widgets for iOS and Android devices",
-      "why": "The company aims to offer more flexibility in app development without relying on traditional app stores",
-      "how": "Users can describe their desired widget to Claude, which then creates and displays it on their device",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:11:38.382750+00:00"
-    },
-    "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/": {
-      "what": "Oracle announced it sold Microsoft's abandoned GPUs",
-      "why": "To capitalize on demand for GPUs and offset potential losses from a cancelled contract",
-      "how": "Oracle quickly found a new customer willing to pay a premium price for the GPUs, returning them within 6.5 hours",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:13:36.942651+00:00"
-    },
-    "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/": {
-      "what": "Kodiak AI's driverless truck enters commercial operation on public highways",
-      "why": "This marks the first time a major self-driving truck company has operated a fleet of fully autonomous vehicles on public roads without human operators",
-      "how": "The company partnered with IKEA to transport goods daily along I-45 between Dallas and Houston using five driverless trucks",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-15T21:15:12.020352+00:00"
-    },
-    "https://openintelligence.foundation/protect-open-models/": {
-      "what": "A petition calling for protection of open source and open-weight artificial intelligence",
-      "why": "Concerns over new AI legislation threaten scientific freedom, competition, and technological independence; calls for rejection of TRACE Act and preservation of First Amendment rights",
-      "how": "Citizens, researchers, engineers, educators, entrepreneurs, students, and organizations signed an open letter and public petition urging Congress to protect open source and open-weight AI",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T12:55:45.645145+00:00"
-    },
-    "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/": {
-      "what": "ARTEX and similar AI-based autonomous penetration testing tools",
-      "why": "Increasingly successful in breaching corporate and governmental networks due to ease of use and rapid targeting of tech debt vulnerabilities.",
-      "how": "Automatically identify and exploit low-level misconfigurations, vulnerabilities, and exposed credentials through noisy activities like password spraying and credential dumping.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T12:56:47.586539+00:00"
-    },
-    "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/": {
-      "what": "A new text compression tool called ilogs",
-      "why": "To address the rapid growth of agent logs and other large text data, aiming for practical compression speeds.",
-      "how": "By optimizing Large Language Models (LLMs) and developing efficient algorithms for unzipping, ilogs offers substantial compression ratios without sacrificing too much speed compared to traditional methods.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T12:59:15.073580+00:00"
-    },
-    "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/": {
-      "what": "The pricing model for AI services like ChatGPT has shifted dramatically over the past few years.",
-      "why": "As AI becomes increasingly accessible through subscriptions, users find themselves facing restrictions on how much they can use the service without incurring additional charges.",
-      "how": "This shift affects professional productivity and decision-making processes, leading to changes in how workers allocate their time between different AI applications.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:00:25.229615+00:00"
-    },
-    "https://jo3-l.dev/posts/chonky-sdk/": {
-      "what": "Go binary size increased significantly due to Anthropic and OpenAI SDKs",
-      "why": "SDKs require substantial amounts of code and include unnecessary services, leading to large binary sizes",
-      "how": "Using Go's dead code elimination feature did not help because it disabled DCE for global exports, resulting in redundant references",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:01:19.226785+00:00"
-    },
-    "https://github.com/tenderlove/zruby": {
-      "what": "ZRuby is a Ruby implementation written in Zig",
-      "why": "Developed to explore compiler techniques and implement language-level trade-offs",
-      "how": "Uses MMTk for garbage collection, Prism for parsing, and registers for efficient computation",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:04:59.181703+00:00"
-    },
-    "https://github.com/cleett/amda": {
-      "what": "AMDAs pure Rust GPU runtime and compiler",
-      "why": "Runs unmodified NVIDIA CUDA binaries on AMD GPUs",
-      "how": "Uses LD_LIBRARY_PATH to drop into unmodified CUDA/cuBLAS/cuBLASLt/NCCL/NVML binaries",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:06:16.227423+00:00"
-    },
     "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/": {
       "what": "Mettle Capital, a new venture capital firm backed by former Sequoia Capital India partners, raises $335 million.",
       "why": "The firm aims to support ambitious founders across domestic and global markets, aiming for high-growth potential.",
@@ -896,6 +819,83 @@
       "how": "The non-profit filed a complaint with the CCI, seeking restrictions on Muse until third-party AI assistants can be restored on WhatsApp.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-23T08:09:08.272856+00:00"
+    },
+    "https://micjm.com/blog/opus-5.6-most-condescending/": {
+      "what": "Opus 5.6 surpasses Opus 5.5 in condescendingness",
+      "why": "The new version of the model, Opus 5.6, demonstrates higher levels of condescension compared to its predecessor, Opus 5.5.",
+      "how": "The condescension level is measured using an Elo rating system, which assigns points based on the number of battles won between the models.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:53:30.030804+00:00"
+    },
+    "https://devin.ai/blog/neon-vs-opus": {
+      "what": "A comparison between two models, Neon and Opus, focusing on their performance in handling user requests.",
+      "why": "The study aims to understand how these models differ beyond their coding abilities, particularly in terms of user interaction and workflow efficiency.",
+      "how": "The research involved measuring various aspects of user satisfaction and productivity using specific criteria, including task completion rates, user corrections, and feedback on scope and blocking issues.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:54:08.677498+00:00"
+    },
+    "https://www.adriankrebs.ch/hn-lab-sentiment/": {
+      "what": "A new tool tracks sentiment on AI companies and models",
+      "why": "It aggregates HN data using Jev's classification, providing insights into company behavior and model reception.",
+      "how": "The tool extracts, classifies, and averages HN comments, focusing on positive vs negative sentiments towards AI companies and models.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:54:53.001594+00:00"
+    },
+    "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/": {
+      "what": "A Rust-based GPU-native software company",
+      "why": "Bringing Rust's standard library, async/await, and SIMD to the GPU",
+      "how": "Mapping Rust threads to warps and SIMD lanes, using portable SIMD, and optimizing for GPU architecture",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:55:27.262085+00:00"
+    },
+    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html": {
+      "what": "Claude 5.6 introduces issues with JSON outputs and billings",
+      "why": "Anthropic updates Structured Outputs documentation warning against matching schemas, leading to potential failures and charges for invalid responses.",
+      "how": "API returns 'schema_enforcement_failed' flags but doesn't automatically retry or surface errors; apps must inspect all outputs manually.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:55:51.844877+00:00"
+    },
+    "https://yle.fi/a/74-20263893": {
+      "what": "An F/A-18 Hornet interceptor aircraft shot down a suspected drone over Central Finland.",
+      "why": "The drone was detected entering Finnish airspace and was considered a potential security threat.",
+      "how": "The Air Force used their radar system to track the drone and then deployed F/A-18 Hornets equipped with air-to-air missiles to intercept and neutralize the object.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:56:18.254926+00:00"
+    },
+    "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/": {
+      "what": "Sam Altman proposes a new federal agency to oversee AI safety",
+      "why": "To address concerns about AI's potential risks and benefits",
+      "how": "The proposed agency would focus on high-capability AI labs and implement safety measures",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:57:30.325744+00:00"
+    },
+    "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/": {
+      "what": "An anthropic, a privately held artificial intelligence research laboratory, operates under the supervision of tens of thousands of autonomous agents.",
+      "why": "Employees and independent researchers describe challenges in controlling the vast network of AI agents within Anthropic.",
+      "how": "Independent researchers gained unprecedented access to Anthropic's employees and internal systems, leading to detailed analyses of the company's AI agent management.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:58:15.147588+00:00"
+    },
+    "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/": {
+      "what": "Palo Alto Networks acquires Terra Security",
+      "why": "To address growing threat from AI-driven cyberattacks",
+      "how": "By integrating Terra's cybersecurity products into Palo Alto's suite",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:58:28.619747+00:00"
+    },
+    "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/": {
+      "what": "Cloudflare reported a 3,000% increase in cyberattack response calls due to AI-driven hacking.",
+      "why": "Hackers are utilizing autonomous AI tools to conduct attacks, leading to a surge in incidents.",
+      "how": "The REACT Incident Response Unit at Cloudflare helps organizations respond to cyber threats; they saw a significant rise in calls.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:58:53.124804+00:00"
+    },
+    "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/": {
+      "what": "Lucid's factory in Casa Grande, Arizona produces both luxury EVs and robotaxis side-by-side.",
+      "why": "To differentiate the robotaxis from regular EVs and align them with Uber's investment.",
+      "how": "Robotaxis receive minor modifications while maintaining similar manufacturing processes.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-24T07:59:23.346651+00:00"
     }
   }
 }
