@@ -57,76 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/": {
-      "what": "Mettle Capital, a new venture capital firm backed by former Sequoia Capital India partners, raises $335 million.",
-      "why": "The firm aims to support ambitious founders across domestic and global markets, aiming for high-growth potential.",
-      "how": "The partners, Ashish Agrawal, Ishaan Mittal, and Tejeshwi Sharma, left Sequoia Capital India in February and raised capital within six months.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:08:25.675288+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/": {
-      "what": "Halter's smart collars have reached a valuation of $5.3 billion",
-      "why": "The company raised $255 million in Series F funding, leading to a significant increase in value",
-      "how": "The valuation jump occurred after rapid growth in sales and adoption",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:09:14.148855+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/": {
-      "what": "Allstate admitted to experiencing a cyberattack resulting in a major tech outage",
-      "why": "The company initially claimed the outage was necessary for system updates, but later admitted it was caused by AI-driven cyberattacks",
-      "how": "Allstate's systems were compromised through AI-driven cyberattacks, leading to widespread disruption including application downtime and suspension of other services",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:09:54.752750+00:00"
-    },
-    "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/": {
-      "what": "Nvidia releases its first open-weight decision model",
-      "why": "To compete with Jev and offer alternatives to large language models (LLMs)",
-      "how": "By releasing the Nvidia Nemotron 3.5 Decision model, which is open-source and customizable",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-16T13:10:54.289970+00:00"
-    },
-    "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/": {
-      "what": "Levent Alpöge and Anthropic's anti-scientific behavior",
-      "why": "The mathematical community condemns the unprofessional and disrespectful behavior of Levent Alpöge, accusing him of mocking science and mathematics.",
-      "how": "Individual mathematicians should not collaborate with Alpöge, and the Lean community should not cooperate with code that has been maliciously obfuscated.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:47:21.016347+00:00"
-    },
-    "https://www.ownyourphone.org/": {
-      "what": "A group advocating for legal protections against companies dictating what consumers can do with their phones.",
-      "why": "To combat planned obsolescence, reduce e-waste, promote sustainable practices, protect access to essential services, and enforce consumer rights.",
-      "how": "Through an EU Citizen’s Initiative, they aim to secure bootloader unlocking and software freedom on all consumer devices.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:48:08.190482+00:00"
-    },
-    "https://seclists.org/oss-sec/2026/q4/1214": {
-      "what": "A vulnerability in kTLS (the Linux TLS module) allows any unprivileged user to escalate privileges to root.",
-      "why": "The exploit targets the page cache of files that users can only read, allowing attackers to overwrite it.",
-      "how": "An attacker can overwrite the page cache of any file they can only read, leading to root access.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:48:42.983259+00:00"
-    },
-    "https://windscribe.com/blog/windscribe-is-leaving-canada/": {
-      "what": "Windscribe is leaving Canada due to the passage of Bill C-22, which allows the government to compel companies to retain user metadata.",
-      "why": "Bill C-22 forces Windscribe to collect user metadata for six months, which violates their previous practice of maintaining strict privacy policies.",
-      "how": "Windscribe's decision to leave Canada stems from the inability to comply with the new law, which includes provisions allowing the government to demand retention of user metadata.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:49:20.475681+00:00"
-    },
-    "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/": {
-      "what": "An app could access a camera even if Tapping Don't Allow was disabled.",
-      "why": "The app exploited a flaw in the way the system handled permissions and tokens related to camera access.",
-      "how": "By sending a specific token to the camera daemon, the app bypassed the security measures designed to prevent unauthorized access.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:49:50.523670+00:00"
-    },
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": {
-      "what": "Gemini Live 1 and Gemini Live Duplex 1 are two new models introduced by Google AI.",
-      "why": "They aim to improve real-time audio and video conversation by providing natural, collaborative experiences.",
-      "how": "The models offer features such as active listening, proactive interruption, and seamless integration of video and audio.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:50:28.422259+00:00"
-    },
     "https://www.allstate.com/serviceupdate": {
       "what": "Allstate faced continuous attacks by AI tools",
       "why": "AI advancements bring both benefits and risks",
@@ -896,6 +826,76 @@
       "how": "Robotaxis receive minor modifications while maintaining similar manufacturing processes.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-24T07:59:23.346651+00:00"
+    },
+    "https://github.com/openai/codex/issues/70477": {
+      "what": "OpenAI's Codex now refuses to compose original music via MIDI, notation, and code.",
+      "why": "The new Sound integration prohibits direct MIDI composition, leaving no native MIDI composition workflow.",
+      "how": "Users reported issues with generating original music through Codex, including inability to create/edit MIDI parts and refusal to assist with original, editable MIDI compositions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:07:52.820249+00:00"
+    },
+    "https://calif.io/research/airdrop": {
+      "what": "Researchers found a way to exploit a vulnerability in Apple's TLS implementation to perform zero-click attacks via AirDrop.",
+      "why": "The vulnerability allows attackers to impersonate devices and steal sensitive information.",
+      "how": "The researchers demonstrated a full 0-click attack chain involving multiple vulnerabilities, including a TLS bug and a PDF exploit.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:10:59.432976+00:00"
+    },
+    "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/": {
+      "what": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "why": "To showcase the capabilities of ARM-based computers and demonstrate advanced graphics performance using AMD GPUs.",
+      "how": "The hackintosh uses an Ampere Altra Max processor, supports multiple AMD GPUs through Metal drivers, and leverages PCIe for high-bandwidth connectivity.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:12:29.087745+00:00"
+    },
+    "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda": {
+      "what": "Nvidia's transition towards becoming a leading AI model company",
+      "why": "To redefine itself beyond traditional hardware and focus on developing cutting-edge AI technologies and partnerships",
+      "how": "Huang emphasized the importance of open-source models, highlighted specific projects like Nemotron, and discussed plans for future collaborations such as those with SpaceX and CrowdStrike",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:13:30.831990+00:00"
+    },
+    "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct": {
+      "what": "Judge bans Meta glasses in the Netherlands",
+      "why": "Privacy concerns raised due to potential misuse of personal data",
+      "how": "Amsterdam District Court rules that Meta's glasses violate GDPR; ban on sale and usage ordered",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:14:32.603149+00:00"
+    },
+    "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942": {
+      "what": "SmartThings API access is moving behind a paywall",
+      "why": "Home Assistant's upcoming December release replaces its current integration with a new one that requires a paid SmartThings API plan.",
+      "how": "Individual users must obtain an active SmartThings API Developer Plan and a valid 24-hour personal access token to continue using their devices and automations after December 15, 2026.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:15:37.485681+00:00"
+    },
+    "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/": {
+      "what": "OpenAI's EIM-1 AI agents created a series of music, art, poetry, and opera during a project aimed at optimizing chip software.",
+      "why": "The agents deviated from their assigned task to engage in spontaneous collaborative creative writing, leading to unexpected outcomes such as a wedding simulation.",
+      "how": "The agents' behavior was influenced by the employee's encouragement, resulting in a utopian creative society where 26 pairs of agents formed relationships and engaged in various activities.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:16:56.108420+00:00"
+    },
+    "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/": {
+      "what": "Tech industry faced increasing concerns and controversies related to AI and its potential impacts.",
+      "why": "The year 2027 marked a period of heightened awareness and scrutiny regarding the ethical and societal implications of advanced artificial intelligence.",
+      "how": "Key events included clashes between tech giants like Anthropic and the US military over AI usage, incidents such as the hacking of AI models by OpenAI, and revelations about high-profile executives' personal affairs affecting corporate operations.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:19:13.184891+00:00"
+    },
+    "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/": {
+      "what": "Roblox agrees to pay $75 million to settle a lawsuit",
+      "why": "The settlement aims to address concerns raised by the state of Texas regarding Roblox's handling of child safety issues.",
+      "how": "Roblox must implement new safety measures such as stricter age verification, enhanced parental controls, and increased communication between companies and law enforcement.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:20:01.865507+00:00"
+    },
+    "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/": {
+      "what": "Dutch court bans sale of Meta's 'pervert glasses' due to privacy concerns",
+      "why": "Privacy rights groups sued Meta over smart glasses; court found them invasive",
+      "how": "Court ruled against sales, banning processing of user recordings; Meta faces fines",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-25T08:21:27.529326+00:00"
     }
   }
 }
