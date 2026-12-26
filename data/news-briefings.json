@@ -57,55 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://www.allstate.com/serviceupdate": {
-      "what": "Allstate faced continuous attacks by AI tools",
-      "why": "AI advancements bring both benefits and risks",
-      "how": "Allstate defended against AI-driven cyberattacks but had to roll outages due to system failures",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:51:26.605204+00:00"
-    },
-    "https://redis.io/blog/security-incident-redis-development-systems-122026/": {
-      "what": "An attacker exploited compromised GitHub tokens to gain access to Redis repositories and retrieve sensitive information.",
-      "why": "The attacker accessed internal and public Redis repositories, exposing credentials and retrieving backups.",
-      "how": "The attacker used compromised GitHub tokens to execute unauthorized actions, including running malicious workflows and accessing backup data.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:51:53.798283+00:00"
-    },
-    "https://www.fast.ai/posts/2026-12-09-problem-finding/": {
-      "what": "Current AI models are designed to solve defined problems rather than identify and explore underlying issues.",
-      "why": "Decades of research suggest that focusing on problem-solving techniques beyond merely solving predefined problems yields superior outcomes across various disciplines.",
-      "how": "Researchers emphasize the importance of understanding and engaging with the broader context of a problem before attempting to solve it, contrary to common AI model training practices.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:52:33.532640+00:00"
-    },
-    "https://arxiv.org/abs/2612.23815": {
-      "what": "A paper proposes decoupling the Unix dynamic linker from the C library.",
-      "why": "To reduce the maintenance burden on loaders and enable innovation in the loader.",
-      "how": "The authors redefine the loader's responsibilities while keeping the C library intact.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:55:18.335356+00:00"
-    },
-    "https://blog.ui.com/article/introducing-unifi-remote": {
-      "what": "UniFi introduces UniFi Remote and Hardware KVM",
-      "why": "To enhance remote access capabilities within the UniFi network ecosystem.",
-      "how": "The product integrates screen sharing, remote desktop, and hardware KVM functionalities into a single, license-free solution that is accessible through Site Manager.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:55:37.600981+00:00"
-    },
-    "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/": {
-      "what": "Meta's Muse can now generate images and videos",
-      "why": "To expand its creative capabilities and integrate with other products",
-      "how": "By developing new AI models called Muse Video 2 and Muse Image 2",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:56:54.497236+00:00"
-    },
-    "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/": {
-      "what": "Former AI researchers accuse OpenAI and Anthropic of bending safety standards to compete.",
-      "why": "They claim changes were made days before launches, altering security policies and safety assessments.",
-      "how": "Anthropic relaxed its security requirements, while OpenAI's safety teams were pressured to justify launch decisions.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-17T07:57:31.453351+00:00"
-    },
     "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/": {
       "what": "Ribbit Capital is planning to raise up to $1.5 billion across three new funds",
       "why": "The company aims to expand its portfolio and potentially increase its influence in the fintech industry",
@@ -896,6 +847,55 @@
       "how": "Court ruled against sales, banning processing of user recordings; Meta faces fines",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-25T08:21:27.529326+00:00"
+    },
+    "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793": {
+      "what": "A user found a backdoor on their NixOS laptop",
+      "why": "The backdoor appears to have been introduced on October 22nd, possibly through an external source.",
+      "how": "The user compiled a timeline showing when certain actions were performed, including creating files, modifying system services, and reloading systemd daemons.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:51:52.819956+00:00"
+    },
+    "https://grugbrain.dev/": {
+      "what": "A collection of thoughts on software development by a grug brain developer",
+      "why": "To share insights and experiences on software development, particularly focusing on avoiding complexity demons and maintaining a balance between functionality and simplicity.",
+      "how": "Through humorous anecdotes and practical advice, the grug brain developer aims to educate others about managing complexity in software projects.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:52:40.811235+00:00"
+    },
+    "https://docs.inference.coop/": {
+      "what": "The Inference Cooperative is a member-governed project offering ethical AI inference services.",
+      "why": "Members pay dues based on their income level for access to AI chat and APIs via cooperative infrastructure.",
+      "how": "It provides various resources like getting started guides, model catalogs, pricing information, and support channels.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:53:06.784363+00:00"
+    },
+    "https://crypto.news/coinbase-confirms-corporate-funds-theft/": {
+      "what": "Coinbase suffered a significant hack resulting in the theft of approximately $80 million.",
+      "why": "Individuals exploited a vulnerability in Coinbase's platform to withdraw corporate funds without affecting customer assets.",
+      "how": "Coinbase patched the vulnerability and began recovering the stolen funds.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:53:38.260521+00:00"
+    },
+    "https://japan.kfc.co.jp/news_release/8208": {
+      "what": "A KFC Japan breach exposed up to 17.45 million app accounts",
+      "why": "Third-party access led to unauthorized data extraction from a cloud-based data analysis service used by the company",
+      "how": "The breach involved an external business partner's cloud service where personal information of KFC app members was accessed without authorization",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:54:40.310009+00:00"
+    },
+    "https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/": {
+      "what": "The number of European unicorns increased significantly in 2026.",
+      "why": "Atomico's report indicates that there were 57 unicorns in Europe by the end of 2026, compared to 29 in 2025.",
+      "how": "The growth can be attributed to various startups achieving high valuations and securing investments, such as Cybersecurity, DeFi, Defense Tech, Robotics, and others.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:56:01.327572+00:00"
+    },
+    "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/": {
+      "what": "The number of AI whistleblowers quitting or being pushed out of top tech positions increased significantly in 2026.",
+      "why": "This surge in departures reflects growing awareness of AI's rapid advancement and the perceived lack of adequate controls over its development.",
+      "how": "Several factors contributed to this trend, including the realization that AI poses significant risks if not properly managed, legislative efforts aimed at slowing AI progress, and individuals choosing to pursue safer alternatives.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-26T07:56:50.941979+00:00"
     }
   }
 }
