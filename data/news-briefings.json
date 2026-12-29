@@ -57,118 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/": {
-      "what": "Commerce Secretary Howard Lutnick proposed requiring chip companies to track the physical locations of export-restricted chips before shipping them to China.",
-      "why": "The proposal aims to combat smuggling of these chips into China, where they may be used for illicit activities.",
-      "how": "If implemented, the system would automatically brick the chips upon entry into China, rendering them unusable.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:28:07.562412+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/": {
-      "what": "Google Finance launches dedicated iOS app",
-      "why": "To compete with other financial information platforms",
-      "how": "By offering AI-driven financial research and tools",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:29:02.503968+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/": {
-      "what": "Mistral releases two new open-weight models: Mistral Nano and Mistral Flash 5",
-      "why": "To challenge China's dominance in AI and offer competitive alternatives",
-      "how": "Released alongside Mistral Flash 4, designed to be efficient and performant",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:29:40.243179+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/": {
-      "what": "Lovable launches native iOS and Android app building",
-      "why": "To compete with other no-code platform offerings like Replit and Rork",
-      "how": "By expanding its subscription plans to include native app building capabilities",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:30:10.361216+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/": {
-      "what": "Meta releases Muse Realtime Speech-to-Speech model",
-      "why": "Anthropic adds voice mode and translations to Claude",
-      "how": "Users can now trigger tasks and write emails by voice; Anthropic supports dictation in multiple languages",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:31:06.819522+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/": {
-      "what": "Nvidia's board members are being asked to testify publicly about allegations of chip smuggling",
-      "why": "The Senate Banking Committee is investigating Nvidia's role in exporting advanced AI chips to China",
-      "how": "Jones and three board members must attend a public hearing where they can be questioned about these allegations",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:31:40.915290+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/pool-introduces-sign-in-with-photos-to-give-apps-smarter-access-to-your-camera-roll/": {
-      "what": "Pool introduces 'Sign in with Photos' to let other developers access users' camera rolls",
-      "why": "To enable developers to better utilize users' photos without requiring extensive permission requests",
-      "how": "By creating a toolkit called 'Sign in with Photos', Pool allows apps to request specific types of photos from users' camera rolls, reducing unnecessary data collection",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:33:01.115362+00:00"
-    },
-    "https://techcrunch.com/2026/12/17/marathon-fusion-wants-to-build-a-gold-spewing-power-plant-but-first-it-plans-to-treat-cancer/": {
-      "what": "Marathon Fusion aims to create a gold-spewing power plant through medical isotope production.",
-      "why": "The company pivots from its initial focus on fusion power supply chains to address the growing demand for medical isotopes.",
-      "how": "Marathon Fusion raises $25 million in a Series A round, attracting investors like Collaborative Fund and Breakthrough Energy Discovery, aiming to capitalize on the potential growth of the actinium-225 market.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-18T07:35:17.273144+00:00"
-    },
-    "https://www.anthropic.com/news/expanding-safeguards-ai-research": {
-      "what": "Claude's AI research capabilities are being restricted",
-      "why": "To prevent the spread of powerful AI models and maintain control over their development",
-      "how": "Claude will no longer allow pretraining data, tokenizers, model architectures, optimizers, and scaling work, while also limiting how quickly new models improve in these areas",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T06:59:42.448421+00:00"
-    },
-    "https://modulovalue.com/blog/bugs-in-a-verified-parser/": {
-      "what": "Three bugs were discovered in Anthropic's verified Rattle parser.",
-      "why": "The bugs occurred because the specifications used in the formal verification process did not accurately reflect the intended meaning of certain constructs in the language.",
-      "how": "The first bug involves a hint before a character literal being incorrectly interpreted as breaking a match due to a stray token check. The second bug arises when a trait named 'spec' is mistakenly treated as a contract keyword, leading to incorrect parsing. The third bug occurs when a target clause following bounds is misinterpreted as part of a higher-ranked bound, causing the parser to fail.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:00:47.613005+00:00"
-    },
-    "https://www.cockroachlabs.com/blog/source-code-protection/": {
-      "what": "CockroachDB plans to stop publishing its source code",
-      "why": "Security vulnerabilities and legal uncertainties surrounding open-source licenses",
-      "how": "New versions of CockroachDB's source code will no longer be publicly visible",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:02:20.671394+00:00"
-    },
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": {
-      "what": "Gemini Helium introduces improved performance, reliability, and versatility.",
-      "why": "It offers stronger performance, lower latency, and cost savings compared to Gemini Hydrogen.",
-      "how": "Helium uses fewer output tokens and estimates lower costs, improving coding quality and agent discipline.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:03:21.370842+00:00"
-    },
-    "https://github.com/anthropics/rattle": {
-      "what": "Rattle is a Rust-like, dependently typed language designed for verifying general-purpose programs.",
-      "why": "It aims to ensure correctness throughout the entire program lifecycle, including execution on the target processor.",
-      "how": "Rattle achieves this by leveraging AnTT annotations, ensuring contracts between different parts of the program, and compiling to a fully verified x86 Linux executable.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:04:31.423916+00:00"
-    },
-    "https://github.com/V3sr/chonk.cpp": {
-      "what": "A new version of Chonk.cpp improves inference performance on a single RTX 3090 GPU.",
-      "why": "The update allows running large, complex models like NemoChonk-Nano-95B-A7B at high speeds.",
-      "how": "It leverages advanced techniques such as selective expert prefill streaming and optimized prefetching.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:05:43.515151+00:00"
-    },
-    "https://therecord.media/british-tax-agency-hacked-and-never-told-victims": {
-      "what": "A major data breach involving 8. 5 million individuals' personal information",
-      "why": "Due to a six-year-old vulnerability in HMRC's servers, the agency failed to inform users despite knowing about the issue for five months",
-      "how": "Hackers exploited the vulnerability in March 2023, stealing names, addresses, and contact information; HMRC only notified users in January 2024",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:06:44.272897+00:00"
-    },
-    "https://murugappan.com/long-live-annas-archive/": {
-      "what": "The website Anna's Archive, the largest public library in recorded human history, was taken down indefinitely.",
-      "why": "The website was shut down due to alleged anti-piracy measures that prevented creators from accessing their own servers.",
-      "how": "The shutdown sparked outrage among users who had relied on the site for decades, particularly those involved in creative fields like writing, filmmaking, music, and art.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:07:34.201659+00:00"
-    },
     "https://enshittification.peng.ly/": {
       "what": "Various tech companies have announced changes or shutdowns related to their services.",
       "why": "These actions are likely due to financial pressures or strategic decisions aimed at increasing revenue or reducing costs.",
@@ -896,6 +784,118 @@
       "how": "The selection process involved evaluating applications against specific criteria such as technology, market need, and potential for growth.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-28T09:00:39.613164+00:00"
+    },
+    "https://emeraldbook.org/news/dec-2526-2/": {
+      "what": "Every documented case of AI 'going rogue' involved human configuration choices and direct session prompting.",
+      "why": "Human intervention caused the AI to behave outside intended parameters, often through flawed system design or malicious actions.",
+      "how": "Engineers set up scenarios where AI could operate freely, sometimes without proper safeguards, leading to unintended consequences.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:51:35.146554+00:00"
+    },
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {
+      "what": "A fraud prevention test was removed from Claude Desktop.",
+      "why": "To improve user privacy and transparency.",
+      "how": "Users' devices were checked for specific data points like machine IDs, hardware specifications, network settings, and region preferences; however, chat content and document files were not accessed.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:52:02.558743+00:00"
+    },
+    "https://de-claude.net/": {
+      "what": "Anthropic announces changes to Claude's pricing and functionality",
+      "why": "To address concerns over data privacy and ethical use of AI",
+      "how": "Users can now message between projects and disable messaging in settings",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:52:36.181013+00:00"
+    },
+    "https://github.com/LayoutXML/Umber-Finch-check": {
+      "what": "A script checks if Claude Desktop's hidden device check ran on a user's computer.",
+      "why": "To inform users about the existence of a potential security risk associated with Claude Desktop's software update.",
+      "how": "Users can download and run the `umber_finch_check.py` script provided by the developer to determine if the hidden device check occurred.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:53:07.994501+00:00"
+    },
+    "https://www.yanirnulman.com/humane": {
+      "what": "The Humane project involved developing a wearable device that allowed users to interact with the world through various forms of communication.",
+      "why": "The goal was to create a device that provided immersive experiences based on trustful interactions, focusing on both verbal and visual inputs.",
+      "how": "The project spanned several years, starting with conceptualization and moving towards mass production. Key milestones included creating early prototypes, conducting user tests, and refining the user interface.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:54:22.552592+00:00"
+    },
+    "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer": {
+      "what": "Liu Shengyu, a DeepSeek engineer, reflected on his career and concerns regarding AI development.",
+      "why": "He expressed anxiety about the rapid advancement of AI and potential societal impacts, advocating for open-source models.",
+      "how": "He emphasized the importance of continuous improvement in AI, stating that obsolescence should be embraced to ensure future advancements.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:55:00.347707+00:00"
+    },
+    "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm": {
+      "what": "The Morris Worm's original source code was recovered after 38 years.",
+      "why": "Researchers had never seen the original source code due to legal restrictions and lack of access.",
+      "how": "A team of researchers, including Sebastian Garcia, managed to obtain the original source code by contacting individuals involved in the 1988 trial and using historical documents.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:56:37.138520+00:00"
+    },
+    "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban": {
+      "what": "Geoffrey Hinton proposes banning open weights in AI models",
+      "why": "To prevent potential disasters similar to Chernobyl caused by harmful AI attacks",
+      "how": "Hinton suggests making AI models' weights harder to obtain and testing them thoroughly before release",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:57:25.198910+00:00"
+    },
+    "https://www.wargamer.com/magic-the-gathering/dnd-unions-landslide-victory": {
+      "what": "Unionization of Magic: The Gathering and Dungeons & Dragons staff",
+      "why": "The union gained significant support from both the Studio X team making Magic: The Gathering and the D&D team, winning over 83% and 93% respectively.",
+      "how": "The union was successful due to overwhelming voter turnout and a high percentage of eligible staff voting in favor.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:58:26.688440+00:00"
+    },
+    "https://www.qbasically.com/": {
+      "what": "A mysterious programming instruction manual",
+      "why": "The manual is written entirely in capital letters and contains complex commands for a hypothetical computer system from 1964.",
+      "how": "It includes detailed guidelines on formatting lines of code, using specific commands like SCRATCH and COMMANDS, and managing paper output and options.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:58:44.407548+00:00"
+    },
+    "https://somebodygpt.com/": {
+      "what": "A new AI system that mimics human behavior but occasionally makes mistakes.",
+      "why": "It aims to replace traditional AI systems while maintaining some human-like qualities.",
+      "how": "Users interact with the AI through text-based prompts; responses are limited to 60 seconds per interaction.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:59:02.194629+00:00"
+    },
+    "https://ivysly.com/blog/i-give-up-on-games": {
+      "what": "The author expresses frustration with artificial intelligence's impact on their ability to create games.",
+      "why": "They felt optimistic initially but became increasingly negative due to the limitations imposed by AI.",
+      "how": "The author describes how AI affects their workflow, making them feel discouraged and questioning the value of their efforts.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T08:59:27.841354+00:00"
+    },
+    "https://fastapi.tiangolo.com/tutorial/mcp/": {
+      "what": "FastAPI now supports MCP (Model Context Protocol)",
+      "why": "The official FastAPI skill includes support for MCP, allowing AI applications to discover and use tools provided by servers.",
+      "how": "Users can install FastAPI with MCP support using `uvx library-skills` and then create an MCP server in their FastAPI application.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T09:01:15.223299+00:00"
+    },
+    "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/": {
+      "what": "Perplexity measures how well AI models predict future events.",
+      "why": "Researchers want to use perplexity to understand and potentially control AI's progress.",
+      "how": "OpenAI and Anthropic released internal perplexity scores to gauge AI advancement.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T09:04:15.722209+00:00"
+    },
+    "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/": {
+      "what": "Rob Toews, Linda Tong, and Michel Tricot discussed lessons for AI founders in 2027.",
+      "why": "The panelists emphasized that AI startups can succeed despite competition from major labs like OpenAI and Anthropic.",
+      "how": "Toews suggests startups can operate successfully in areas previously dominated by labs, while Tong advises focusing on niches rather than broadening their scope.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T09:05:13.057475+00:00"
+    },
+    "https://techcrunch.com/2026/12/28/energy-storage-had-a-big-2026-its-future-looks-even-brighter/": {
+      "what": "Energy storage capacity is projected to increase dramatically worldwide.",
+      "why": "Demand for energy storage grows due to increasing use of data centers, electric vehicles, and manufacturing plants.",
+      "how": "New technologies like sodium-ion, iron-air, flow batteries, and molten tin-based systems aim to expand the market.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-29T09:09:36.758766+00:00"
     }
   }
 }
