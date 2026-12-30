@@ -57,125 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://enshittification.peng.ly/": {
-      "what": "Various tech companies have announced changes or shutdowns related to their services.",
-      "why": "These actions are likely due to financial pressures or strategic decisions aimed at increasing revenue or reducing costs.",
-      "how": "Companies like Goodreads, Reddit, PlayStation, and others have either ended certain functionalities or closed their platforms entirely.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:08:34.866833+00:00"
-    },
-    "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328": {
-      "what": "Germany's parliament has approved a law requiring internet service providers to retain IP addresses for three months.",
-      "why": "The move aims to improve police investigations into crimes such as child sexual abuse and cyberbullying.",
-      "how": "The bill passed after a coalition government majority, with opposition parties abstaining from voting.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:10:58.390282+00:00"
-    },
-    "https://chalmovsky.com/posts/contabo": {
-      "what": "Contabo experienced a significant security breach involving unauthorized access to their servers.",
-      "why": "The breach occurred during the holiday season, causing delays in service and affecting multiple users.",
-      "how": "Contabo initially claimed no evidence of data alteration, but later admitted to detecting unauthorized access and taking immediate action.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:12:02.367261+00:00"
-    },
-    "https://hamel.dev/blog/posts/benchmarks/": {
-      "what": "Public AI benchmarks are widely used for making business decisions.",
-      "why": "They are consumed at face value by the general public and can lead to misleading conclusions.",
-      "how": "Benchmark creators often fail to disclose limitations, resulting in unreliable results.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:13:27.361694+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/": {
-      "what": "AI-powered cyberattacks are becoming more frequent and severe.",
-      "why": "There's a perfect storm of issues including increased use of outdated technology, corporate indifference towards cybersecurity, and the proliferation of advanced AI-driven hacking tools.",
-      "how": "Companies are experiencing exhaustion, mental strain, and burnout due to the overwhelming number of cyberattacks and the lack of resources to defend against them.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:14:31.952861+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves/": {
-      "what": "Colossal Biosciences' claims about resurrected 'dire wolves' have been called into question due to discrepancies in their research.",
-      "why": "The company's use of dog-derived edits instead of dire wolf DNA raises doubts about the authenticity of the creatures.",
-      "how": "Patent filings reveal that two out of three 'dire wolves' received edits primarily from dog genetics, while one was cloned from a male cell.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:15:18.785685+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/": {
-      "what": "Andreessen Horowitz's star AI investor Martin Casado believes cybersecurity is a low-risk area due to the ability of both attackers and defenders.",
-      "why": "Casado attributes this perception to his extensive experience in cybersecurity from his past career in distributed computing systems and his involvement in developing AI startups.",
-      "how": "Casado suggests that while cyberattacks using AI could pose significant threats, the technology exists to defend against them effectively.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:16:10.922654+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/": {
-      "what": "University of California's private equity portfolio",
-      "why": "UC's performance compared to other funds",
-      "how": "Data showing Sequoia's returns and comparison to other funds",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:16:57.956254+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/": {
-      "what": "The Electronic Frontier Foundation (EFF) is calling on Google to remove AI features from its Search service.",
-      "why": "The EFF argues that Google's integration of AI into Search is self-serving and locks users into its ecosystem.",
-      "how": "The EFF launched Just the Links extension, a browser tool that allows users to turn off AI summaries on both Google and Bing searches.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:17:38.926509+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/": {
-      "what": "Wall Street is betting heavily on Anthropic's rapid AI development, while safety researchers and policymakers push for regulatory controls.",
-      "why": "The analysts predict Anthropic will generate $1 trillion in annual revenue by 2031, but safety concerns raise doubts about the feasibility of such rapid advancement.",
-      "how": "JPMorgan and Wells Fargo project Anthropic will invest $400 billion annually in compute for training and R&D by 2031, focusing on accelerating innovation through AI.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:18:45.893885+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/": {
-      "what": "AdvancedMD's EHR system went offline due to a 'security concern'.",
-      "why": "The company temporarily shut down its platforms to investigate potential vulnerabilities.",
-      "how": "AdvancedMD's systems remained offline for several days, impacting approximately 65,000 healthcare providers nationwide.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:20:12.889195+00:00"
-    },
-    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/": {
-      "what": "OpenAI launches GPT-Live-1.2, a new version of its full-duplex model that understands video.",
-      "why": "Users can interact with ChatGPT using both text and video inputs, enhancing functionality for tasks such as translation and assembly guidance.",
-      "how": "The launch includes improvements in intelligence, audio perception, and instruction-following capabilities compared to previous versions.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:20:49.806424+00:00"
-    },
-    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/": {
-      "what": "GitHub introduced Code Scanning with CodeQL, allowing users to enhance vulnerability detection.",
-      "why": "Users can now configure Code Scanning with CodeQL in different setups, including default and advanced options, to tailor vulnerability checks according to their needs.",
-      "how": "To enable Code Scanning with CodeQL, users must first select the appropriate setup option; the default setup is suitable for most scenarios, while the advanced setup allows customization of the CodeQL workflow.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-19T07:22:05.080392+00:00"
-    },
-    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html": {
-      "what": "Claude's API rates are considered too expensive compared to alternative models.",
-      "why": "The Intelligence Index shows that Claude's models are significantly more expensive than their competitors, especially when considering cost per task.",
-      "how": "The Intelligence Index provides a comparison of costs and indices for various models, highlighting that Claude's models are often priced higher than their alternatives.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:07:13.624548+00:00"
-    },
-    "https://github.com/the-shop/mitnc": {
-      "what": "A new MIT-style license called MITNC-1.0 was introduced.",
-      "why": "Anthropic decided to exclude certain entities from using the MIT license due to concerns about potential misuse.",
-      "how": "The license grants MIT-style permissions but excludes Anthropic, PBC, and their affiliates from any rights, including text-and-data mining.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:09:04.316074+00:00"
-    },
-    "https://dumpclaude.com/": {
-      "what": "Anthropic's decision to restrict Claude's model development",
-      "why": "To prevent unauthorized access to Claude's model weights",
-      "how": "By keeping Claude's model weights private",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:09:26.550383+00:00"
-    },
-    "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/": {
-      "what": "YouTube considers self-hosting one’s own media library harmful",
-      "why": "The video demonstrates methods to self-host media libraries, which YouTube deems dangerous or harmful due to potential illegal content.",
-      "how": "YouTube revoked the video due to its promotion of self-hosting media libraries, despite the demonstration being harmless.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:10:11.401175+00:00"
-    },
     "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/": {
       "what": "A person owns an outdated iPhone 8 despite its flaws.",
       "why": "They feel it's unnecessary to replace a working device, especially considering the high price point compared to laptops.",
@@ -896,6 +777,125 @@
       "how": "New technologies like sodium-ion, iron-air, flow batteries, and molten tin-based systems aim to expand the market.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-29T09:09:36.758766+00:00"
+    },
+    "https://wakefield.co/research/glibc-local-privilege-escalation": {
+      "what": "A 26-year-old glibc bug that allows attackers to gain root access without a password",
+      "why": "An encoding issue in glibc caused attacker-controlled input to be used as the second parameter in `fprintf`, leading to a format string vulnerability.",
+      "how": "By setting the `LANGUAGE` and `OUTPUT_CHARSET` environment variables to specific values, the researchers were able to trigger the bug and execute arbitrary commands on various Linux distributions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:41:50.518557+00:00"
+    },
+    "https://osano.ai/words/anthropic-is-evil": {
+      "what": "Little Mochi Scrubs purchased a Claude Team account from Anthropic.",
+      "why": "Anthropic suspended the entire company's account immediately upon adding two employees.",
+      "how": "Anthropic claimed the suspension was due to a 'final decision' without providing any reasons.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:43:53.298595+00:00"
+    },
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/": {
+      "what": "A cyber intrusion into a Google testing environment",
+      "why": "An employee's credential was exploited to gain access to code for AI models",
+      "how": "The attacker obtained copies of code from Gemini models on December 24 and 25, 2026",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:44:27.508483+00:00"
+    },
+    "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/": {
+      "what": "Krebsonsecurity.com celebrated its 17th birthday",
+      "why": "The website reached a record number of visitors despite challenging circumstances",
+      "how": "The site featured numerous cybersecurity-related articles throughout the year",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:45:20.640894+00:00"
+    },
+    "https://github.com/simeronAI/marlin": {
+      "what": "Marlin-4B, a 2.6GB model, has achieved impressive performance in benchmark tests.",
+      "why": "It surpassed other models like Mistral 24B, Gemma 12B, and Devstral Small 2, demonstrating superior efficiency and accuracy.",
+      "how": "The model uses advanced techniques such as zero-shot greedy evaluation and pure self-distillation, achieving high scores without additional parameters.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:48:25.384684+00:00"
+    },
+    "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c": {
+      "what": "Masahiro Hara, a Japanese engineer, developed the QR code after drawing inspiration from Go board games with his father.",
+      "why": "Hara's father taught him valuable life lessons such as perseverance and taking initiative, which motivated him to pursue engineering.",
+      "how": "Hara studied the ratios of black to white in printed materials to determine the ideal shape for the position detection pattern, which allowed the QR code to be recognized quickly.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:49:27.571302+00:00"
+    },
+    "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html": {
+      "what": "Sony updated its PlayStation Privacy Policy to allow AI development using player data.",
+      "why": "The company wants to incorporate AI-powered tools and capabilities without explicit user consent.",
+      "how": "The update merged multiple region-specific policies into one global document and sent notifications about the change.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:50:05.168540+00:00"
+    },
+    "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch": {
+      "what": "A talk about building artificial language models that mimic human behavior",
+      "why": "To explore the potential of decentralized language creation and its impact on communication and language evolution",
+      "how": "By creating tiny chatbots from scratch using self-generated data, researchers aim to understand the limitations and biases inherent in large-scale language models",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:52:08.013779+00:00"
+    },
+    "https://github.com/constantterm/gln": {
+      "what": "A series of talks on Langlands reciprocity involving various mathematicians like Langlands, Ramanujan, and Selberg.",
+      "why": "The talks were held in December 1966 to 1967 at a conference venue, focusing on topics related to the Langlands program and its applications.",
+      "how": "Participants discussed the connections between different areas of mathematics such as representation theory, automorphic forms, and algebraic geometry.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:52:53.393674+00:00"
+    },
+    "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html": {
+      "what": "The U.S. military attempted to shoot down Venus.",
+      "why": "During World War II, the U.S. Navy fired upon a suspected Japanese secret weapon while approaching Iwo Jima, mistaking Venus for a missile.",
+      "how": "Venus reached its greatest elongation and brightness in 2026, making it easier to spot and potentially mistaken for a hostile object.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:53:59.186062+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": {
+      "what": "Alexandr Wang, Meta's chief AI officer, made controversial comments about AI replacing jobs and redistributing wealth.",
+      "why": "These statements contradict Meta's public stance on AI empowering workers and suggest a different vision for the impact of AI.",
+      "how": "Wang spoke privately at an event hosted by Greenoaks, where he expressed concerns about AI potentially draining the economy and suggested redistribution of wealth.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:54:48.526374+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/": {
+      "what": "XPeng CEO predicts humanoid robots will outperform car business",
+      "why": "XPeng sees significant potential in humanoid robotics due to its existing expertise in autonomous driving technology",
+      "how": "XPeng plans to start mass production of IRON humanoid robots in January 2027, aiming for profitability within 3-4 years",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:57:00.774917+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/": {
+      "what": "Future Ventures' Fifth Fund Closed with $275 Million",
+      "why": "The firm's network and past performance attracted significant investment interest.",
+      "how": "Future Ventures received over-subscription, cutting back on potential investors due to capacity constraints.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:58:02.210025+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/": {
+      "what": "Nuclear startups are scaling up their small modular reactors (SMRs)",
+      "why": "To address concerns about high initial costs and increase market appeal",
+      "how": "Companies like Oklo, Holtec, and NuScale have expanded reactor sizes significantly since first proposing smaller models",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T08:58:46.114402+00:00"
+    },
+    "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/": {
+      "what": "Niels Provos discusses vulnerabilities in cryptographic algorithms and AI agents.",
+      "why": "The announcement of a significant vulnerability in OpenBSD's Mythos model prompted Niels Provos to reflect on past contributions and experiences in cybersecurity.",
+      "how": "Provos delved into historical code changes related to password handling, discussing the long-standing issue of outdated hash algorithms and the importance of continuous improvement in security practices.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T09:04:13.035708+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": {
+      "what": "AI technology will become more affordable and efficient",
+      "why": "Increased competition among AI labs drives down costs, while rising GPU prices and supply chain issues raise costs for infrastructure providers.",
+      "how": "AI companies must balance the economic justification of investing in advanced models against the potential erosion of their business model.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T09:05:16.696684+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/the-31-top-enterprise-human-resources-and-recruiting-startups-from-disrupt-startup-battlefield/": {
+      "what": "The 31 top enterprise, human resources, and recruiting startups from Disrupt Startup Battlefield",
+      "why": "They were selected based on their innovative solutions in AI, automation, and human resource management.",
+      "how": "Each startup presented their unique approach to leveraging technology to enhance productivity, decision-making, and employee engagement.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-30T09:06:22.771994+00:00"
     }
   }
 }
