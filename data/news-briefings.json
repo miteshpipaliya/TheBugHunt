@@ -57,55 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/": {
-      "what": "A person owns an outdated iPhone 8 despite its flaws.",
-      "why": "They feel it's unnecessary to replace a working device, especially considering the high price point compared to laptops.",
-      "how": "The individual holds onto their iPhone 8 because they believe it's more practical and less wasteful than upgrading frequently.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:10:52.570681+00:00"
-    },
-    "https://quin.fyi/posts/what-code-looks-like.html": {
-      "what": "The author describes his experience of hearing code using a screen reader and visualizing it in braille.",
-      "why": "He wants to share his thoughts on how he perceives code visually and explains his preferred methods for understanding it.",
-      "how": "He uses NVDA with Eloquence on Windows and VoiceOver with Alex on the Mac, adjusting settings for readability and pitch levels.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:12:11.858215+00:00"
-    },
-    "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/": {
-      "what": "Kathy Hochul's veto of a bill banning surveillance pricing",
-      "why": "Hochul argues it protects consumers against exploitative practices while allowing honest businesses to offer savings.",
-      "how": "The state ban is preempted by the city ban, which should proceed without changes.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:12:40.275190+00:00"
-    },
-    "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/": {
-      "what": "Michael Rejent, an air traffic controller with the FAA, claims the hasty implementation of the SMART system has caused confusion and frustration among colleagues.",
-      "why": "The SMART system, designed to assist air traffic controllers, reportedly contradicts expert recommendations, leading to increased workload and potential risks.",
-      "how": "Rejent's concerns are detailed in a whistleblower disclosure to Congress, highlighting instances of conflicting advice between the system and human experts.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-20T07:13:18.017861+00:00"
-    },
-    "https://verne.sh/goodbye-anthropic/": {
-      "what": "The user canceled their subscription to Anthropic due to perceived unethical practices.",
-      "why": "The user felt Anthropic's actions were morally wrong and interfered with their autonomy.",
-      "how": "The user decided to stop using Anthropic entirely after experiencing frustration and anger.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-21T07:55:06.743467+00:00"
-    },
-    "https://danclark.org/blog/anthropic-verified-ai-guardrails": {
-      "what": "Anthropic plans to enforce AI safety regulations via laws, audits, and cryptography.",
-      "why": "To ensure transparency, accountability, and compliance with safety standards.",
-      "how": "By embedding safety mechanisms within AI systems, verifying compliance through external audits, and utilizing cryptographic proofs to demonstrate adherence to established guidelines.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-21T07:56:21.507614+00:00"
-    },
-    "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html": {
-      "what": "Anthropic announced plans to block Claude from being used to pretrain new AI models.",
-      "why": "To prevent unsafe or uncontrollable advancements in AI.",
-      "how": "Anthropic's next Opus model will block work related to LLM pretraining data, tokenizers, model architectures, optimizers, and scaling.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-21T07:57:13.606912+00:00"
-    },
     "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned": {
       "what": "EY study finds AI value is lost where work hasn't been redesigned",
       "why": "Employee AI adoption outpaces organizational redesign efforts, resulting in a performance divide.",
@@ -896,6 +847,55 @@
       "how": "Each startup presented their unique approach to leveraging technology to enhance productivity, decision-making, and employee engagement.",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2026-12-30T09:06:22.771994+00:00"
+    },
+    "https://ladybird.org/posts/windows-alpha/": {
+      "what": "The Ladybird beta is now available for Windows.",
+      "why": "Many users requested it, leading to prioritization over other platforms.",
+      "how": "It's a native Windows build with similar features to macOS and Linux versions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:37:35.234813+00:00"
+    },
+    "https://www.jonathanlhuang.com/llms/": {
+      "what": "LLMs work by predicting the next word based on a trained model's weights.",
+      "why": "They achieve this by creating a probability distribution over all possible tokens in their vocabulary.",
+      "how": "During training, LLMs learn to assign weights to sequences of tokens, allowing them to make accurate predictions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:39:35.108197+00:00"
+    },
+    "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline": {
+      "what": "IBM ends U.S. visa sponsorship for most positions in its consulting division",
+      "why": "The company cited declining use of skilled-worker visa programs and changes in available qualified workers.",
+      "how": "Employees affected have until December 31, 2026, to relocate or leave IBM.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:40:30.926056+00:00"
+    },
+    "https://chuck.is/usb-c/": {
+      "what": "The author shares personal experiences with issues encountered using non-compliant USB-C products.",
+      "why": "The author believes that companies should adhere to USB-C specifications to ensure compatibility and functionality across various devices.",
+      "how": "The author discusses specific examples of problems related to non-compliant USB-C products, including switches, hubs, and adapters.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:41:21.906606+00:00"
+    },
+    "https://support.withings.com/hc/en-us/community/posts/54581480694033": {
+      "what": "Withings reversed its ban on GrapheneOS due to an update causing issues for non-Play Store users.",
+      "why": "The company acknowledged the impact on users who were unable to use their devices with alternative Android OSes following a security update.",
+      "how": "Withings plans to roll out version 27.01 of the app on January 4th, restoring access to GrapheneOS users.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:42:39.563076+00:00"
+    },
+    "https://www.adriankrebs.ch/blog/holiday-shutdowns/": {
+      "what": "Several websites have been taken offline due to cybersecurity incidents.",
+      "why": "Cybersecurity incidents prompted companies and organizations to implement preventative measures such as taking their websites offline.",
+      "how": "The affected websites include financial institutions like Helsana, healthcare providers like Orlando Health, educational institutions like the University of Arizona, and others.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:43:44.360927+00:00"
+    },
+    "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/": {
+      "what": "Kalshi's platform allows big trading firms to manipulate odds against small investors",
+      "why": "Big firms can identify profitable parlay bets and avoid losing money",
+      "how": "Kalshi provides fast sports data to help these firms win",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2026-12-31T08:44:32.671057+00:00"
     }
   }
 }
