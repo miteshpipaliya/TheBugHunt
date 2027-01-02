@@ -57,55 +57,6 @@
       "basis": "Source-grounded editorial briefing",
       "generatedAt": "2026-12-08"
     },
-    "https://mutable.cc/blog/deepseek-is-crushing-anthropic/": {
-      "what": "Anthropic is lobbying for 'frontier' control of the AI market due to DeepSeek's low pricing.",
-      "why": "DeepSeek's low prices are making Anthropic's Claude Sonnet 5.5 seem more attractive compared to Anthropic's Claude Pro.",
-      "how": "Anthropic is using lobbying and government regulations to capture the market and limit competition.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T07:58:18.951415+00:00"
-    },
-    "https://simonwillison.net/2026/Dec/21/claude-5-6/": {
-      "what": "Two new models, Claude Sonnet 5.6 and Claude Opus 5.6, were released by Anthropic.",
-      "why": "The models come with a 2x usage limit and a free reset for Anthropic subscribers during the holiday period.",
-      "how": "Anthropic announced new restrictions on how their models can be used, particularly focusing on preventing the discovery of compute multipliers.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:00:16.536993+00:00"
-    },
-    "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html": {
-      "what": "Meta introduces 'Interests' feature allowing sharing of user's conversations with AI model Muse",
-      "why": "To personalize experiences and improve targeting of advertisements based on user's interests",
-      "how": "Users can opt-in to the feature through Muse's settings, where they can choose whether to share their interests with Meta's other apps like Instagram and Facebook",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:04:55.255996+00:00"
-    },
-    "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/": {
-      "what": "Mohammed AlQuraishi, a protein-folding expert, expresses concerns about the impact of AI-driven advancements on scientific research.",
-      "why": "The rise of AI systems like AlphaFold has led to significant changes in the field of structural biology, making it easier to predict protein shapes and potentially rendering traditional methods obsolete.",
-      "how": "AlQuraishi believes that while AI can revolutionize scientific approaches, it also poses challenges related to interpretability and the generation of new questions in research.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:05:44.175855+00:00"
-    },
-    "https://www.math.columbia.edu/~woit/wordpress/?p=16057": {
-      "what": "OpenAI's AI model produced results in both mathematics and theoretical physics.",
-      "why": "These findings suggest the potential for significant advancements in these fields.",
-      "how": "The model achieved breakthroughs in both areas, indicating rapid progress.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:06:39.441243+00:00"
-    },
-    "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds": {
-      "what": "The brain adapts to a robotic 'Third Thumb' within a week of training.",
-      "why": "Participants wore a 3D-printed robotic thumb without touch sensors, yet the brain integrated sensory information from it.",
-      "how": "Functional MRI scans revealed the brain treated the robotic thumb as if it were a real finger after a week of training.",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:07:10.675808+00:00"
-    },
-    "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/": {
-      "what": "A fix to the HTML spec regarding the `focus()` method",
-      "why": "To reduce performance overhead in Servo and ensure consistency across different web engines",
-      "how": "Identified an issue with Servo's handling of the `focus()` method, leading to excessive focus() calls; fixed the spec to reflect actual browser behavior; implemented changes in Servo and proposed updates to the HTML spec",
-      "basis": "Automated source-based summary · verify details in original",
-      "generatedAt": "2026-12-22T08:08:27.085110+00:00"
-    },
     "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/": {
       "what": "Satya Nadella, Microsoft CEO, criticizes AI labs for creating cybersecurity crises and demanding higher payments for improved defenses.",
       "why": "Nadella believes AI advancements pose greater threats than benefits, advocating for defensive measures over exploitative ones.",
@@ -896,6 +847,55 @@
       "how": "Holmes' lawyers claim access to over 28 million laboratory records showing accurate test results",
       "basis": "Automated source-based summary · verify details in original",
       "generatedAt": "2027-01-01T09:03:50.476242+00:00"
+    },
+    "https://www.petervijeh.com/projects/iran-strike": {
+      "what": "Polymarket accounts bet heavily on the Iran strike",
+      "why": "The strike caused a surge in betting activity, especially among new accounts.",
+      "how": "Accounts bought $120,459 worth of No. 1 strike contracts within an hour of the strike announcement.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:31:30.866080+00:00"
+    },
+    "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/": {
+      "what": "Software developers face challenges in meeting user demand despite advancements in technology.",
+      "why": "Demand for new applications remains stagnant even as app stores show an increase in downloads and usage.",
+      "how": "The bottleneck lies in the number of available users who have enough interest and attention to use additional applications.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:34:17.115859+00:00"
+    },
+    "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/": {
+      "what": "Internet Archive has released EPUB versions of classic cookbooks",
+      "why": "To increase accessibility and availability of public domain content",
+      "how": "Selected fifty high-quality EPUB files from their collection, including 'The Joy of Cooking' by Irma S. Rombauer",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:35:04.738959+00:00"
+    },
+    "https://arxiv.org/abs/2612.49265": {
+      "what": "A pure-code, fully inspectable 16 kHz streaming conversational Voice Activity Detector (VAD) implemented in 18 KiB of C99.",
+      "why": "The detector achieves state-of-the-art performance at under 1% of Silero v5's ONNX weight size, demonstrating transparency and modularity.",
+      "how": "It uses closed-form Gaussian parameters, reducing complexity and improving interpretability compared to neural network-based solutions.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:36:01.077504+00:00"
+    },
+    "https://shellzine.net/chongqing-on-cyberpunk-35mm/": {
+      "what": "The author visited Chongqing, a major city in China known for its motorcycle and laptop production.",
+      "why": "To capture photographs for a blog post about his experience there, including his Canon T90 35mm camera and various lenses.",
+      "how": "He used long exposure times at night to create a surreal color cast, focusing on the city's architectural beauty and unique features.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:38:19.304486+00:00"
+    },
+    "https://juliptic.github.io/posts/2026/12/welp/": {
+      "what": "The author's thesis problem may be solved by AI",
+      "why": "The author noticed changes in mathematical research after OpenAI released results, leading to uncertainty about future prospects",
+      "how": "The author reflects on the impact of AI on mathematics, including potential job displacement and changing attitudes towards proof verification",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:39:04.045478+00:00"
+    },
+    "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/": {
+      "what": "Social media platforms are offering tools to allow users to personalize their recommendation algorithms.",
+      "why": "Users want more control over what they see in their feeds due to concerns about privacy and the impact of recommendation algorithms.",
+      "how": "Platforms like Threads, Instagram, and TikTok introduce tools such as 'Your Algo' and 'Your Algorithm' to enable users to tailor their feeds based on personal preferences.",
+      "basis": "Automated source-based summary · verify details in original",
+      "generatedAt": "2027-01-02T08:39:57.952243+00:00"
     }
   }
 }
